@@ -1,0 +1,24 @@
+# retried.001.log, written by m_analyze.py (SHA-256 d32e00fa55dbf127ef003a9acbb7f55d5de95278b063a87076d8e506ed6da077)
+# with m_lib.py (SHA-256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9)
+# with h_lib.py (SHA-256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb)
+# with h_analyze.py (SHA-256 b1136838b2338581781c742e97fde774f5f8f67731d0920a5707433f6990a9e8)
+# with m_check.py (SHA-256 1e2280f2a784a1c0f105e8fa2a96ea550b68b19d985063ce910d5708de2796aa)
+# with h_check.py (SHA-256 3a9d41ed8a08739e334b03ccff46f77a8f3d46ec94d4bab5d5c27451bba88688)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-11-30 07:07:53 -0700 local (2026-11-30 14:07:53 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   DEFINED AFTER THE DATA, beside L2 (not a criterion of the plan; MEASURED, for the lead and Logan to weigh): the pieces
+#    whose good attempt followed failed attempts (the card's 1,000-ms aborts: the manifest's good attempt numbered 2 or
+#    more), replayed exactly as the audit replays them (its inputs, options and comparison), 64 lanes each, drawn with one
+#    random.Random(20261130): for G64, then G256, for each such piece in order, sorted(rng.sample(range(2687), 64)). Each
+#    replay is held to the card's record in every drawn lane, state and lane byte, bit for bit; two replays at a time.
+PASS inputs: the card's stage of record equals its EXPECTED.sha256 (a456b1b7d257c565, the service's): 751 files, 0 differ, 0 unlisted
+the desktop's j_run: sha256 19d3ad89dbced9a91ad20bb283c69e9ed2f8ffda2370b0ff9574151bcf3310bb
+the retried pieces, G64: [33, 34, 36, 53, 54, 55, 144, 146, 147, 349] (the good attempt's number: [4, 2, 2, 2, 2, 3, 12, 5, 4, 3])
+the retried pieces, G256: [33, 34, 36, 53, 54, 55, 144, 349] (the good attempt's number: [4, 10, 2, 2, 2, 2, 27, 4])
+the replays: 18 j_run processes, two at a time, 42 s of wall time
+MEASURED G64: 10 retried pieces replayed, 10 equal to the card's record in every drawn lane, state and lane byte, bit for bit (640 lane-pieces)
+MEASURED G256: 8 retried pieces replayed, 8 equal to the card's record in every drawn lane, state and lane byte, bit for bit (512 lane-pieces)
+table <ledger>/debris-m/phase2/retried-r1/replays.tsv sha256 beaaba664589856f22bc2dc1ee9c42e00061eeebd5adf4736f033e9c39f28cd6
+# 1 checks, 0 failed; ended 2026-11-30 07:08:36 -0700 local

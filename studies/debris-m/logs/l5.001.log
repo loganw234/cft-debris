@@ -1,0 +1,41 @@
+# l5.001.log, written by m_analyze.py (SHA-256 5388ba2e0e478649f349419c0895975261fc0cc5bf81bd95b96457f1048c21d9)
+# with m_lib.py (SHA-256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9)
+# with h_lib.py (SHA-256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb)
+# with h_analyze.py (SHA-256 b1136838b2338581781c742e97fde774f5f8f67731d0920a5707433f6990a9e8)
+# with m_check.py (SHA-256 1e2280f2a784a1c0f105e8fa2a96ea550b68b19d985063ce910d5708de2796aa)
+# with h_check.py (SHA-256 3a9d41ed8a08739e334b03ccff46f77a8f3d46ec94d4bab5d5c27451bba88688)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-11-30 07:04:56 -0700 local (2026-11-30 14:04:56 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   L5, MEASURED, no pass condition (DEBRIS-M's plan, "The tracks compared at each 10-minute boundary"):
+#    at every boundary K = 0 to 360 (t = T_s + 600 K): the G tracks' base INIT at K = 0, else piece K - 1's record (held to
+#    the manifest; every lane's t asserted equal to T_s + 600 K); A64's checkpoint k = 40 K (held to the box's
+#    svc/manifest.tsv; its header's k asserted, and its object count):
+#    - G64 against G256: the distance of their positions' binary64 roundings (G256's rounded to nearest, ties to even, by
+#      an integer routine asserted equal to m_lib.to_f64 on every position at K = 1, 180 and 360), over all lanes: median
+#      and largest;
+#    - G64 against A64, the model gap (Q3): the distance over the objects A64 has not decayed (decay step -1), lanes
+#      matched to objects by lanes.json's seed_idx: median and largest.
+#    Logged every 6 hours (K a multiple of 36), and over the run (the largest median and the largest distance, with K);
+#    the full table to the ledger.
+lanes 2687; seed_idx the identity: True; A64 checkpoints in the manifest 361
+MEASURED K   0 ( 0.0 h): G64-G256 median 0.000e+00 m, largest 0.000e+00 m; G64-A64 (n 2687) median 0.000 m, largest 0.000 m
+the integer rounding equals m_lib.to_f64 on all 8061 positions at K 1
+MEASURED K  36 ( 6.0 h): G64-G256 median 3.485e-07 m, largest 1.702e-06 m; G64-A64 (n 2687) median 113.478 m, largest 839.679 m
+MEASURED K  72 (12.0 h): G64-G256 median 9.779e-07 m, largest 5.503e-06 m; G64-A64 (n 2687) median 207.460 m, largest 1380.529 m
+MEASURED K 108 (18.0 h): G64-G256 median 1.833e-06 m, largest 1.146e-05 m; G64-A64 (n 2687) median 314.935 m, largest 2184.110 m
+MEASURED K 144 (24.0 h): G64-G256 median 2.806e-06 m, largest 1.828e-05 m; G64-A64 (n 2687) median 415.604 m, largest 2853.409 m
+the integer rounding equals m_lib.to_f64 on all 8061 positions at K 180
+MEASURED K 180 (30.0 h): G64-G256 median 3.956e-06 m, largest 2.572e-05 m; G64-A64 (n 2687) median 524.554 m, largest 3454.737 m
+MEASURED K 216 (36.0 h): G64-G256 median 5.147e-06 m, largest 3.209e-05 m; G64-A64 (n 2687) median 632.606 m, largest 4036.686 m
+MEASURED K 252 (42.0 h): G64-G256 median 6.437e-06 m, largest 3.765e-05 m; G64-A64 (n 2687) median 742.321 m, largest 4936.206 m
+MEASURED K 288 (48.0 h): G64-G256 median 7.744e-06 m, largest 4.328e-05 m; G64-A64 (n 2687) median 840.622 m, largest 5629.032 m
+MEASURED K 324 (54.0 h): G64-G256 median 9.190e-06 m, largest 4.750e-05 m; G64-A64 (n 2687) median 954.951 m, largest 6265.433 m
+the integer rounding equals m_lib.to_f64 on all 8061 positions at K 360
+MEASURED K 360 (60.0 h): G64-G256 median 1.084e-05 m, largest 5.588e-05 m; G64-A64 (n 2687) median 1058.200 m, largest 6768.581 m
+PASS the inputs at every boundary (t, the rounding, A64's checkpoints): 0 problems
+MEASURED over the run, G64 against G256: the largest median 1.084e-05 m (K 360); the largest distance 5.588e-05 m (K 360)
+MEASURED over the run, G64 against A64 (the model gap): the largest median 1058.200 m (K 360); the largest distance 6989.191 m (K 355)
+table <ledger>/debris-m/phase2/l5-r1/boundaries.tsv sha256 355f29e08a7300dcb38de64b93ea97d8ca46bfa348dc1f66f3875bebd05c819a (361 rows)
+# 1 checks, 0 failed; ended 2026-11-30 07:05:11 -0700 local

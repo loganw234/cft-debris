@@ -1,0 +1,49 @@
+{
+ "time": 1796042916.6818075,
+ "pid": 396,
+ "started": 1795824154.9649327,
+ "pause": false,
+ "stop_seen": null,
+ "tracks": {
+  "G64": {
+   "state": "done",
+   "why": null,
+   "next_piece": 360,
+   "pieces": 360,
+   "last": {
+    "piece": 359,
+    "launch": 1796042886.113898,
+    "end": 1796042898.4849398,
+    "lag_s": 0.0,
+    "late_s": 0.0,
+    "call_max_ms": 252.178772
+   },
+   "behind": 11,
+   "late": 1,
+   "marks": 0,
+   "fails_in_a_row": 0,
+   "attempts": 389,
+   "next_due_unix": null
+  },
+  "G256": {
+   "state": "done",
+   "why": null,
+   "next_piece": 360,
+   "pieces": 360,
+   "last": {
+    "piece": 359,
+    "launch": 1796042898.8823998,
+    "end": 1796042916.4988778,
+    "lag_s": 0.0,
+    "late_s": 0.0,
+    "call_max_ms": 428.523584
+   },
+   "behind": 13,
+   "late": 5,
+   "marks": 0,
+   "fails_in_a_row": 0,
+   "attempts": 405,
+   "next_due_unix": null
+  }
+ }
+}

@@ -1,0 +1,43 @@
+# stage_card.001.log, written by m_stage.py (SHA-256 f6f3b004185ff2257b84a67080538977f13fb407eddf7d5d9b96e869d200fae8)
+# with m_lib.py (SHA-256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with i_harness.py (SHA-256 091766b0594f57f136f114b552a95144c853c5e8ac0e4a989d18447c343c328b)
+# with i_vals.py (SHA-256 9bbc17e88f6f76084bee0e5bf450448cf28380093eeffe2f6711290d4f603bfd)
+# with m_gsvc.py (SHA-256 fe5261bea40170cb7b97479bbb2935398c8fd9327d86f2c3e6ff2bfe14ea4573)
+# with m_card.py (SHA-256 51e97f6d85efc8646da48aa58eac99f8fc4c9f4a4eaa9a7427640cc6bbb21831)
+# with h_lib.py (SHA-256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb)
+# started 2026-11-24 08:36:25 -0700 local (2026-11-24 15:36:25 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   card: the card's run folder in/ (written once: refused if it exists), every file in in/EXPECTED.sha256.
+#    C1 the images at s = 1 and s = 40 carry the recorded SHA-256 (DEBRIS-I's, J3's), and the s = 1 image's bank and layout
+#       are the s = 40 image's; the archive is 9e8ff270's (7814576d...); no staged script holds a CR byte;
+#    C2 the weekend's blocks: 60 hours from T_s = 3,718,800 s (2026-11-28 01:00:00 TDB), each by program_runs_spec with 6
+#       segments of 40 steps; DE421's sub-interval chosen at each hour's start holds the whole hour for the Sun, the Moon and
+#       the EMB (no block crosses a boundary);
+#    C3 each hour cut into 6 pieces of 40 one-step segments: every piece of an hour carries the hour's bank and shared
+#       values, byte for byte, and t at T0 + 600 p (one route: i_harness.enc, the other: m_lib.enc_int, equal);
+#    C4 M2's inputs: J3's first hour (run 0 of DEBRIS-J's staged day-<fmt>-s1.runs.bin) cut into 6 pieces the same way
+#       (each piece's bank and shared bytes asserted equal to J3's run 0's); J3's lanes (DEBRIS-J's staged base less seed
+#       index 1595, 2,687 lanes) with their SHA-256 asserted equal to J3's prov's INIT; J3's first 6 records cut from its
+#       .seg.bin (each record (0, 40 k)); C-M3's INIT (binary256, lane 21's x one ulp up).
+PASS C1 tests: m_gsvc.py fe5261bea40170cb, m_lib.py 9660d08dcfd7b1b9, m_card.py 51e97f6d85efc864, h_lib.py 7bd11067b93f8f2a, i_lib.py 98925848e733127a, j_run.c 7faef139022badee, build_j.sh 5f3bab04dc833d99, m_build.sh afd697e1e9d0aef2, m_gpu.sh ab5cce2aefbbd053 (no CR byte in any)
+PASS C1 the archive is 9e8ff270's (7814576d5d4d23fa)
+PASS image program-d7-fp64 at s = 40: SHA-256 d0a6558b12bf62070b38cf5dee715c9978a4eb68258cc2b74e499f5acbcd53b3, the recorded one (DEBRIS-I's)
+PASS image program-d7-fp64 at s = 1: SHA-256 b7be3a3dba3068a363bbfbff42370294ddab5cfed38c5d32175732069ce63d23, the recorded one (J3's)
+PASS program-d7-fp64: the s = 1 image's bank, bank layout and scratch layout are the s = 40 image's
+fp64 hour 0 (t = 3718800 s): DE421 em rec 1449 sub 0 [2678400, 4060800] mo rec 1449 sub 3 [3715200, 4060800] su rec 1449 sub 0 [2678400, 4060800]; fit over 3718800 to 3722400, tc 3720600
+fp64 hour 59 (t = 3931200 s): DE421 em rec 1449 sub 0 [2678400, 4060800] mo rec 1449 sub 3 [3715200, 4060800] su rec 1449 sub 0 [2678400, 4060800]; fit over 3931200 to 3934800, tc 3933000
+PASS C2 fp64: 60 hourly blocks fitted, each within its DE421 sub-intervals (a FAIL line above if not)
+PASS C3 fp64: 360 pieces, each with its hour's bank and shared values and t at T0 + 600 p (0 bad)
+PASS C4 fp64: M2's 6 pieces carry J3's run 0's bank (b6c9a3809babb2b4) and shared values (0 bad); J3's INIT 7f9fbec0fb948d62 (J3's prov: 7f9fbec0fb948d62); J3's first 6 records [(0, 40), (0, 80), (0, 120), (0, 160), (0, 200), (0, 240)]
+PASS image program-d7-fp256 at s = 40: SHA-256 974d6760c68399df1a4f1c93d5027c41e3f1d6eecb926ade0d0c52181c79f7d9, the recorded one (DEBRIS-I's)
+PASS image program-d7-fp256 at s = 1: SHA-256 e0ea920af60138105d10d225a574d5eec4e3e153ba250df613e0f06849413f5d, the recorded one (J3's)
+PASS program-d7-fp256: the s = 1 image's bank, bank layout and scratch layout are the s = 40 image's
+fp256 hour 0 (t = 3718800 s): DE421 em rec 1449 sub 0 [2678400, 4060800] mo rec 1449 sub 3 [3715200, 4060800] su rec 1449 sub 0 [2678400, 4060800]; fit over 3718800 to 3722400, tc 3720600
+fp256 hour 59 (t = 3931200 s): DE421 em rec 1449 sub 0 [2678400, 4060800] mo rec 1449 sub 3 [3715200, 4060800] su rec 1449 sub 0 [2678400, 4060800]; fit over 3931200 to 3934800, tc 3933000
+PASS C2 fp256: 60 hourly blocks fitted, each within its DE421 sub-intervals (a FAIL line above if not)
+PASS C3 fp256: 360 pieces, each with its hour's bank and shared values and t at T0 + 600 p (0 bad)
+PASS C4 fp256: M2's 6 pieces carry J3's run 0's bank (f6e20f9d4bb1eed4) and shared values (0 bad); J3's INIT 04b9cc00563cd35c (J3's prov: 04b9cc00563cd35c); J3's first 6 records [(0, 40), (0, 80), (0, 120), (0, 160), (0, 200), (0, 240)]
+staged 751 files and EXPECTED.sha256 (f9e8bbad0d0547df9df9ffffb3584fe9ac9c65a40d14f364ba0521d41bfc2d6a), 119280240 bytes, in <ledger>/debris-m/gpu-stage/r1/in; plan.json 9ff764f9aa3ef1fefe523c474058c2e9597c2f639a5cc8ebbc5400bbc8663bc9
+# 14 checks, 0 failed; ended 2026-11-24 08:36:56 -0700 local

@@ -1,0 +1,21 @@
+# stage_box.001.log, written by m_stage.py (SHA-256 f6f3b004185ff2257b84a67080538977f13fb407eddf7d5d9b96e869d200fae8)
+# with m_lib.py (SHA-256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with i_harness.py (SHA-256 091766b0594f57f136f114b552a95144c853c5e8ac0e4a989d18447c343c328b)
+# with i_vals.py (SHA-256 9bbc17e88f6f76084bee0e5bf450448cf28380093eeffe2f6711290d4f603bfd)
+# with h_stage.py (SHA-256 1aa2022238682d55ecd12ff33b4d58fc2ea0a8435fe28548d05407b89e3a6ab1)
+# with m_screen.py (SHA-256 6cb97b60db5f7373165531a907a76023b7e3ddde95e72f84bd80b85d53c16ced)
+# started 2026-11-24 08:18:29 -0700 local (2026-11-24 15:18:29 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   box: the box's stage for gate M4 and the weekend: <ledger>/debris-m/box-stage/R (new).
+#    X1 in/ by DEBRIS-H's tests/h_stage.py, unchanged (its own checks: src/ from commit 1646c96 and the working tree equal,
+#       the archive and DEBRIS-F's table as the ledger records, frame_h0.bin from the ledger's debris-h\), with its own
+#       in/EXPECTED.sha256; frame_h0.bin in it carries DEBRIS-H's SHA-256 (dd69fe0b...);
+#    X2 m/ beside it: tests/m_screen.c and tests/m_screen.py (no CR byte), with m/EXPECTED.sha256; m_screen.c equals
+#       in/tests/m1h.c but for its header comment and the RMIN line (m_screen.py's own rule, asserted here too).
+h_stage.py (sha256 1aa2022238682d55ecd12ff33b4d58fc2ea0a8435fe28548d05407b89e3a6ab1): exit 0: staged 71 files under <ledger>\debris-m\box-stage\r1/in; EXPECTED.sha256 sha256 0f74d208f6b07b89913bbcf6a81a96056c92cbdee8a128c5d1188e87ed30ca23
+PASS X1 in/: 71 files listed in its EXPECTED.sha256 (0f74d208f6b07b89913bbcf6a81a96056c92cbdee8a128c5d1188e87ed30ca23), 0 differ, 0 unlisted; frame_h0.bin dd69fe0bc21e903bb3af9f4ee6711a0487cc96d040629bf26e3a3b62a635c82f
+PASS X2 m/: m_screen.c b2f00d14b9569fd70d0b4f41d2f5b6ef0fb8ab8fc262e85d409142dca37671d4 and m_screen.py 6cb97b60db5f7373165531a907a76023b7e3ddde95e72f84bd80b85d53c16ced (2 files, EXPECTED.sha256 ac25e32ad51c3c5a58c6debdec2b67c65953a14abff67e9026c5fbb3d15af540); m_screen.c against in/tests/m1h.c: header 9 lines (DEBRIS-M's), then m1h.c's 906 lines with only the RMIN line replaced
+staged <ledger>/debris-m/box-stage/r1: in/ and m/, 105948848 bytes
+# 2 checks, 0 failed; ended 2026-11-24 08:18:32 -0700 local

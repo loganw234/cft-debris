@@ -1,0 +1,6 @@
+h_fetch.py sha256 98597766b7a59d8ab20eac2da8e51087d683c791a5b3645f6f4280b6e23e4db0; slot 8; live mode
+kept stations: 18 rows, 2952 bytes (2952 on the wire, none), sha256 327a0b394d394c16c5e3c68bb70d6b7a958b7a257bb4eee0a0e6635c90ff25ec FINDING equal to the previous body
+kept fengyun-1c-debris: 1990 rows, 300976 bytes (300976 on the wire, none), sha256 42e0b2f3ddebe388cc62a0887e1640088a7eb72e3c98d9dad6e58b42c89f5bfe FINDING equal to the previous body
+kept iridium-33-debris: 110 rows, 16978 bytes (16978 on the wire, none), sha256 e15288c42cf0db99c249cc1908aa68fd14739227a2bb5ae21109d71af00a940c FINDING equal to the previous body
+kept cosmos-2251-debris: 581 rows, 89456 bytes (89456 on the wire, none), sha256 91b763dc2b8f83742b675dbeb41e172e28d02fa60e033af9430fb1c68520f493 FINDING equal to the previous body
+slot 8: ok (exit 0)

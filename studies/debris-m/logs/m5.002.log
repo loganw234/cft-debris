@@ -1,0 +1,33 @@
+# m5.002.log, written by m_gates.py (SHA-256 6ec73e503b1e2eb2325290d2253436170139ddd430891e332e2dc32e5ef73a3e)
+# with m_lib.py (SHA-256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with m_gsvc.py (SHA-256 fe5261bea40170cb7b97479bbb2935398c8fd9327d86f2c3e6ff2bfe14ea4573)
+# with h_lib.py (SHA-256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb)
+# with m_screen.py (SHA-256 552616f1f4acd9b9b4db84bb1caa5672c56d34073b9341d824c1fb23dde6bd63)
+# started 2026-11-24 08:26:56 -0700 local (2026-11-24 15:26:56 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   M5, the decay screen (tests/m_screen.c, tests/m_screen.py) on the desktop, as the box will run it: a copy of the box's
+#   stage (tests/m_stage.py box: h_stage.py's in/ and the round's m/), DEBRIS-H's H1 build there (tests/h_build.py: libcft from
+#   0aa997a3, M1, m1h, m1f, its smoke runs), m_screen built from H1's objects (m_screen.py build), then the screen over
+#   DEBRIS-H's seed 1 (2,688 objects) for DEBRIS-H's whole window, 17,280 steps from its T_s, 2 workers (with this gate and
+#   m_screen.py, the desktop's four processes). H1 is run in the root before this gate (tests/h_build.py <root>).
+#    S1 h_build.py ends PASS; m_screen.py build ends PASS (m_screen.c is m1h.c but for the header and RMIN);
+#    S2 the screen: every worker exit 0 and reaching step 17,280; the objects it logs are counted and listed by seed index;
+#    C-M5 (control): the list holds seed indices 1595 and 1178, DEBRIS-H's two decays (M1 decayed them at steps 1396 and
+#       15328 in A256 and A64);
+#    C-M5b (control): a planted object (seed index 0 of a one-object seed at DEBRIS-H's T_s: in the GCRF xy-plane at
+#       6,511,000 m from the centre, at its circular speed with J2's term (GM 3.986004415e14 m^3/s^2, J2 1.0826e-3, R
+#       6,378,136.3 m), bc 0, cram 0.01): its distance stays between RMIN (6,498,137 m) and RMIN + 25 km (6,523,137 m) if the
+#       orbit holds; m_screen must log it, and m1h, run the same way over the same 17,280 steps, must not.
+PASS S1 H1 (tests/h_build.py) in the root: its log h_build.001.log ends '# PASS '; m1h sha256 f9acbf1d2a799fd1b1d02b8c48999a936361f6b20488f2f20b881e1446dc5720
+PASS S1 the root's in/ matches its EXPECTED.sha256 (71 files, 0 differ, 0 unlisted)
+PASS S1 the root's m/ matches its EXPECTED.sha256 (2 files, 0 differ, 0 unlisted)
+PASS S1 m_screen.py build: exit 0: PASS m/EXPECTED.sha256: 2 files, 0 differ or are missing [] | PASS m_screen.c (b2f00d14b9569fd70d0b4f41d2f5b6ef0fb8ab8fc262e85d409142dca37671d4) against in/tests/m1h.c (b37aae29b6a9ce91c77aa4aab7e8481730247f19ad679f2fb04e17239e3de2f7): header 9 lines (DEBRIS-M's), then m1h.c's 906 lines with only the RMIN line replaced | PASS H1's objects, libcft.a and m1h present (all) | PASS built build/m_screen.exe sha256 e5b5bc4a7142a386634da21253f8f8aafd657da4ae9e72e9a5dbb138aa6f5620 (m1h.exe sha256 f9acbf1d2a799fd1b1d02b8c48999a936361f6b20488f2f20b881e1446dc5720 beside)
+PASS S2 the screen over DEBRIS-H's seed, 17,280 steps: exit 0; SCREENED 2 objects: seed indices 1178,1595
+PASS C-M5 (control) 1595 and 1178 in the screen's list: True; the list: 2 objects, (index, step) [(1178, 15274), (1595, 1256)]
+planted, build/m_screen: exit 0; SCREENED 1 objects: seed indices 0; distance at step 17,280: ['6510932.2'] m
+planted, build/m1h: exit 0; SCREENED 0 objects: seed indices ; distance at step 17,280: ['6510932.2'] m
+PASS C-M5b (control) the planted object between RMIN and RMIN + 25 km: m_screen SCREENED 1 objects: seed indices 0; m1h SCREENED 0 objects: seed indices  (must be 1 and 0)
+per-object lists stay in <ledger>/debris-m/desktop/m5-r2/root/screen/
+# 7 checks, 0 failed; ended 2026-11-24 08:29:56 -0700 local

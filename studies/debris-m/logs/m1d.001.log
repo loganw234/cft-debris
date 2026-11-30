@@ -1,0 +1,19 @@
+# m1d.001.log, written by m_gates.py (SHA-256 6ec73e503b1e2eb2325290d2253436170139ddd430891e332e2dc32e5ef73a3e)
+# with m_lib.py (SHA-256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with m_gsvc.py (SHA-256 fe5261bea40170cb7b97479bbb2935398c8fd9327d86f2c3e6ff2bfe14ea4573)
+# with h_lib.py (SHA-256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb)
+# started 2026-11-24 08:30:03 -0700 local (2026-11-24 15:30:03 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   M1(d) again (m1.001.log's M1(d) FAILED by its letter: its first retry came 66 s after the failure, outside the +- 5 s it
+#   asserted, because the service runs one piece at a time and the retry fell due while G256's piece 2 ran; the stop rule
+#   held). The criterion, restated here before this run's data: a new run D2 in M1's root, 3 pieces, G64's abort at 1 ms
+#   (every attempt exits 6), retry 60 s, fail_min 6, fail_window 360 s:
+#    every gap between G64's attempts is at least 60 s (the retry) and at most 60 s + the longest G256 piece's wall time in the
+#    run + 1.5 s (a retry waits for a running piece of the other track; the loop polls at most 1 s apart); the track stops at
+#    the first failed attempt with at least 6 in a row and at least 360 s since the first, not before (the 7th attempt);
+#    G256 records its 3 pieces; the service exits 0.
+init D2: exit 0: init D2: set m1, T_s 2933400, tracks G64 fp64 64 lanes 3 pieces, G256 fp256 64 lanes 3 pieces; clock launch+10 s: T_s due 10 s after init, at speed 20 (a test): T_s due 2026-11-24 08:30:13.908, the last piece's last step due 2026-11-24 08:31:43.908 | clock_map unix_ref 1795534213.908722 t_ref 2933400.0
+PASS M1(d) run D2: G64's attempts 7, every one exit 6: True; gaps ['65.2', '60.2', '60.2', '60.2', '60.2', '60.2'] s (each in [60, 66.9]: 60 + the longest G256 piece 5.4 s + 1.5); the rule's stop at attempt 7; the track stopped after attempt 7 (7 attempts in a row failed over 366 s (the rule: at least 6 and at least 360 s)); G256 recorded 3 of 3; exit 0
+# 1 checks, 0 failed; ended 2026-11-24 08:36:18 -0700 local

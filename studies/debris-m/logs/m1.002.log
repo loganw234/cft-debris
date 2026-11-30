@@ -1,0 +1,56 @@
+# m1.002.log, written by m_gates.py (SHA-256 8031c5b6fabe3f93e56c174e9dd7da9b533bd629ceda580f3043c907dba1eb31)
+# with m_lib.py (SHA-256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with m_gsvc.py (SHA-256 de363b1f033e8df5907ae33d5f180581d6ae2a774c8cfb67ccd761729dc71d3c)
+# with h_lib.py (SHA-256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb)
+# started 2026-11-24 08:46:50 -0700 local (2026-11-24 15:46:50 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   M1, the GPU service on the desktop's software executor (no artifact; a functional test). The stage: tests/m_stage.py m1
+#   (64 objects of DEBRIS-H's seed, DEBRIS-I's I3 sample, and DEBRIS-H's first 4 hours as 24 pieces a format). The clock:
+#   launch +10 s at speed 20, so a piece falls due every 30 s; early 3 s (60 s / 20).
+#    (a) run A, both tracks, all 24 pieces: every piece's runs file is the staged one and carries its hour's bank and
+#        shared values (the stage's per-hour SHA-256); every piece's INIT (j_run's provenance names its SHA-256) is the
+#        base with the previous piece's record's state (recomputed here); and every piece's record equals, in every lane's
+#        state and lane byte, the same boundary of ONE uninterrupted j_run of the 4 hours (4 runs of 240 one-step
+#        segments, --keep-every 40: 24 records), bit for bit, at all 24 boundaries, at binary64 and binary256;
+#    (b) run B, 6 pieces: the service killed by its PID while a piece's j_run runs, then started again: its records equal
+#        run A's, bit for bit, and the restart's rerun compared equal (rewrites.tsv);
+#    (c) run C, 6 pieces: PAUSE created after a recorded piece: no j_run launches while it exists (held >= 45 s, with at
+#        least one piece falling due meanwhile); after its removal a piece launches; then `stop`: the service process
+#        ends within 60 s of the stop file;
+#    (d) run D, 3 pieces, G64's abort at 1 ms (every attempt exits 6), retry 60 s, fail_min 6, fail_window 360 s (the
+#        hour's rule compressed to 6 minutes): every gap between G64's attempts is at least 60 s (the retry) and at most
+#        60 s + the longest G256 piece's wall time in the run + 1.5 s (one piece runs at a time, so a retry waits for the
+#        other track's running piece; the loop polls at most 1 s apart); the track stops at the first failed attempt with
+#        at least 6 in a row and at least 360 s since the first, not before (the 7th attempt); G256 records its 3 pieces;
+#        (m1.001's wording, "spaced 60 s +- 5 s", failed on a 66-s gap of that kind; restated before m1.002's data)
+#    (e) every recorded piece of runs A to D is named by a PIECE line of its service log, and each run's final status.json
+#        names each track's state and next piece;
+#    C-M1 (control): a copy of run B's folder with G64's last record one ulp up in lane 0's x (its manifest hash updated to
+#        match, as if the card had written it): started again, the restart's rerun must report G64 DIFFERENT and stop G64,
+#        and G256's rerun must compare equal.
+tests/m_gsvc.py sha256 de363b1f033e8df5907ae33d5f180581d6ae2a774c8cfb67ccd761729dc71d3c
+tests/m_lib.py sha256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9
+tests/h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+j_run.exe sha256 19d3ad89dbced9a91ad20bb283c69e9ed2f8ffda2370b0ff9574151bcf3310bb (the desktop's build, tests/build_j.sh desktop)
+init A: exit 0: init A: set m1, T_s 2933400, tracks G64 fp64 64 lanes 24 pieces, G256 fp256 64 lanes 24 pieces; clock launch+10 s: T_s due 10 s after init, at speed 20 (a test): T_s due 2026-11-24 08:47:00.849-0700, the last piece's last step due 2026-11-24 08:59:00.849-0700 | clock_map unix_ref 1795535220.8499699 t_ref 2933400.0
+reference fp64: one j_run of 4 runs x 240 segments, exit 0, 87744 bytes, 24 records, sha256 b2a44a2abef3657f02b1c09ab461bb5d60d1abc54f67a898aaf94c77e129427d
+reference fp256: one j_run of 4 runs x 240 segments, exit 0, 345792 bytes, 24 records, sha256 26223cd6ea87cb97b8d55ee978eb703a4dd282b4ece323ecf01862ce1f429649
+run A ended: exit 0
+PASS M1(a) G64: all 24 pieces' runs files are the staged ones, each with its hour's bank and shared values (0 bad: [])
+PASS M1(a) G64: every piece's INIT (by its provenance) is the base with the previous record's state (0 bad: [])
+PASS M1(a) G64: the 24 pieces' records against one uninterrupted j_run's 24 records, every lane's state and lane byte: all equal
+PASS M1(a) G256: all 24 pieces' runs files are the staged ones, each with its hour's bank and shared values (0 bad: [])
+PASS M1(a) G256: every piece's INIT (by its provenance) is the base with the previous record's state (0 bad: [])
+PASS M1(a) G256: the 24 pieces' records against one uninterrupted j_run's 24 records, every lane's state and lane byte: all equal
+init B: exit 0: init B: set m1, T_s 2933400, tracks G64 fp64 64 lanes 6 pieces, G256 fp256 64 lanes 6 pieces; clock launch+10 s: T_s due 10 s after init, at speed 20 (a test): T_s due 2026-11-24 08:58:47.954-0700, the last piece's last step due 2026-11-24 09:01:47.954-0700 | clock_map unix_ref 1795535927.9545548 t_ref 2933400.0
+run B: the service (pid 25692) killed by its PID while G256 piece 3's j_run ran: True
+PASS M1(b) run B: killed mid-piece (True), restarted (exit 0): its 6 pieces' records a track equal run A's (all equal); the restart's reruns ['G64 p3 equal/equal', 'G256 p2 equal/equal']
+init C: exit 0: init C: set m1, T_s 2933400, tracks G64 fp64 64 lanes 6 pieces, G256 fp256 64 lanes 6 pieces; clock launch+10 s: T_s due 10 s after init, at speed 20 (a test): T_s due 2026-11-24 09:01:34.959-0700, the last piece's last step due 2026-11-24 09:04:34.959-0700 | clock_map unix_ref 1795536094.9590683 t_ref 2933400.0
+PASS M1(c) run C: PAUSE held 50 s with 1 piece(s) falling due meanwhile: 0 launches while it existed; a launch after its removal: True; stop (wrote C\STOP.1795536156): the service ended 5.0 s after the stop file (within 60 s)
+init D: exit 0: init D: set m1, T_s 2933400, tracks G64 fp64 64 lanes 3 pieces, G256 fp256 64 lanes 3 pieces; clock launch+10 s: T_s due 10 s after init, at speed 20 (a test): T_s due 2026-11-24 09:02:51.436-0700, the last piece's last step due 2026-11-24 09:04:21.436-0700 | clock_map unix_ref 1795536171.4362538 t_ref 2933400.0
+PASS M1(d) run D: G64's attempts 7, every one exit 6: True; gaps ['65.2', '60.2', '60.2', '60.2', '60.2', '60.2'] s (each in [60, 66.9]); the rule's stop at attempt 7; the track stopped after attempt 7 (7 attempts in a row failed over 366 s (the rule: at least 6 and at least 360 s)); G256 recorded 3 of 3 pieces
+PASS M1(e) runs A to D: every recorded piece has its PIECE line, and every status.json names each track's state and next piece (0 missing: [])
+PASS C-M1 (control) G64's last record one ulp up (lane 0's x, its manifest hash made to match): the restart's rerun reports G64 different and the track stopped; G256's rerun equal (must be different, stopped, equal)
+# 11 checks, 0 failed; ended 2026-11-24 09:09:05 -0700 local

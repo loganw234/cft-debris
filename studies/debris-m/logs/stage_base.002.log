@@ -1,0 +1,29 @@
+# stage_base.002.log, written by m_stage.py (SHA-256 8c6a5d0a290ce63662ac95966f2985cdcdbb3f14670407750ce8c87e04927f17)
+# with m_lib.py (SHA-256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with i_harness.py (SHA-256 091766b0594f57f136f114b552a95144c853c5e8ac0e4a989d18447c343c328b)
+# with i_vals.py (SHA-256 9bbc17e88f6f76084bee0e5bf450448cf28380093eeffe2f6711290d4f603bfd)
+# started 2026-11-27 15:22:11 -0700 local (2026-11-27 22:22:11 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   base: the G tracks' base INIT from a seed file (DEBRIS-H's format: idx cat flags T_s x y z vx vy vz bc cram),
+#   written once to <ledger>/debris-m/gpu-base/<tag>/ with lanes.json and EXPECTED.sha256.
+#    B1 the seed's indices run 0, 1, 2, ...; one T_s for every object, and it is the plan's (3,718,800 s, 2026-11-28
+#       01:00:00 TDB) unless --ts-any (tests only);
+#    B2 the lanes: the seed's objects in index order, less those the screen logged (--exclude: m_screen.py's list), each
+#       exclusion counted; every index excluded is in the seed;
+#    B3 each lane's INIT by DEBRIS-I's route (i_harness.lanes_init: t = T_s, the state, bc; the shared lane params 0) at
+#       binary64 and binary256, equal byte for byte to the standard library's route (exact widening of the binary64 values,
+#       DEBRIS-J's init_row); 210 words a lane.
+PASS B1 seed sha256 534b8e45207aac55a080608375a2e69c5aa5233998be451a2a21e997fc88b862: 2687 objects, T_s 3718800.0 (the plan's 3718800)
+PASS B2 lanes 2687: 2687 seed objects less 0 the screen logged (none)
+PASS image program-d7-fp64 at s = 40: SHA-256 d0a6558b12bf62070b38cf5dee715c9978a4eb68258cc2b74e499f5acbcd53b3, the recorded one (DEBRIS-I's)
+PASS image program-d7-fp64 at s = 1: SHA-256 b7be3a3dba3068a363bbfbff42370294ddab5cfed38c5d32175732069ce63d23, the recorded one (J3's)
+PASS program-d7-fp64: the s = 1 image's bank, bank layout and scratch layout are the s = 40 image's
+PASS B3 fp64: 2687 lanes x 210 words; lanes_init and the standard library's route equal: True; SHA-256 95f6b5499a22bb4beff0fd2b2666394c9d443ffda5df66914e6a0f8bcd0dd63c
+PASS image program-d7-fp256 at s = 40: SHA-256 974d6760c68399df1a4f1c93d5027c41e3f1d6eecb926ade0d0c52181c79f7d9, the recorded one (DEBRIS-I's)
+PASS image program-d7-fp256 at s = 1: SHA-256 e0ea920af60138105d10d225a574d5eec4e3e153ba250df613e0f06849413f5d, the recorded one (J3's)
+PASS program-d7-fp256: the s = 1 image's bank, bank layout and scratch layout are the s = 40 image's
+PASS B3 fp256: 2687 lanes x 210 words; lanes_init and the standard library's route equal: True; SHA-256 97214e8b193eccdd3fe69e04f8252f6f26a5b29b0057e065ea578e4ffaa9d006
+written 3 files and EXPECTED.sha256 (b3fd890b80394bd1a5d18fa63319d1963f61735270f80c658f14dd89c12a83d1) to <ledger>/debris-m/gpu-base/wk1
+# 10 checks, 0 failed; ended 2026-11-27 15:22:13 -0700 local

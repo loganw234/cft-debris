@@ -1,0 +1,7 @@
+{
+ "unix_ref": 1795827530.8169785,
+ "t_ref": 3718800.0,
+ "rule": "real: the UTC of T_s (tai-utc.dat and eq. 2.6)",
+ "tdb_minus_utc_at_ts": 69.18302152725603,
+ "made": 1795818154.5591877
+}

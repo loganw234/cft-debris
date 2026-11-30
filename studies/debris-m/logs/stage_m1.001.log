@@ -1,0 +1,38 @@
+# stage_m1.001.log, written by m_stage.py (SHA-256 00b960b11b44ef7137b6c0701bc3a74c8d0b86dc46a44da7240f4292b8c73857)
+# with m_lib.py (SHA-256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with i_harness.py (SHA-256 091766b0594f57f136f114b552a95144c853c5e8ac0e4a989d18447c343c328b)
+# with i_vals.py (SHA-256 9bbc17e88f6f76084bee0e5bf450448cf28380093eeffe2f6711290d4f603bfd)
+# started 2026-11-24 08:01:42 -0700 local (2026-11-24 15:01:42 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   m1: M1's desktop stage (written once), every file in in/EXPECTED.sha256.
+#    S1 the images as card's C1;
+#    S2 DEBRIS-H's first 4 hours from its T_s (2,933,400 s), each by program_runs_spec with 6 segments of 40 steps (this
+#       script's route), equal byte for byte to runs 0 to 3 of DEBRIS-I's staged I3 runs file (bank, shared values, t);
+#    S3 the 24 pieces cut from them as card's C3; the reference runs file: runs 0 to 3 of DEBRIS-J's staged
+#       day-<fmt>-s1.runs.bin (4 runs of 240 one-step segments), asserted to carry the same banks;
+#    S4 the 64 lanes: DEBRIS-I's I3 sample in batch order, their INIT made here by i_harness.lanes_init from DEBRIS-H's
+#       seed, equal byte for byte to DEBRIS-J's staged init64-<fmt>.bin (DEBRIS-I's 8 batch files joined).
+PASS image program-d7-fp64 at s = 40: SHA-256 d0a6558b12bf62070b38cf5dee715c9978a4eb68258cc2b74e499f5acbcd53b3, the recorded one (DEBRIS-I's)
+PASS image program-d7-fp64 at s = 1: SHA-256 b7be3a3dba3068a363bbfbff42370294ddab5cfed38c5d32175732069ce63d23, the recorded one (J3's)
+PASS program-d7-fp64: the s = 1 image's bank, bank layout and scratch layout are the s = 40 image's
+fp64 hour 0: DE421 em rec 1449 sub 0 [2678400, 4060800] mo rec 1449 sub 0 [2678400, 3024000] su rec 1449 sub 0 [2678400, 4060800]; bank b6c9a3809babb2b4, DEBRIS-I's run 0's b6c9a3809babb2b4: equal (bank, shared, t)
+fp64 hour 1: DE421 em rec 1449 sub 0 [2678400, 4060800] mo rec 1449 sub 0 [2678400, 3024000] su rec 1449 sub 0 [2678400, 4060800]; bank b6c9a3809babb2b4, DEBRIS-I's run 1's b6c9a3809babb2b4: equal (bank, shared, t)
+fp64 hour 2: DE421 em rec 1449 sub 0 [2678400, 4060800] mo rec 1449 sub 0 [2678400, 3024000] su rec 1449 sub 0 [2678400, 4060800]; bank b6c9a3809babb2b4, DEBRIS-I's run 2's b6c9a3809babb2b4: equal (bank, shared, t)
+fp64 hour 3: DE421 em rec 1449 sub 0 [2678400, 4060800] mo rec 1449 sub 0 [2678400, 3024000] su rec 1449 sub 0 [2678400, 4060800]; bank b6c9a3809babb2b4, DEBRIS-I's run 3's b6c9a3809babb2b4: equal (bank, shared, t)
+PASS S2 fp64: 4 hours, this route's banks, shared values and t equal DEBRIS-I's runs 0 to 3 (0 differ)
+PASS S3 fp64: 24 pieces with their hours' banks (0 bad); the reference: 4 runs of 240 segments carrying the same banks (True)
+PASS S4 fp64: the 64 lanes' INIT by lanes_init equals DEBRIS-J's init64 (ee12c82ee9bc745e): True
+PASS image program-d7-fp256 at s = 40: SHA-256 974d6760c68399df1a4f1c93d5027c41e3f1d6eecb926ade0d0c52181c79f7d9, the recorded one (DEBRIS-I's)
+PASS image program-d7-fp256 at s = 1: SHA-256 e0ea920af60138105d10d225a574d5eec4e3e153ba250df613e0f06849413f5d, the recorded one (J3's)
+PASS program-d7-fp256: the s = 1 image's bank, bank layout and scratch layout are the s = 40 image's
+fp256 hour 0: DE421 em rec 1449 sub 0 [2678400, 4060800] mo rec 1449 sub 0 [2678400, 3024000] su rec 1449 sub 0 [2678400, 4060800]; bank f6e20f9d4bb1eed4, DEBRIS-I's run 0's f6e20f9d4bb1eed4: equal (bank, shared, t)
+fp256 hour 1: DE421 em rec 1449 sub 0 [2678400, 4060800] mo rec 1449 sub 0 [2678400, 3024000] su rec 1449 sub 0 [2678400, 4060800]; bank f6e20f9d4bb1eed4, DEBRIS-I's run 1's f6e20f9d4bb1eed4: equal (bank, shared, t)
+fp256 hour 2: DE421 em rec 1449 sub 0 [2678400, 4060800] mo rec 1449 sub 0 [2678400, 3024000] su rec 1449 sub 0 [2678400, 4060800]; bank f6e20f9d4bb1eed4, DEBRIS-I's run 2's f6e20f9d4bb1eed4: equal (bank, shared, t)
+fp256 hour 3: DE421 em rec 1449 sub 0 [2678400, 4060800] mo rec 1449 sub 0 [2678400, 3024000] su rec 1449 sub 0 [2678400, 4060800]; bank f6e20f9d4bb1eed4, DEBRIS-I's run 3's f6e20f9d4bb1eed4: equal (bank, shared, t)
+PASS S2 fp256: 4 hours, this route's banks, shared values and t equal DEBRIS-I's runs 0 to 3 (0 differ)
+PASS S3 fp256: 24 pieces with their hours' banks (0 bad); the reference: 4 runs of 240 segments carrying the same banks (True)
+PASS S4 fp256: the 64 lanes' INIT by lanes_init equals DEBRIS-J's init64 (845ee7037ec7e6a3): True
+staged 56 files and EXPECTED.sha256 (806788a86c290b4fd100c8ef7336fbdb2cfdb530be2425a56e302709aa870887) in <ledger>/debris-m/desktop/m1stage-r1/in
+# 12 checks, 0 failed; ended 2026-11-24 08:01:44 -0700 local

@@ -1,0 +1,33 @@
+# l6.001.log, written by m_analyze.py (SHA-256 54d5b1d2ffbd2741df03c44d70a1d87e355f9a0d3ab083a1b285919c4cf8ae43)
+# with m_lib.py (SHA-256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9)
+# with h_lib.py (SHA-256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb)
+# with h_analyze.py (SHA-256 b1136838b2338581781c742e97fde774f5f8f67731d0920a5707433f6990a9e8)
+# with m_check.py (SHA-256 1e2280f2a784a1c0f105e8fa2a96ea550b68b19d985063ce910d5708de2796aa)
+# with h_check.py (SHA-256 3a9d41ed8a08739e334b03ccff46f77a8f3d46ec94d4bab5d5c27451bba88688)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-11-30 07:05:56 -0700 local (2026-11-30 14:05:56 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   L6, the weekend (DEBRIS-M's plan): every stop, restart, pause, behind piece, mark and fetch stop is logged with its time
+#    and cause, and the clocks' offsets at the launch and at the end. Judged here, from the records:
+#    (i) every such event of either machine has a log line or record row giving its time and its cause. A behind piece's
+#        cause is taken as logged when the log holds failed attempts of that piece itself, or failed attempts of either
+#        track between the last piece of its own track that started on time and its launch, or the piece before it on its
+#        track ended after this piece's first step was due; else NOT LOGGED. (Widened after the dev trial l6-d1, before the
+#        run of record: its first wording counted only failures after the last on-time start of either track, and missed
+#        G256 p144, whose own 26 failed attempts are logged.) A fetch stop is a stop file or a non-200 response (the box's
+#        requests.tsv: its time and its findings).
+#    (ii) the clocks' offsets (the box, the desktop, cft-gpu) logged at the launch and at the end: READ from the lead's
+#        ledger (lead.md), the lines of the DEBRIS-M entries from the launch (2026-11-27) to the run's end (2026-11-30)
+#        that state a clock's agreement or offset.
+#    Every event is listed in time order in the ledger's table; the log carries the counts and the spells.
+the card: log line kinds {'#': 2, 'STAGE': 1, 'TRACK': 4, 'RESUME': 2, 'DEVICE': 1, 'PIECE': 794, 'RETRY': 74, 'END:': 1, 'SUMMARY': 2}; stop or pause files in the run folder none; starts 1; marks 0
+the box: service log line kinds {'CLOCK': 1, 'START': 2, 'REWRITE': 6137, 'DIV': 361, 'LOAD': 3747, 'FETCH': 40, 'CHECK': 40, 'EXIT': 19, 'TRACK': 2, 'END:': 1, 'SUMMARY': 6}
+the box: fetch stop files none; stop or pause files in svc none; p/P (pause) lines in the step logs 0; decays 0; X lines 19
+MEASURED events: box fetch without a 200 1; box start 2; card behind piece 24; card failed attempt 74; card late piece 6
+PASS (i) every stop, restart, pause, behind piece, mark and fetch stop logged with its time and cause: 107 events of those kinds or their causes (failed attempts 74, behind pieces 24 of which 24 with a logged cause, fetches without a 200 1, stops 0, restarts 0, pauses 0, marks 0); 0 without a cause
+READ lead.md line 7631 (entry 2026-11-27 15:02 -0700): - The desktop's clock agrees with the box's within the ssh round trip, about 0.5 s (MEASURED three times at 15:01).
+FAIL (ii) the clocks' offsets logged at the launch and at the end for the box, the desktop and cft-gpu: lines at the launch 1, at the end 0 (lead.md, DEBRIS-M's entries 2026-11-27 15:02 to 2026-11-30 06:46)
+COMPUTED (one-sided) at the launch: the holder cmd.exe was created at 2026-11-27 17:02:34.566 by the desktop's clock (win/wk1.start.json); the G service's first log line is 2026-11-27 17:02:34.967 by cft-gpu's clock; so cft-gpu's clock was at most 0.401 s ahead of the desktop's (no lower bound from these records; none at the end)
+table <ledger>/debris-m/phase2/l6-r1/events.tsv sha256 71f5d7f6d1f049a0db5f8c6260d925d3af47ac0b8a209c426e632f59aeae0527 (107 rows)
+# 2 checks, 1 failed; ended 2026-11-30 07:05:57 -0700 local

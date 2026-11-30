@@ -1,0 +1,69 @@
+# l1.001.log, written by m_analyze.py (SHA-256 56405ecb2c34acd9b44215a9b90bb3ce6cff147dee29ba00db8b9e4f4b7fc279)
+# with m_lib.py (SHA-256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9)
+# with h_lib.py (SHA-256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb)
+# with h_analyze.py (SHA-256 b1136838b2338581781c742e97fde774f5f8f67731d0920a5707433f6990a9e8)
+# with m_check.py (SHA-256 1e2280f2a784a1c0f105e8fa2a96ea550b68b19d985063ce910d5708de2796aa)
+# with h_check.py (SHA-256 3a9d41ed8a08739e334b03ccff46f77a8f3d46ec94d4bab5d5c27451bba88688)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-11-30 07:03:00 -0700 local (2026-11-30 14:03:00 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   L1, the G tracks carried in real time (DEBRIS-M's plan, "The long run's criteria"; fixed before the data):
+#    inputs: the G root's copy equals its COPIED.sha256 (every file listed equal, none unlisted); the card's stage of
+#      record (<ledger>/debris-m/gpu-stage/r3/in) equals its EXPECTED.sha256, whose SHA-256 is the service's
+#      stage_expected_sha256; the base INITs equal the service's SHA-256.
+#    (a) every piece of the window completes: for each track the manifest's rows of kind `run` name pieces 0 to 359 once
+#        each; each record equals its manifest SHA-256, is one record (run 0, segment 40) of every lane, and every lane's t
+#        is T_s + 600 (p + 1) exactly; each good attempt's provenance is DONE and names the staged image's and the piece's
+#        staged SHA-256; and every attempt's provenance (good or failed) names an INIT whose SHA-256 equals the base INIT
+#        with piece p - 1's record's state, rebuilt here (the base itself for p = 0): the chain.
+#    (b) no piece is late: a piece is LATE if its good attempt ended after its last step was due (unix_ref + 15 (40 p +
+#        40)); recounted from the manifest's launch and end, rows of kind `rerun` dropped (verifier-M), held to the
+#        service's status.json, its SUMMARY lines and its PIECE lines.
+#    (c) every call is under 1,000 ms: every call after each attempt's warm-up (its `seg` lines' call_ns; READY: "no call
+#        past 1,000 ms after warm-up"), in every attempt, good or failed.
+#    (d) every piece's device line is J0's: every attempt's device line equals M2's reference D0
+#        (debris-m/gpu/m2-5060/m2ctl/device.txt), which must itself equal J0's (debris-j/gpu/r1/out/j0.001/k1.stdout.txt).
+#    (e) MEASURED: the pieces that start behind (launch after the first step's due time, unix_ref + 15 (40 p + 1)), with
+#        their lags, recounted as (b); reruns (kind `rerun`) counted, not judged.
+#    Beside them, MEASURED: every failed attempt with its time and cause (the log's reason, the provenance's status);
+#    spells (failed attempts of either track, each less than 600 s after the one before); the card's readings before each
+#    attempt (memory used, utilisation; nvidia-smi index 1); one piece at a time (no two attempts overlap).
+PASS inputs: the G root's copy equals COPIED.sha256 (sha256 daa85ed1d0766c75307634047b8fffeb864b50695554e26e332deab95ebe5b20): 4776 files listed, 0 differ or are missing, 0 unlisted
+PASS inputs: the card's stage of record (gpu-stage/r3/in) equals its EXPECTED.sha256 (a456b1b7d257c565; the service's a456b1b7d257c565): 751 files, 0 differ, 0 unlisted
+the run: service.json sha256 e830a95161e5edb22855ee2fb6457269397f9420907bc6f344d8c5a0e7bebfae (created by m_gsvc.py sha256 de363b1f033e8df5907ae33d5f180581d6ae2a774c8cfb67ccd761729dc71d3c); T_s 3718800; unix_ref 1795827530.8169785; T_s due 2026-11-27 17:58:50.817; the last step due 2026-11-30 05:58:50.817
+tracks: G64 fp64, 2687 lanes, 360 pieces, abort 1000 ms; G256 fp256, 2687 lanes, 360 pieces, abort 1000 ms
+PASS (d) M2's reference D0 equals J0's device line (the RTX 5060 Ti's, DEBRIS-J): cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <bus>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug)
+
+# ---- G64 (fp64)
+PASS (a) G64: 360 pieces recorded of 360 (kind run, pieces 0..359 once each: True; 0 duplicate run rows); 0 records not one record (0, 40) with every lane's t at T_s + 600 (p + 1) []; 389 attempts on disk, 389 PIECE lines with an attempt, 0 without; provenance: 0 good attempts not DONE or not the staged image's and piece's SHA-256; the chain: 0 attempts whose INIT SHA-256 is not the base with the previous record's state (360 INITs rebuilt)
+PASS the recount (manifest, kind run; 0 rerun rows dropped) equals the log's PIECE lines and the counters: behind 11, late 1 (status.json 11, 1; SUMMARY 'G64 fp64: state done; pieces recorded 360 of 360; behind 11, late 1; marks 0; attempts 389'); attempts 389 (status.json 389)
+FAIL (b) G64: no piece late: 1 late: p144 by 394.4 s (ended 2026-11-28 18:15:25.266)
+FAIL (c) G64: every call after the warm-up under 1,000 ms, every attempt: 29 attempts with a call of 1,000 ms or more (largest 3778.1 ms); the good pieces' largest call 691.7 ms (median of their largest 257.0 ms); warm-up calls (not judged) up to 220.5 ms
+PASS (d) G64: every attempt's device line equals D0: 0 of 389 differ
+MEASURED (e) G64: 11 pieces started behind: p33 lag 140.1 s (2026-11-27 23:31:25.917), p34 lag 11.5 s (2026-11-27 23:39:17.351), p36 lag 7.1 s (2026-11-27 23:59:12.870), p53 lag 9.6 s (2026-11-28 02:49:15.412), p54 lag 4.9 s (2026-11-28 02:59:10.716), p55 lag 87.7 s (2026-11-28 03:10:33.524), p144 lag 953.5 s (2026-11-28 18:14:59.362), p145 lag 384.9 s (2026-11-28 18:15:30.724), p146 lag 312.6 s (2026-11-28 18:24:18.369), p147 lag 234.6 s (2026-11-28 18:33:00.407), p349 lag 78.2 s (2026-11-30 04:10:24.009)
+MEASURED (e) G64: reruns (kind rerun) 0; failed attempts 29; attempts a piece: {1: 350, 2: 4, 3: 2, 4: 2, 5: 1, 12: 1}
+MEASURED G64 marks: 0 manifest rows with marks (sum 0)
+
+# ---- G256 (fp256)
+PASS (a) G256: 360 pieces recorded of 360 (kind run, pieces 0..359 once each: True; 0 duplicate run rows); 0 records not one record (0, 40) with every lane's t at T_s + 600 (p + 1) []; 405 attempts on disk, 405 PIECE lines with an attempt, 0 without; provenance: 0 good attempts not DONE or not the staged image's and piece's SHA-256; the chain: 0 attempts whose INIT SHA-256 is not the base with the previous record's state (360 INITs rebuilt)
+PASS the recount (manifest, kind run; 0 rerun rows dropped) equals the log's PIECE lines and the counters: behind 13, late 5 (status.json 13, 5; SUMMARY 'G256 fp256: state done; pieces recorded 360 of 360; behind 13, late 5; marks 0; attempts 405'); attempts 405 (status.json 405)
+FAIL (b) G256: no piece late: 5 late: p34 by 133.8 s (ended 2026-11-27 23:51:04.665), p144 by 1795.3 s (ended 2026-11-28 18:38:46.112), p145 by 1215.0 s (ended 2026-11-28 18:39:05.770), p146 by 633.6 s (ended 2026-11-28 18:39:24.442), p147 by 53.3 s (ended 2026-11-28 18:39:44.107)
+FAIL (c) G256: every call after the warm-up under 1,000 ms, every attempt: 45 attempts with a call of 1,000 ms or more (largest 53034.8 ms); the good pieces' largest call 493.2 ms (median of their largest 439.4 ms); warm-up calls (not judged) up to 412.2 ms
+PASS (d) G256: every attempt's device line equals D0: 0 of 405 differ
+MEASURED (e) G256: 13 pieces started behind: p33 lag 197.1 s (2026-11-27 23:32:22.897), p34 lag 699.8 s (2026-11-27 23:50:45.640), p35 lag 119.3 s (2026-11-27 23:51:05.138), p36 lag 63.2 s (2026-11-28 00:00:09.035), p53 lag 25.7 s (2026-11-28 02:49:31.523), p54 lag 23.3 s (2026-11-28 02:59:29.150), p55 lag 68.4 s (2026-11-28 03:10:14.208), p144 lag 2361.1 s (2026-11-28 18:38:26.878), p145 lag 1780.7 s (2026-11-28 18:38:46.545), p146 lag 1200.4 s (2026-11-28 18:39:06.223), p147 lag 619.1 s (2026-11-28 18:39:24.891), p148 lag 38.8 s (2026-11-28 18:39:44.567), p349 lag 201.1 s (2026-11-30 04:12:26.950)
+MEASURED (e) G256: reruns (kind rerun) 0; failed attempts 45; attempts a piece: {1: 352, 2: 4, 4: 2, 10: 1, 27: 1}
+MEASURED G256 marks: 0 manifest rows with marks (sum 0)
+
+# ---- both tracks
+MEASURED one piece at a time: 794 attempts; 0 overlaps
+MEASURED failed attempts 74, by cause: 74 x 'j_run exit 6: j_run: ABORT call N took X ms, over 1000 ms'
+MEASURED the card before the good attempts: memory used median 12 MiB, largest 13603 MiB; utilisation median 0%, largest 48%
+MEASURED spell 1: 2026-11-27 23:28:06.216-0700 to 2026-11-27 23:59:08.549-0700; failed attempts G256 13, G64 5; pieces G256 p33, G256 p34, G256 p36, G64 p33, G64 p34, G64 p36; calls up to 53034.8 ms; the card before them: memory used 13593 to 13603 MiB, utilisation 0 to 60%
+MEASURED spell 2: 2026-11-28 02:48:06.106-0700 to 2026-11-28 03:09:23.090-0700; failed attempts G256 3, G64 4; pieces G256 p53, G256 p54, G256 p55, G64 p53, G64 p54, G64 p55; calls up to 52940.4 ms; the card before them: memory used 13593 to 13595 MiB, utilisation 0 to 57%
+MEASURED spell 3: 2026-11-28 17:58:06.486-0700 to 2026-11-28 18:37:26.070-0700; failed attempts G256 26, G64 18; pieces G256 p144, G64 p144, G64 p146, G64 p147; calls up to 45378.8 ms; the card before them: memory used 3874 to 6495 MiB, utilisation 32 to 98%
+MEASURED spell 4: 2026-11-30 04:08:06.121-0700 to 2026-11-30 04:11:26.510-0700; failed attempts G256 3, G64 2; pieces G256 p349, G64 p349; calls up to 40662.9 ms; the card before them: memory used 13593 to 13593 MiB, utilisation 48 to 58%
+table <ledger>/debris-m/phase2/l1-r1/attempts.tsv sha256 d23bdc5236f496ca72dc0786162384bf6dd3c2ecc1574930454f075fc97b889e (794 rows)
+
+# L1: (a) PASS; (b) FAIL; (c) FAIL; (d) PASS; (e) MEASURED
+# 13 checks, 4 failed; ended 2026-11-30 07:03:13 -0700 local

@@ -1,0 +1,53 @@
+# m6.001.log, written by m_gates.py (SHA-256 6ec73e503b1e2eb2325290d2253436170139ddd430891e332e2dc32e5ef73a3e)
+# with m_lib.py (SHA-256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with m_gsvc.py (SHA-256 fe5261bea40170cb7b97479bbb2935398c8fd9327d86f2c3e6ff2bfe14ea4573)
+# with h_lib.py (SHA-256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb)
+# with m_stage.py (SHA-256 f6f3b004185ff2257b84a67080538977f13fb407eddf7d5d9b96e869d200fae8)
+# with i_harness.py (SHA-256 091766b0594f57f136f114b552a95144c853c5e8ac0e4a989d18447c343c328b)
+# with i_vals.py (SHA-256 9bbc17e88f6f76084bee0e5bf450448cf28380093eeffe2f6711290d4f603bfd)
+# with i_analyze.py (SHA-256 71e72f51de5bce70dc0cd8d2bfb21370614b2018721bde9f4a33e67a34995df1)
+# started 2026-11-24 08:31:21 -0700 local (2026-11-24 15:31:21 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   M6, the Moon's boundary (DEBRIS-I-build.md section 7: a block ending exactly on a DE421 boundary evaluates its last
+#   stage on the earlier sub-interval, where M1 takes the later): the program (degree 7, the s = 40 images) on the desktop's
+#   executor (j_run, no artifact) over the two hourly blocks either side of the Moon's boundary at 2026-12-02 00:00 TDB
+#   (4,060,800 s): block 1 from 4,057,200 s (DE421's sub-interval chosen at its start, the earlier one, its last stage at the
+#   boundary) and block 2 from 4,060,800 s (the later one); 64 objects, DEBRIS-I's I3 sample in its batch order, from
+#   DEBRIS-H's seed's binary64 states with T_s set to 4,057,200 s (initial conditions only: both sides start from the same
+#   states); 480 steps, 12 boundaries; at binary64 and binary256. Against M1 with the program's forces (m1i traj --model
+#   prog) at cft64 and cft256.
+#    criterion (DEBRIS-I's I3, i_analyze.i3_compare): at every boundary and object, every component, |program at p - M1 at
+#       the matching kind| <= 64 n 2^-p S + T_frame (p = 53 or 237; positions S = 7e6 m, T_frame = 1e-3 m; velocities
+#       8e3 m/s, 1e-6 m/s); t exact; binary64 / cft64 and binary256 / cft256; binary64 / native64 reported beside.
+#    C-M6 (control, binary64): block 2 given the Moon's coefficients of the sub-interval 4 days on (from 4,406,400 s), its
+#       start and length kept: the criterion must FAIL somewhere in block 2.
+M1 cft64 --model prog: output sha256 68c9c31ce4bc60f93c0f4d01297c7436ddb0db19dc95a38b3f11dcf37bfc6306
+M1 native64 --model prog: output sha256 8cbad078625491f7bcdf2a84c2148045b0ed1137b97d3863f2d3a024fef95a99
+M1 cft256 --model prog: output sha256 3c2c3b60455f80d125ecd315f61047c675dbe896a79eb066c9b9e9e20b3f0982
+PASS image program-d7-fp64 at s = 40: SHA-256 d0a6558b12bf62070b38cf5dee715c9978a4eb68258cc2b74e499f5acbcd53b3, the recorded one (DEBRIS-I's)
+PASS image program-d7-fp64 at s = 1: SHA-256 b7be3a3dba3068a363bbfbff42370294ddab5cfed38c5d32175732069ce63d23, the recorded one (J3's)
+PASS program-d7-fp64: the s = 1 image's bank, bank layout and scratch layout are the s = 40 image's
+fp64 block 1 from 4057200 s: DE421 em rec 1449 sub 0 [2678400, 4060800] mo rec 1449 sub 3 [3715200, 4060800] su rec 1449 sub 0 [2678400, 4060800]
+fp64 block 2 from 4060800 s: DE421 em rec 1449 sub 1 [4060800, 5443200] mo rec 1449 sub 4 [4060800, 4406400] su rec 1449 sub 1 [4060800, 5443200]
+PASS fp64: the blocks straddle the Moon's boundary: block 1's sub-interval ends at 4060800, block 2's starts at 4060800 (the boundary 4060800)
+program m6-fp64: runs 7513da783f94165cfc352f3eefb2849b231afe3c8a4347374d8c32df9d01c5f8, init 450fe5a4b0e3271efe4dc7f99ccf43cd8b9cd4a51cc9682a8ba69230b43c4104, records d992e7911ab9313866af666e91c8c0c22444eee5618a830368debaf103be7019; marks 0
+PASS M6 fp64 against cft64: 4608 values at 12 boundaries x 64 objects; share of the tolerance median 2.66e-06, largest 0.000205; t mismatches 0; over 0
+(beside) M6 fp64 against native64: 4608 values at 12 boundaries x 64 objects; share of the tolerance median 2.66e-06, largest 0.000205; t mismatches 0; over 0
+fp64 at step 240 (block 1's last boundary, the Moon's boundary): share of the tolerance largest 3.86e-05 over 64 objects
+fp64 at step 280 (block 2's first): share of the tolerance largest 5.28e-05 over 64 objects
+C-M6: the Moon's sub-interval 4 days on: mo rec 1449 sub 5 [4406400, 4752000]
+program m6c-fp64: runs 3d30e6d5162431fb52fa63a4b80c8cbef5522bf1c63e200cf5730cd20f3f8041, init 450fe5a4b0e3271efe4dc7f99ccf43cd8b9cd4a51cc9682a8ba69230b43c4104, records d468bd4b6c4a3a992dad9829649ae9e2d0e9de19479a025693824e324268d8c2; marks 0
+PASS C-M6 (control) block 2 with the Moon's coefficients 4 days on (39 shared values changed; lmo and tmo kept: True): 2304 values over the tolerance in block 2 (must be > 0)
+PASS image program-d7-fp256 at s = 40: SHA-256 974d6760c68399df1a4f1c93d5027c41e3f1d6eecb926ade0d0c52181c79f7d9, the recorded one (DEBRIS-I's)
+PASS image program-d7-fp256 at s = 1: SHA-256 e0ea920af60138105d10d225a574d5eec4e3e153ba250df613e0f06849413f5d, the recorded one (J3's)
+PASS program-d7-fp256: the s = 1 image's bank, bank layout and scratch layout are the s = 40 image's
+fp256 block 1 from 4057200 s: DE421 em rec 1449 sub 0 [2678400, 4060800] mo rec 1449 sub 3 [3715200, 4060800] su rec 1449 sub 0 [2678400, 4060800]
+fp256 block 2 from 4060800 s: DE421 em rec 1449 sub 1 [4060800, 5443200] mo rec 1449 sub 4 [4060800, 4406400] su rec 1449 sub 1 [4060800, 5443200]
+PASS fp256: the blocks straddle the Moon's boundary: block 1's sub-interval ends at 4060800, block 2's starts at 4060800 (the boundary 4060800)
+program m6-fp256: runs 6869f2c95b77c15197ccb2a9a738aa4c363c523692fa285c637aa039c54c3701, init e55711fe3586dafcd8b1f24df9c449e30cffee37e9749c16030f3d9018d84543, records 05959443738e46320d4a3ab6edb638a65a56ba8a20c256fdc36de027a79a3d8d; marks 0
+PASS M6 fp256 against cft256: 4608 values at 12 boundaries x 64 objects; share of the tolerance median 5.22e-07, largest 1.15e-05; t mismatches 0; over 0
+fp256 at step 240 (block 1's last boundary, the Moon's boundary): share of the tolerance largest 3.89e-06 over 64 objects
+fp256 at step 280 (block 2's first): share of the tolerance largest 5.53e-06 over 64 objects
+# 11 checks, 0 failed; ended 2026-11-24 08:37:24 -0700 local

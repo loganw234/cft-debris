@@ -1,0 +1,26 @@
+# check_slot02, log 001, written 2026-11-27 21:00:35 -0700
+# script h_check.py sha256 3a9d41ed8a08739e334b03ccff46f77a8f3d46ec94d4bab5d5c27451bba88688
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# host Linux 6.8.0-139-generic x86_64; python 3.12.3
+# CRITERIA (stated in the script before its data; asserted below):
+#   H-e, the check (DEBRIS-F's F6 repeated at each slot): the eligibility, the reference, the methods, the miss and its
+#   parts as this script's header states them. ASSERTED for every check: T1 (every method's miss vector moves by the
+#   reference's velocity x 1 s within 1% of |v|) and T3 (each (B) misses the next check's reference, mean motion more
+#   than 1e-3 rev/day apart, by more than 100 km); every checkpoint file used matches the manifest's SHA-256.
+#   MEASURED (no pass condition), per method: the count, median and 90th percentile (the ceil(0.9 n)-th smallest) of the
+#   miss, with and without the flagged fits; the medians of its parts' sizes.
+PASS every seed object's set is found in S_H0 (2687 of 2687)
+# slot 2: 4 files (gp-stations.csv sha256 e5339e260f12bc88a499ed519be5f5e042271d0caa26a47d74b30e2d72d21d7d, gp-fengyun-1c-debris.csv sha256 bf6467728682a4dd94e83eaf595b466491f8fca6b70d5b4e054e726aad88fabb, gp-iridium-33-debris.csv sha256 ceb3806d1c7b1bf6b034f823661350eef12a8ee967d7cb5da7e3139eef4f3f12, gp-cosmos-2251-debris.csv sha256 55bc8aee8129afe6ea69352be08a8ff45dd98db0b2e56fe2bf2c15e68b632d83), 2701 objects of ephemeris type 0
+# counts: {'absent': 0, 'not_later': 1872, 'before_ts': 815, 'decayed': 0, 'no_checkpoint': 0, 'hash_refused': 0, 'eligible': 0}; new sets of objects the seed does not hold: 14
+PASS T1 the time tag: all 0 check-methods moved by v x 1 s within 1% of |v| (0 do not)
+PASS T3 swapped identities: 0 of 0 checks compared, 0 within 100 km
+# per-object table slot02.tsv, 0 rows, sha256 03af24d6fadcc3a8c070f44c1230e376ec730682d7772ccb7a6bf42a841b3420
+MEASURED slot 2 A256 all: n 0
+MEASURED slot 2 A256 without flagged fits: n 0
+MEASURED slot 2 A64 all: n 0
+MEASURED slot 2 A64 without flagged fits: n 0
+MEASURED slot 2 A64f all: n 0
+MEASURED slot 2 A64f without flagged fits: n 0
+MEASURED slot 2 B all: n 0
+MEASURED slot 2 B without flagged fits: n 0
+# PASS 

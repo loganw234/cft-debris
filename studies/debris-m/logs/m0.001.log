@@ -1,0 +1,17 @@
+# m0.001.log, written by m_gates.py (SHA-256 da5bbe0a935094826bf3cc1d4757e31e242c820754431fdcd291f041a7cf2a37)
+# with m_lib.py (SHA-256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with m_gsvc.py (SHA-256 fe5261bea40170cb7b97479bbb2935398c8fd9327d86f2c3e6ff2bfe14ea4573)
+# with h_lib.py (SHA-256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb)
+# started 2026-11-24 08:01:44 -0700 local (2026-11-24 15:01:44 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   M0, the frame table: frame_h0.bin's SHA-256 equals the one DEBRIS-H recorded (dd69fe0b..., its service.json and
+#   h0_gate); and its span covers T_s - 1 hour to T_s + 61 hours (T_s = 3,718,800 s, 2026-11-28 01:00:00 TDB), and M6's two
+#   blocks (2026-12-01 23:00 to 2026-12-02 01:00 TDB): every time t there has k = floor((t - t0) / h) with k - 2 >= 0 and
+#   k + 3 < nk, M1's own rule (src/m1_physics.h, ph_frame_at), from the table's header t0, h and nk.
+PASS M0 frame_h0.bin SHA-256 dd69fe0bc21e903bb3af9f4ee6711a0487cc96d040629bf26e3a3b62a635c82f (DEBRIS-H's dd69fe0bc21e903bb3af9f4ee6711a0487cc96d040629bf26e3a3b62a635c82f)
+PASS M0 the window 3715200 to 3938400 s lies in the table's usable span [85888.0, 6307712.0) (t0 85376.0, h 256.0, nk 24309)
+PASS M0 M6's blocks 4057200 to 4064400 s lie in it
+the table's note: DEBRIS-H H0 window table: TDB 2026-10-17 00:00 to 2026-12-28 00:00, h 256 s
+# 3 checks, 0 failed; ended 2026-11-24 08:01:44 -0700 local

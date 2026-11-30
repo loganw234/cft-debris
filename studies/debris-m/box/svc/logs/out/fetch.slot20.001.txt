@@ -1,0 +1,6 @@
+h_fetch.py sha256 98597766b7a59d8ab20eac2da8e51087d683c791a5b3645f6f4280b6e23e4db0; slot 20; live mode
+kept stations: 18 rows, 2936 bytes (1029 on the wire, gzip), sha256 d3882218633b8384bdb1ad72409110283b0718f9c2bdfe799ea47c6993c07d9b 
+kept fengyun-1c-debris: 1990 rows, 301833 bytes (114028 on the wire, gzip), sha256 484a609579d93d83aa48d1f9273e56afd0f6c0192f16c6fd973758b01fb9030b 
+kept iridium-33-debris: 109 rows, 16841 bytes (16841 on the wire, none), sha256 5684b038ba9e57771c7bb36f338bc60a4a5dd80a04666ccf1cdf7303de6d4863 
+kept cosmos-2251-debris: 582 rows, 89754 bytes (89754 on the wire, none), sha256 b1be485b7008cb06f8493e1112e5adeb64b729d097868a0156c82d8d3f891c39 
+slot 20: ok (exit 0)

@@ -1,0 +1,6 @@
+# h_service summary, 2026-11-30 06:15:02 -0700; log service.001.log
+track A256 kind cft256 state done workers 18 restarts 0 last_step 14400 last_lag_s 922.17555 checkpoints 361 latest 14400
+track A64 kind native64 state done workers 1 restarts 0 last_step 14400 last_lag_s -59.921901 checkpoints 361 latest 14400
+fetch: last {'slot': 20, 'code': 0, 'result': {'status': 'ok', 'bodies': 4, 'note': ''}, 'time': 1796032856.8591702}; stopped False
+check: last {'slot': 20, 'code': 1, 'time': 1796033206.283923}
+manifest: 6859 files

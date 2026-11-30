@@ -1,0 +1,493 @@
+# box.001.log, written by m_analyze.py (SHA-256 5388ba2e0e478649f349419c0895975261fc0cc5bf81bd95b96457f1048c21d9)
+# with m_lib.py (SHA-256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9)
+# with h_lib.py (SHA-256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb)
+# with h_analyze.py (SHA-256 b1136838b2338581781c742e97fde774f5f8f67731d0920a5707433f6990a9e8)
+# with m_check.py (SHA-256 1e2280f2a784a1c0f105e8fa2a96ea550b68b19d985063ce910d5708de2796aa)
+# with h_check.py (SHA-256 3a9d41ed8a08739e334b03ccff46f77a8f3d46ec94d4bab5d5c27451bba88688)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-11-30 07:04:13 -0700 local (2026-11-30 14:04:13 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   L3, the box's run: DEBRIS-H's H7 (a), (c), (d) and (f), as H7 states them (tests/h_analyze.py's criteria, below), on
+#    this run's records (<ledger>/debris-m/box/r1). H7 (b) and (e) are MEASURED, not judged (the plan: S004 shares the box
+#    all weekend): h_analyze's checks for them are written here as MEASURED lines, each saying what H7's letter would read.
+#    inputs, in place of h_analyze's check_inputs (DEBRIS-H's own copies): every file of the ledger's box/r1 equals
+#    box/MANIFEST.r1.copy-001.sha256 (the box's own hashes) and none is unlisted; the leap-second file is the stage's
+#    (h_analyze.LEAPS_SHA). (d)'s copy check uses that manifest where DEBRIS-H's used its copy-003.
+#    h_analyze's METHODS is narrowed to A256, A64 and B (this run had no A64f track; its tables' A64f columns are empty);
+#    its fetch rule's resumes: none (the fetcher never stopped). Nothing else in h_analyze is changed.
+#   L4, the box's half, MEASURED, no pass condition: h_analyze's measurements of A256, A64 and (B) by horizon e - e0 and
+#    its other cells; the G half is tests/m_check.py check's log.
+#   L6, the box's side, MEASURED: h_analyze's timeline (starts, restarts, exits, pauses, fetch and check ends), the
+#    restarts' REWRITE comparisons, the decays.
+#   INPUTS, before any data is used: the repository's copies (studies/debris-h/box/) equal SHA256SUMS.box; every file read
+#     from the ledger's r2/svc/ but the checkpoints equals MANIFEST.copy-003.sha256, and those folders hold no file it does
+#     not list; every checkpoint equals the run's own svc/manifest.tsv (and copy-003 where it lists it); seed_meta.tsv and
+#     the leap-second file equal their recorded SHA-256.
+#   H7, as the plan fixed it before the run (studies/DEBRIS-H-plan.md, "H7. The long run"):
+#    (a) the fetches: every slot's requests logged; at most one request per file per slot; every 200's body archived with
+#        its SHA-256; any other response stopped the fetcher at once, with no later request. Read from requests.tsv,
+#        slots.tsv, the service log's FETCH and SLOTS lines, the slot folders and the stop files. A request that got no
+#        response is not a response; the plan's fetcher rule stops the fetcher at the second slot in a row without one,
+#        held here to the same terms (stop file, no later request), and a slot ends at its first request without one.
+#        Fetching after a stop resumed only on Logan's word (--resumed; lead.md 2026-11-20 19:11 and 21:03).
+#    (b) the checks: every eligible new set checked, or listed with its reason. Eligible means a later epoch than the last
+#        set checked for that object, an epoch no earlier than T_s, the object not decayed, and the fetcher not stopped.
+#        T1 and T3 pass on every check. Recomputed here: per catalogue number, the latest ephemeris-type-0 set in the
+#        slot's archived files (h_check.py's rule); the last set checked from the seed's epoch and the earlier tables; a
+#        decay from the step logs' D lines, at the checkpoint the check used; T1 from the check logs; T3 recomputed from
+#        the tables' (B) positions and references and the files' mean motions, as h_check.py's t3().
+#    (c) the sanity bound: over the run, (A256)'s median miss at horizons e - e0 under 24 hours is at most 5 km, over at
+#        least 20 checks; with fewer, NOT DETERMINED, never passed. Every check, flagged fits in; e - e0 from the epochs.
+#    (d) the checkpoints: every 40 steps of each track, all files present, each hash matching the manifest (re-checked
+#        here on the ledger's copies, with the files' object ranges tiling the seed). A sample of 10 segments per track
+#        re-propagated by seg equals checkpoint k + 1's bytes (the box's audit.001.log, read here).
+#    (e) the pacing: in every clock hour with foreign load under 5% of 36 CPUs and no pause, no step of any track is late,
+#        over at least 6 such hours; with fewer, NOT DETERMINED. A clock hour is [H, H + 3600 s) for a whole hour H, every
+#        hour in which some step is due (the first and last are partial); its foreign load is the sum of foreign_cpu_s of
+#        the service log's LOAD lines whose interval begins in it, over 36 times the sum of their lengths (the lead's
+#        visit7b/8b rule); a pause is any p or P line of a step log or a pause-file line of the service log. A step is late
+#        when it finishes after its due time (lag > 0) and belongs to the hour of its due time. Elsewhere, measured: the
+#        share of late steps, the largest lag, and each late stretch (per track, the union over its workers of [due,
+#        finish] of every late step) with its length: the time the track took to be on time again.
+#    (f) the kinds: at T_s the cft256 and native64 positions of the first seed are equal (the service's DIV line at k 0,
+#        and recomputed here from the k 0 checkpoints). After that, a measurement: every DIV line's median and largest
+#        distance over the objects (recomputed here at the last checkpoint).
+#   MEASUREMENTS (the plan's statistics, fixed before the run), for (A256), (A64), (A64f) and (B), per slot and over the
+#     run: the miss's median and 90th percentile (the ceil(0.9n)-th smallest), and the same for |R|, |A| and |C|; by horizon
+#     e - e0 (<6 h, 6-24 h, 1-2 d, 2-3 d, 3-7 d, >=7 d), the run's age e - T_s (<6 h, 6-24 h, 1-2 d, 2-3 d), perigee
+#     band (<500, 500-800, >=800 km), the seed set's age at T_s (<=1 d, 1-3, 3-7, >7) and the sign of the fitted bc;
+#     with and without the flagged fits (flags1 & 3); a cell of fewer than 20 checks gives its count and median only; the
+#     share of checks in which (A256) misses less than (B) (checks cluster by object and update: not independent
+#     trials); the distinct objects checked, and the checks per object; the kinds' divergence at every checkpoint.
+#     Every check's reference is the catalogue's new set through SGP4, not the truth: a miss is a distance from it.
+#   DEFINED AFTER THE DATA (no pass condition; beside verdicts they do not change; Logan's rulings, lead.md 2026-11-19
+#     05:08 and 15:10):
+#    (e) split: a qualifying hour begins on time if at its first second every worker of every track has finished every
+#        step due before that second, else it begins behind; per qualifying hour, its kind, late steps and largest lag.
+#    (b) split: per T3 hit, its slot, the two objects (seed indices here; catalogue numbers, groups and designators in the
+#        ledger only), the T3 distance, the two references' distance, each object's own (B) miss, each new set's argument
+#        of perigee plus mean anomaly at its epoch, and the differences of inclination and RAAN; per group over the run,
+#        the share of checked sets whose argp + M lies within 5 and within 1 degree of the ascending node.
+PASS inputs: the ledger's box/r1 equals box/MANIFEST.r1.copy-001.sha256 (sha256 9caf23dcbafe69b8755817d8fe3bbdf9970b44eb53c5968d4e56e3a72cd0a259): 7483 files listed, 0 differ or are missing, 0 unlisted
+PASS inputs: the leap-second file (the box stage's in/orekit/tai-utc.dat) sha256 3524e1ae34d67e85, h_analyze's 3524e1ae34d67e85
+# the run: T_s 0x1.c5f4800000000p+21 TDB s (11-27 17:58:50 local), 2687 objects, steps 1..14400, tracks A256 cft256 x18, A64 native64 x1; unix_ref 1795827530.816978; seed_meta.tsv sha256 2dccb6b64f6290b9324900d78232b0149a988754db77c4b2a8bc8782b2628265
+
+# ---- the long run's timeline (the service log; local -0700)
+# 2026-11-27T22:22:45 CLOCK unix_ref 1795827530.816978 t_ref 0x1.c5f4800000000p+21 (real: the UTC of T_s (tai-utc.dat and eq. 2.6)); the end step 14400 is due at 1796043530.817
+# 2026-11-27T22:22:45 START A256 (cft256): 18 workers from the seed, k0 0; pids [4115851, 4115852, 4115853, 4115854, 4115855, 4115856, 4115857, 4115858, 4115859, 4115860, 4115861, 4115862, 4115863, 4115864, 4115865, 4115866, 411
+# 2026-11-27T22:22:45 START A64 (native64): 1 workers from the seed, k0 0; pids [4115869]; start of the supervisor
+# 2026-11-28T01:00:32 FETCH slot 1 ended: code 0, {'status': 'ok', 'bodies': 4, 'note': ''}
+# 2026-11-28T01:00:33 CHECK slot 1 ended: code 0
+# 2026-11-28T04:00:35 FETCH slot 2 ended: code 0, {'status': 'ok', 'bodies': 4, 'note': ''}
+# 2026-11-28T04:00:36 CHECK slot 2 ended: code 0
+# 2026-11-28T07:00:31 FETCH slot 3 ended: code 0, {'status': 'ok', 'bodies': 4, 'note': ''}
+# 2026-11-28T07:00:32 CHECK slot 3 ended: code 0
+# 2026-11-28T10:00:38 FETCH slot 4 ended: code 0, {'status': 'ok', 'bodies': 4, 'note': ''}
+# 2026-11-28T10:05:20 CHECK slot 4 ended: code 0
+# 2026-11-28T13:00:31 FETCH slot 5 ended: code 0, {'status': 'ok', 'bodies': 4, 'note': ''}
+# 2026-11-28T13:08:44 CHECK slot 5 ended: code 0
+# 2026-11-28T16:01:11 FETCH slot 6 ended: code 4, {'status': 'noresponse', 'bodies': 1, 'note': 'no response for fengyun-1c-debris: TimeoutError: The read operation timed out'}
+# 2026-11-28T16:01:12 CHECK slot 6 ended: code 0
+# 2026-11-28T19:00:31 FETCH slot 7 ended: code 0, {'status': 'ok', 'bodies': 4, 'note': ''}
+# 2026-11-28T19:07:51 CHECK slot 7 ended: code 1
+# 2026-11-28T22:00:40 FETCH slot 8 ended: code 0, {'status': 'ok', 'bodies': 4, 'note': ''}
+# 2026-11-28T22:00:42 CHECK slot 8 ended: code 0
+# 2026-11-29T01:00:31 FETCH slot 9 ended: code 0, {'status': 'ok', 'bodies': 4, 'note': ''}
+# 2026-11-29T01:10:00 CHECK slot 9 ended: code 1
+# 2026-11-29T04:00:34 FETCH slot 10 ended: code 0, {'status': 'ok', 'bodies': 4, 'note': ''}
+# 2026-11-29T04:00:36 CHECK slot 10 ended: code 0
+# 2026-11-29T07:00:32 FETCH slot 11 ended: code 0, {'status': 'ok', 'bodies': 4, 'note': ''}
+# 2026-11-29T07:13:03 CHECK slot 11 ended: code 1
+# 2026-11-29T10:00:35 FETCH slot 12 ended: code 0, {'status': 'ok', 'bodies': 4, 'note': ''}
+# 2026-11-29T10:09:18 CHECK slot 12 ended: code 1
+# 2026-11-29T13:00:33 FETCH slot 13 ended: code 0, {'status': 'ok', 'bodies': 4, 'note': ''}
+# 2026-11-29T13:00:35 CHECK slot 13 ended: code 0
+# 2026-11-29T16:00:39 FETCH slot 14 ended: code 0, {'status': 'ok', 'bodies': 4, 'note': ''}
+# 2026-11-29T16:00:41 CHECK slot 14 ended: code 0
+# 2026-11-29T19:00:33 FETCH slot 15 ended: code 0, {'status': 'ok', 'bodies': 4, 'note': ''}
+# 2026-11-29T19:00:35 CHECK slot 15 ended: code 0
+# 2026-11-29T22:00:31 FETCH slot 16 ended: code 0, {'status': 'ok', 'bodies': 4, 'note': ''}
+# 2026-11-29T22:00:33 CHECK slot 16 ended: code 0
+# 2026-11-30T01:00:31 FETCH slot 17 ended: code 0, {'status': 'ok', 'bodies': 4, 'note': ''}
+# 2026-11-30T01:11:31 CHECK slot 17 ended: code 0
+# 2026-11-30T04:00:41 FETCH slot 18 ended: code 0, {'status': 'ok', 'bodies': 4, 'note': ''}
+# 2026-11-30T04:00:43 CHECK slot 18 ended: code 0
+# 2026-11-30T07:00:32 FETCH slot 19 ended: code 0, {'status': 'ok', 'bodies': 4, 'note': ''}
+# 2026-11-30T07:19:17 CHECK slot 19 ended: code 0
+# 2026-11-30T10:00:56 FETCH slot 20 ended: code 0, {'status': 'ok', 'bodies': 4, 'note': ''}
+# 2026-11-30T10:06:46 CHECK slot 20 ended: code 1
+# 2026-11-30T12:57:51 EXIT A64 worker 0 of 1 (pid 4115869): code 0
+# 2026-11-30T12:57:51 TRACK A64 done: checkpoint 14400 complete
+# 2026-11-30T12:58:52 EXIT A256 worker 14 of 18 (pid 4115865): code 0
+# 2026-11-30T12:59:31 EXIT A256 worker 1 of 18 (pid 4115852): code 0
+# 2026-11-30T13:00:44 EXIT A256 worker 6 of 18 (pid 4115857): code 0
+# 2026-11-30T13:02:24 EXIT A256 worker 9 of 18 (pid 4115860): code 0
+# 2026-11-30T13:02:53 EXIT A256 worker 16 of 18 (pid 4115867): code 0
+# 2026-11-30T13:03:47 EXIT A256 worker 10 of 18 (pid 4115861): code 0
+# 2026-11-30T13:03:56 EXIT A256 worker 0 of 18 (pid 4115851): code 0
+# 2026-11-30T13:04:49 EXIT A256 worker 8 of 18 (pid 4115859): code 0
+# 2026-11-30T13:05:33 EXIT A256 worker 12 of 18 (pid 4115863): code 0
+# 2026-11-30T13:06:12 EXIT A256 worker 17 of 18 (pid 4115868): code 0
+# 2026-11-30T13:07:05 EXIT A256 worker 13 of 18 (pid 4115864): code 0
+# 2026-11-30T13:07:06 EXIT A256 worker 11 of 18 (pid 4115862): code 0
+# 2026-11-30T13:09:57 EXIT A256 worker 15 of 18 (pid 4115866): code 0
+# 2026-11-30T13:10:26 EXIT A256 worker 2 of 18 (pid 4115853): code 0
+# 2026-11-30T13:11:56 EXIT A256 worker 5 of 18 (pid 4115856): code 0
+# 2026-11-30T13:12:03 EXIT A256 worker 3 of 18 (pid 4115854): code 0
+# 2026-11-30T13:14:13 EXIT A256 worker 4 of 18 (pid 4115855): code 0
+# 2026-11-30T13:15:02 EXIT A256 worker 7 of 18 (pid 4115858): code 0
+# 2026-11-30T13:15:02 TRACK A256 done: checkpoint 14400 complete
+# 2026-11-30T13:15:02 END: tracks {'A256': 'done', 'A64': 'done'}
+MEASURED restarts 0; REWRITE comparisons 6137, with a difference 0
+MEASURED A256: the last step 14400 finished at 11-30 06:15:02 by w07of18, 971.5 s after its due time
+MEASURED A64: the last step 14400 finished at 11-30 05:57:50 by w00of01, -59.9 s after its due time
+
+# ---- H7(a) the fetches
+MEASURED requests: 78 (200 77, noresponse 1); slots attempted 20: 1 ok, 2 ok, 3 ok, 4 ok, 5 ok, 6 noresponse, 7 ok, 8 ok, 9 ok, 10 ok, 11 ok, 12 ok, 13 ok, 14 ok, 15 ok, 16 ok, 17 ok, 18 ok, 19 ok, 20 ok
+PASS (a) every slot's requests logged: 20 slots in slots.tsv, each with FETCH started and ended lines in the service log, its 200s equal to its bodies and its archive folder, every request inside its slot's interval, in time order (0 problems)
+PASS (a) at most one request per file per slot: 78 (slot, group) pairs requested, 0 more than once
+PASS (a) every 200's body archived with its SHA-256: 77 bodies, each present in the ledger's slot folder with the logged size and SHA-256 (0 not)
+# slot 6: a request without a response (fengyun-1c-debris), the first slot in a row: the slot ends, the fetcher goes on
+PASS (a) any other response stopped the fetcher at once, with no later request (and the second slot in a row without a response likewise, until the resume on Logan's word at slot(s) ); slots after 20: none attempted (0 problems)
+# requests.tsv findings: 31 x 'FINDING equal to the previous body'
+# requests.tsv findings: 1 x 'TimeoutError: The read operation timed out'
+RESULT H7(a): PASS
+
+# ---- H7(b) the checks
+# slots fetched [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]; checked [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]; fetched but not checked (the fetcher stopped in that slot): []
+# slot  1: files stations,fengyun-1c-debris,iridium-33-debris,cosmos-2251-debris; recomputed absent 0, not later 2159, before T_s 528, eligible 0; table {}; T3 0 of 0 compared, 0 within 100 km
+# slot  2: files stations,fengyun-1c-debris,iridium-33-debris,cosmos-2251-debris; recomputed absent 0, not later 1872, before T_s 815, eligible 0; table {}; T3 0 of 0 compared, 0 within 100 km
+# slot  3: files stations,fengyun-1c-debris,iridium-33-debris,cosmos-2251-debris; recomputed absent 1, not later 1871, before T_s 815, eligible 0; table {}; T3 0 of 0 compared, 0 within 100 km
+# slot  4: files stations,fengyun-1c-debris,iridium-33-debris,cosmos-2251-debris; recomputed absent 1, not later 1551, before T_s 759, eligible 376; table {'checked': 376}; T3 376 of 376 compared, 0 within 100 km
+# slot  5: files stations,fengyun-1c-debris,iridium-33-debris,cosmos-2251-debris; recomputed absent 2, not later 1476, before T_s 563, eligible 646; table {'checked': 646}; T3 646 of 646 compared, 0 within 100 km
+# slot  6: files stations; recomputed absent 2681, not later 5, before T_s 1, eligible 0; table {}; T3 0 of 0 compared, 0 within 100 km
+# slot  7: files stations,fengyun-1c-debris,iridium-33-debris,cosmos-2251-debris; recomputed absent 2, not later 1715, before T_s 369, eligible 601; table {'checked': 601}; T3 601 of 601 compared, 1 within 100 km
+# slot  8: files stations,fengyun-1c-debris,iridium-33-debris,cosmos-2251-debris; recomputed absent 2, not later 2316, before T_s 369, eligible 0; table {}; T3 0 of 0 compared, 0 within 100 km
+# slot  9: files stations,fengyun-1c-debris,iridium-33-debris,cosmos-2251-debris; recomputed absent 2, not later 1649, before T_s 287, eligible 749; table {'checked': 749}; T3 749 of 749 compared, 1 within 100 km
+# slot 10: files stations,fengyun-1c-debris,iridium-33-debris,cosmos-2251-debris; recomputed absent 2, not later 2398, before T_s 287, eligible 0; table {}; T3 0 of 0 compared, 0 within 100 km
+# slot 11: files stations,fengyun-1c-debris,iridium-33-debris,cosmos-2251-debris; recomputed absent 1, not later 1462, before T_s 220, eligible 1004; table {'checked': 1004}; T3 1004 of 1004 compared, 1 within 100 km
+# slot 12: files stations,fengyun-1c-debris,iridium-33-debris,cosmos-2251-debris; recomputed absent 1, not later 1857, before T_s 191, eligible 638; table {'checked': 638}; T3 638 of 638 compared, 2 within 100 km
+# slot 13: files stations,fengyun-1c-debris,iridium-33-debris,cosmos-2251-debris; recomputed absent 2, not later 2494, before T_s 191, eligible 0; table {}; T3 0 of 0 compared, 0 within 100 km
+# slot 14: files stations,fengyun-1c-debris,iridium-33-debris,cosmos-2251-debris; recomputed absent 2, not later 2494, before T_s 191, eligible 0; table {}; T3 0 of 0 compared, 0 within 100 km
+# slot 15: files stations,fengyun-1c-debris,iridium-33-debris,cosmos-2251-debris; recomputed absent 2, not later 2494, before T_s 191, eligible 0; table {}; T3 0 of 0 compared, 0 within 100 km
+# slot 16: files stations,fengyun-1c-debris,iridium-33-debris,cosmos-2251-debris; recomputed absent 2, not later 2494, before T_s 191, eligible 0; table {}; T3 0 of 0 compared, 0 within 100 km
+# slot 17: files stations,fengyun-1c-debris,iridium-33-debris,cosmos-2251-debris; recomputed absent 2, not later 1672, before T_s 165, eligible 848; table {'checked': 848}; T3 848 of 848 compared, 0 within 100 km
+# slot 18: files stations,fengyun-1c-debris,iridium-33-debris,cosmos-2251-debris; recomputed absent 2, not later 2520, before T_s 165, eligible 0; table {}; T3 0 of 0 compared, 0 within 100 km
+# slot 19: files stations,fengyun-1c-debris,iridium-33-debris,cosmos-2251-debris; recomputed absent 2, not later 1138, before T_s 88, eligible 1459; table {'checked': 1459}; T3 1459 of 1459 compared, 0 within 100 km
+# slot 20: files stations,fengyun-1c-debris,iridium-33-debris,cosmos-2251-debris; recomputed absent 2, not later 2161, before T_s 85, eligible 439; table {'checked': 439}; T3 439 of 439 compared, 1 within 100 km
+MEASURED, not judged (H7's letter holds): (b) every eligible new set checked, or listed with its reason: 6760 eligible sets over 20 checked slots, recomputed from the archived files, equal the check tables' rows; 6760 checked, 0 listed, 0 decayed (0 problems)
+MEASURED, not judged (H7's letter holds): (b) T1 on every check: 20280 check-methods over the slots' logs, 0 outside 1% of |v|
+MEASURED, not judged (H7's letter does not hold): (b) T3 on every check: 6760 checks compared over the run (recomputed, equal to every check log's line), 6 within 100 km, at slot(s) 7, 9, 11, 12, 12, 20
+MEASURED, not judged (the plan): H7(b) by its letter would read FAIL (by its letter: T3 hit at slots 7, 9, 11, 12, 12, 20)
+MEASURED departures: 3 seed objects absent from their group's fetched file at some slot: idx 2105 from slot 3 (back later), idx 1106 from slot 5, idx 2633 from slot 13
+
+# ---- H7(b)'s split, DEFINED AFTER THE DATA (Logan's ruling, lead.md 2026-11-19 15:10): no pass condition
+MEASURED T3 hit, slot 7: idx 1335's (B) against idx 1338's reference 39302.3 m; the references 39156.4 m apart; (B) misses 277.2 m (idx 1335) and 580.7 m (idx 1338); argp + M 359.1847 and 0.2637 deg; inclination differs by -0.2792 deg, RAAN by 0.3177 deg (second - first)
+MEASURED T3 hit, slot 9: idx 1179's (B) against idx 1181's reference 85281.3 m; the references 85474.5 m apart; (B) misses 317.1 m (idx 1179) and 65.0 m (idx 1181); argp + M 151.5022 and 150.7833 deg; inclination differs by -0.0117 deg, RAAN by 0.5979 deg (second - first)
+MEASURED T3 hit, slot 11: idx 1960's (B) against idx 1961's reference 34861.0 m; the references 34937.6 m apart; (B) misses 793.9 m (idx 1960) and 268.1 m (idx 1961); argp + M 0.1118 and 0.0261 deg; inclination differs by 0.7697 deg, RAAN by 0.2338 deg (second - first)
+MEASURED T3 hit, slot 12: idx 2601's (B) against idx 2603's reference 67924.6 m; the references 62562.8 m apart; (B) misses 18064.1 m (idx 2601) and 904.7 m (idx 2603); argp + M 359.5201 and 359.4874 deg; inclination differs by 0.0004 deg, RAAN by 0.4988 deg (second - first)
+MEASURED T3 hit, slot 12: idx 2603's (B) against idx 2605's reference 27267.3 m; the references 27143.5 m apart; (B) misses 904.7 m (idx 2603) and 1019.4 m (idx 2605); argp + M 359.4874 and 359.5107 deg; inclination differs by 0.0031 deg, RAAN by -0.2162 deg (second - first)
+MEASURED T3 hit, slot 20: idx 2603's (B) against idx 2605's reference 2456.5 m; the references 1577.4 m apart; (B) misses 1850.3 m (idx 2603) and 1939.0 m (idx 2605); argp + M 359.4854 and 359.5064 deg; inclination differs by 0.0030 deg, RAAN by -0.0064 deg (second - first)
+MEASURED node shares, group cosmos-2251-debris: 1426 checked sets; argp + M within 5 deg of the node 554 (38.8%), within 1 deg 457 (32.0%)
+MEASURED node shares, group fengyun-1c-debris: 5032 checked sets; argp + M within 5 deg of the node 1941 (38.6%), within 1 deg 1373 (27.3%)
+MEASURED node shares, group iridium-33-debris: 281 checked sets; argp + M within 5 deg of the node 107 (38.1%), within 1 deg 103 (36.7%)
+MEASURED node shares, group stations: 21 checked sets; argp + M within 5 deg of the node 21 (100.0%), within 1 deg 21 (100.0%)
+
+# ---- H7(c) the sanity bound
+PASS (c) (A256) median miss at horizons e - e0 under 24 h, every check (flagged fits in): n 1067, median 1.367 km (bound 5 km)
+# beside it, without the flagged fits: n 938, median 1.578 km
+RESULT H7(c): PASS
+
+# ---- H7(d) the checkpoints
+PASS (d1) re-checked on the ledger's copies: every 40 steps from 0 to 14400 of each track, the files present, their object ranges tiling the 2687 objects, each equal in size and SHA-256 to svc/manifest.tsv (6859 files; manifest 6859 entries, expected 6859; 0 problems, 0 files unlisted)
+# audit.001.log (the box's, the ledger's copy): # script h_audit.py sha256 8025573f87710594754f83202975b469b33ade90a3cc3794f69c1d5076427435
+# audit.001.log (the box's, the ledger's copy): PASS (d1) A256: every 40 steps from 0 to 14400 (361 checkpoints) complete, every file matching the manifest (0 problems)
+# audit.001.log (the box's, the ledger's copy): PASS (d2) A256: 10 of 10 sampled segments re-propagated by seg equal the next checkpoint's bytes
+# audit.001.log (the box's, the ledger's copy): PASS (d1) A64: every 40 steps from 0 to 14400 (361 checkpoints) complete, every file matching the manifest (0 problems)
+# audit.001.log (the box's, the ledger's copy): PASS (d2) A64: 10 of 10 sampled segments re-propagated by seg equal the next checkpoint's bytes
+PASS (d2) the box's audit: 2 of 2 tracks with 10 of 10 sampled segments equal to the next checkpoint's bytes; its script's SHA-256 equals tests/h_audit.py's (8025573f8771)
+RESULT H7(d): PASS
+
+# ---- H7(e) the pacing
+MEASURED, not judged (H7's letter holds): (e) the step logs: 19 workers, each with every step 1..14400 once; due times equal unix_ref + 15 k within 4.77e-07 s (0 problems)
+# pauses: 0 p/P lines in the step logs, 0 pause-file lines in the service log
+# every clock hour with a step due (local -0700): steps due, late, largest lag; foreign share; Q if under 5%% and no pause; at its first second, workers behind and the largest backlog
+#   11-27 17  steps    76 late     0 max     0.0 s | foreign 0.0022 (max minute 0.1017, 60 LOAD lines) Q | behind  0 (0.0 s)
+#   11-27 18  steps  4560 late   297 max   120.4 s | foreign 0.0871 (max minute 0.2530, 59 LOAD lines) - | behind  0 (0.0 s)
+#   11-27 19  steps  4560 late  3863 max   664.0 s | foreign 0.3592 (max minute 0.4952, 60 LOAD lines) - | behind 11 (99.2 s)
+#   11-27 20  steps  4560 late  4178 max  1041.8 s | foreign 0.3489 (max minute 0.4636, 60 LOAD lines) - | behind 14 (594.2 s)
+#   11-27 21  steps  4560 late  4150 max  1503.3 s | foreign 0.3045 (max minute 0.4006, 60 LOAD lines) - | behind 18 (879.2 s)
+#   11-27 22  steps  4560 late  4236 max  1638.2 s | foreign 0.3533 (max minute 0.4549, 60 LOAD lines) - | behind 16 (1374.2 s)
+#   11-27 23  steps  4560 late  4207 max  2148.7 s | foreign 0.3013 (max minute 0.3395, 60 LOAD lines) - | behind 18 (1449.2 s)
+#   11-28 00  steps  4560 late  4265 max  2234.2 s | foreign 0.3897 (max minute 0.5448, 59 LOAD lines) - | behind 17 (1734.2 s)
+#   11-28 01  steps  4560 late  4305 max  2280.4 s | foreign 0.3072 (max minute 0.3799, 60 LOAD lines) - | behind 17 (2214.2 s)
+#   11-28 02  steps  4560 late  4206 max  2762.2 s | foreign 0.3502 (max minute 0.4234, 60 LOAD lines) - | behind 18 (2064.2 s)
+#   11-28 03  steps  4560 late  4288 max  3323.1 s | foreign 0.3265 (max minute 0.4742, 60 LOAD lines) - | behind 18 (2349.2 s)
+#   11-28 04  steps  4560 late  4256 max  3091.2 s | foreign 0.3613 (max minute 0.4957, 59 LOAD lines) - | behind 18 (2874.2 s)
+#   11-28 05  steps  4560 late  4275 max  3200.5 s | foreign 0.3589 (max minute 0.4549, 60 LOAD lines) - | behind 17 (3054.2 s)
+#   11-28 06  steps  4560 late  4320 max  3388.0 s | foreign 0.3749 (max minute 0.4959, 60 LOAD lines) - | behind 18 (3129.2 s)
+#   11-28 07  steps  4560 late  4320 max  3488.1 s | foreign 0.3354 (max minute 0.4154, 59 LOAD lines) - | behind 18 (3114.2 s)
+#   11-28 08  steps  4560 late  4320 max  3908.3 s | foreign 0.3226 (max minute 0.3866, 60 LOAD lines) - | behind 18 (3429.2 s)
+#   11-28 09  steps  4560 late  4320 max  4025.9 s | foreign 0.3640 (max minute 0.4916, 60 LOAD lines) - | behind 18 (3489.2 s)
+#   11-28 10  steps  4560 late  4320 max  4212.1 s | foreign 0.2938 (max minute 0.3983, 60 LOAD lines) - | behind 18 (3684.2 s)
+#   11-28 11  steps  4560 late  4320 max  4948.1 s | foreign 0.3764 (max minute 0.4829, 59 LOAD lines) - | behind 18 (3924.2 s)
+#   11-28 12  steps  4560 late  4300 max  4931.9 s | foreign 0.2708 (max minute 0.3408, 60 LOAD lines) - | behind 18 (4134.2 s)
+#   11-28 13  steps  4560 late  4249 max  4776.8 s | foreign 0.3055 (max minute 0.3341, 59 LOAD lines) - | behind 18 (4674.2 s)
+#   11-28 14  steps  4560 late  4247 max  3904.5 s | foreign 0.2651 (max minute 0.3341, 60 LOAD lines) - | behind 17 (4659.2 s)
+#   11-28 15  steps  4560 late  4183 max  4382.9 s | foreign 0.3031 (max minute 0.3339, 60 LOAD lines) - | behind 17 (3759.2 s)
+#   11-28 16  steps  4560 late  4233 max  4304.4 s | foreign 0.2649 (max minute 0.3342, 59 LOAD lines) - | behind 16 (3804.2 s)
+#   11-28 17  steps  4560 late  4298 max  4181.7 s | foreign 0.2969 (max minute 0.3338, 60 LOAD lines) - | behind 18 (4299.2 s)
+#   11-28 18  steps  4560 late  4195 max  3483.8 s | foreign 0.2510 (max minute 0.2541, 60 LOAD lines) - | behind 17 (4104.2 s)
+#   11-28 19  steps  4560 late  4269 max  3415.3 s | foreign 0.3123 (max minute 0.3340, 59 LOAD lines) - | behind 17 (3414.2 s)
+#   11-28 20  steps  4560 late  4278 max  3556.5 s | foreign 0.2509 (max minute 0.2533, 60 LOAD lines) - | behind 18 (3204.2 s)
+#   11-28 21  steps  4560 late  4241 max  3535.1 s | foreign 0.2806 (max minute 0.3341, 60 LOAD lines) - | behind 18 (3264.2 s)
+#   11-28 22  steps  4560 late  4143 max  3830.0 s | foreign 0.2757 (max minute 0.3339, 59 LOAD lines) - | behind 18 (3234.2 s)
+#   11-28 23  steps  4560 late  4213 max  4285.8 s | foreign 0.2932 (max minute 0.3367, 60 LOAD lines) - | behind 18 (3384.2 s)
+#   11-29 00  steps  4560 late  4237 max  4593.7 s | foreign 0.2687 (max minute 0.3340, 59 LOAD lines) - | behind 18 (3594.2 s)
+#   11-29 01  steps  4560 late  4143 max  4223.9 s | foreign 0.2938 (max minute 0.3339, 60 LOAD lines) - | behind 17 (4149.2 s)
+#   11-29 02  steps  4560 late  4179 max  4222.3 s | foreign 0.2508 (max minute 0.2534, 59 LOAD lines) - | behind 17 (4434.2 s)
+#   11-29 03  steps  4560 late  4262 max  4254.0 s | foreign 0.2511 (max minute 0.2535, 60 LOAD lines) - | behind 18 (4044.2 s)
+#   11-29 04  steps  4560 late  4221 max  4255.0 s | foreign 0.3050 (max minute 0.3340, 59 LOAD lines) - | behind 18 (3684.2 s)
+#   11-29 05  steps  4560 late  4207 max  5014.9 s | foreign 0.2512 (max minute 0.2689, 60 LOAD lines) - | behind 17 (4134.2 s)
+#   11-29 06  steps  4560 late  4189 max  4984.4 s | foreign 0.2515 (max minute 0.2725, 59 LOAD lines) - | behind 18 (4089.2 s)
+#   11-29 07  steps  4560 late  4197 max  4691.8 s | foreign 0.3050 (max minute 0.3342, 60 LOAD lines) - | behind 18 (4749.2 s)
+#   11-29 08  steps  4560 late  4191 max  4728.6 s | foreign 0.2676 (max minute 0.3340, 59 LOAD lines) - | behind 16 (4809.2 s)
+#   11-29 09  steps  4560 late  4224 max  3908.4 s | foreign 0.2742 (max minute 0.3338, 60 LOAD lines) - | behind 17 (4629.2 s)
+#   11-29 10  steps  4560 late  4128 max  3705.6 s | foreign 0.2752 (max minute 0.3341, 59 LOAD lines) - | behind 17 (3999.2 s)
+#   11-29 11  steps  4560 late  4215 max  4392.3 s | foreign 0.2693 (max minute 0.3339, 60 LOAD lines) - | behind 17 (3759.2 s)
+#   11-29 12  steps  4560 late  4143 max  4523.8 s | foreign 0.2499 (max minute 0.2536, 59 LOAD lines) - | behind 17 (3519.2 s)
+#   11-29 13  steps  4560 late  4207 max  4418.8 s | foreign 0.2658 (max minute 0.3339, 60 LOAD lines) - | behind 18 (4224.2 s)
+#   11-29 14  steps  4560 late  4275 max  4403.4 s | foreign 0.2759 (max minute 0.3340, 59 LOAD lines) - | behind 17 (4284.2 s)
+#   11-29 15  steps  4560 late  4267 max  4686.5 s | foreign 0.2502 (max minute 0.2519, 60 LOAD lines) - | behind 17 (4344.2 s)
+#   11-29 16  steps  4560 late  4195 max  4287.0 s | foreign 0.2632 (max minute 0.3342, 59 LOAD lines) - | behind 18 (4344.2 s)
+#   11-29 17  steps  4560 late  4090 max  4304.2 s | foreign 0.2646 (max minute 0.3343, 60 LOAD lines) - | behind 17 (4629.2 s)
+#   11-29 18  steps  4560 late  3946 max  4486.8 s | foreign 0.2702 (max minute 0.3340, 59 LOAD lines) - | behind 17 (4059.2 s)
+#   11-29 19  steps  4560 late  3821 max  4666.2 s | foreign 0.2755 (max minute 0.3342, 59 LOAD lines) - | behind 17 (4164.2 s)
+#   11-29 20  steps  4560 late  3923 max  5024.2 s | foreign 0.2574 (max minute 0.3340, 60 LOAD lines) - | behind 14 (4269.2 s)
+#   11-29 21  steps  4560 late  3985 max  4621.3 s | foreign 0.2918 (max minute 0.3340, 59 LOAD lines) - | behind 18 (4449.2 s)
+#   11-29 22  steps  4560 late  4118 max  4699.8 s | foreign 0.2503 (max minute 0.2534, 60 LOAD lines) - | behind 17 (4674.2 s)
+#   11-29 23  steps  4560 late  4184 max  3949.8 s | foreign 0.2610 (max minute 0.3342, 59 LOAD lines) - | behind 18 (4404.2 s)
+#   11-30 00  steps  4560 late  4205 max  3521.7 s | foreign 0.2656 (max minute 0.3342, 59 LOAD lines) - | behind 18 (3909.2 s)
+#   11-30 01  steps  4560 late  4051 max  2880.5 s | foreign 0.2507 (max minute 0.2535, 60 LOAD lines) - | behind 17 (3474.2 s)
+#   11-30 02  steps  4560 late  3959 max  2567.5 s | foreign 0.2712 (max minute 0.3341, 59 LOAD lines) - | behind 17 (2499.2 s)
+#   11-30 03  steps  4560 late  4005 max  2435.0 s | foreign 0.2904 (max minute 0.3339, 60 LOAD lines) - | behind 18 (2349.2 s)
+#   11-30 04  steps  4560 late  4051 max  2165.7 s | foreign 0.2865 (max minute 0.3340, 59 LOAD lines) - | behind 14 (1974.2 s)
+#   11-30 05  steps  4484 late  3996 max  1887.7 s | foreign 0.2703 (max minute 0.3338, 60 LOAD lines) - | behind 16 (2094.2 s)
+# qualifying hours: 1, of which 0 full (4560 steps due, every worker's 240) and 1 partial (11-27 17: 76 steps due)
+MEASURED, not judged (the plan): H7(e) by its letter would read NOT DETERMINED (1 qualifying hours)
+MEASURED late steps per track over the run: A256 247109 of 259200 (95.3%), largest lag 5024.2 s; A64 0 of 14400 (0.0%), largest lag 0.0 s
+MEASURED outside the qualifying hours (60 hours): 247109 of 273524 steps late (90.3%), largest lag 5024.2 s
+MEASURED A256: largest lag 5024.2 s, step 12099 of worker w08of18, due 11-29 20:23:35
+MEASURED A256 late stretches: 7; 1 of 1 min or longer, listed; 6 shorter (10 late steps, largest lag 13.5 s, longest 13.5 s)
+MEASURED   A256 stretch from 11-27 18:51:20 to 11-30 06:15:02: 3563.7 min to be on time again; 247099 late steps, 18 workers, largest lag 5024.2 s
+MEASURED A64: no late step
+
+# ---- H7(e)'s split, DEFINED AFTER THE DATA (Logan's ruling, lead.md 2026-11-19 05:08): no pass condition
+MEASURED qualifying hour 11-27 17 (partial, 76 steps due): begins on time (0 workers behind at its first second, largest backlog 0.0 s); late steps 0, largest lag 0.0 s
+MEASURED qualifying hours: 1; begun on time 1, with 0 late steps; begun behind 0 (), with 0 late steps
+
+# ---- H7(f) the kinds
+PASS (f) at T_s (k 0) the cft256 and native64 positions of the first seed equal: the service's DIV line n 2687, zero distance 2687
+PASS (f) recomputed from the ledger's checkpoints at k 0: n 2687, median 0.000000e+00 m, largest 0.000000e+00 m, zero 2687; the service's DIV line (0, 2687, 0.0, 0.0, 2687)
+PASS (f) recomputed from the ledger's checkpoints at k 14400: n 2687, median 1.076277e-05 m, largest 5.673533e-05 m, zero 0; the service's DIV line (14400, 2687, 1.076277e-05, 5.673533e-05, 0)
+MEASURED the kinds' divergence, |A256 - A64| over the objects, at every checkpoint (361 DIV lines); every 1440 steps (6 h):
+MEASURED   k     0 (  0.0 h): n 2687, median 0.000e+00 m, largest 0.000e+00 m, zero 2687
+MEASURED   k  1440 (  6.0 h): n 2687, median 3.437e-07 m, largest 1.956e-06 m, zero 0
+MEASURED   k  2880 ( 12.0 h): n 2687, median 9.399e-07 m, largest 5.551e-06 m, zero 0
+MEASURED   k  4320 ( 18.0 h): n 2687, median 1.727e-06 m, largest 9.411e-06 m, zero 0
+MEASURED   k  5760 ( 24.0 h): n 2687, median 2.662e-06 m, largest 1.416e-05 m, zero 0
+MEASURED   k  7200 ( 30.0 h): n 2687, median 3.718e-06 m, largest 1.952e-05 m, zero 0
+MEASURED   k  8640 ( 36.0 h): n 2687, median 4.906e-06 m, largest 2.603e-05 m, zero 0
+MEASURED   k 10080 ( 42.0 h): n 2687, median 6.374e-06 m, largest 3.424e-05 m, zero 0
+MEASURED   k 11520 ( 48.0 h): n 2687, median 7.742e-06 m, largest 4.260e-05 m, zero 0
+MEASURED   k 12960 ( 54.0 h): n 2687, median 9.289e-06 m, largest 4.914e-05 m, zero 0
+MEASURED   k 14400 ( 60.0 h): n 2687, median 1.076e-05 m, largest 5.674e-05 m, zero 0
+MEASURED the largest distance over the run: 5.683e-05 m at k 14320; the largest median: 1.076e-05 m at k 14400; checkpoints 361, k 0 to 14400
+RESULT H7(f): PASS (at T_s; after it a measurement)
+
+# ---- the measurements (MEASURED; the reference is the catalogue's new set through SGP4, not the truth)
+MEASURED slot 4 A256 all: n 376, median 2.169 km, 90th 7.155 km; median/90th |R| 0.112/0.226, |A| 2.166/7.151, |C| 0.078/0.182 km
+MEASURED slot 4 A256 without flagged fits: n 335, median 2.349 km, 90th 7.407 km; median/90th |R| 0.110/0.226, |A| 2.344/7.404, |C| 0.079/0.182 km
+MEASURED slot 4 A64 all: n 376, median 2.169 km, 90th 7.155 km; median/90th |R| 0.112/0.226, |A| 2.166/7.151, |C| 0.078/0.182 km
+MEASURED slot 4 A64 without flagged fits: n 335, median 2.349 km, 90th 7.407 km; median/90th |R| 0.110/0.226, |A| 2.344/7.404, |C| 0.079/0.182 km
+MEASURED slot 4 B all: n 376, median 0.130 km, 90th 0.537 km; median/90th |R| 0.027/0.072, |A| 0.118/0.532, |C| 0.026/0.077 km
+MEASURED slot 4 B without flagged fits: n 335, median 0.127 km, 90th 0.543 km; median/90th |R| 0.027/0.071, |A| 0.111/0.532, |C| 0.026/0.077 km
+MEASURED slot 5 A256 all: n 646, median 2.299 km, 90th 8.014 km; median/90th |R| 0.103/0.226, |A| 2.295/8.010, |C| 0.096/0.202 km
+MEASURED slot 5 A256 without flagged fits: n 570, median 2.663 km, 90th 8.712 km; median/90th |R| 0.103/0.231, |A| 2.659/8.710, |C| 0.096/0.200 km
+MEASURED slot 5 A64 all: n 646, median 2.299 km, 90th 8.014 km; median/90th |R| 0.103/0.226, |A| 2.295/8.010, |C| 0.096/0.202 km
+MEASURED slot 5 A64 without flagged fits: n 570, median 2.663 km, 90th 8.712 km; median/90th |R| 0.103/0.231, |A| 2.659/8.710, |C| 0.096/0.200 km
+MEASURED slot 5 B all: n 646, median 0.171 km, 90th 0.697 km; median/90th |R| 0.029/0.083, |A| 0.157/0.669, |C| 0.032/0.102 km
+MEASURED slot 5 B without flagged fits: n 570, median 0.172 km, 90th 0.681 km; median/90th |R| 0.030/0.082, |A| 0.157/0.666, |C| 0.034/0.100 km
+MEASURED slot 7 A256 all: n 601, median 2.363 km, 90th 8.481 km; median/90th |R| 0.085/0.218, |A| 2.331/8.478, |C| 0.089/0.188 km
+MEASURED slot 7 A256 without flagged fits: n 518, median 2.801 km, 90th 9.334 km; median/90th |R| 0.079/0.225, |A| 2.796/9.331, |C| 0.092/0.188 km
+MEASURED slot 7 A64 all: n 601, median 2.363 km, 90th 8.481 km; median/90th |R| 0.085/0.218, |A| 2.331/8.478, |C| 0.089/0.188 km
+MEASURED slot 7 A64 without flagged fits: n 518, median 2.801 km, 90th 9.334 km; median/90th |R| 0.079/0.225, |A| 2.796/9.331, |C| 0.092/0.188 km
+MEASURED slot 7 B all: n 601, median 0.191 km, 90th 0.824 km; median/90th |R| 0.035/0.089, |A| 0.165/0.810, |C| 0.031/0.108 km
+MEASURED slot 7 B without flagged fits: n 518, median 0.195 km, 90th 0.855 km; median/90th |R| 0.035/0.089, |A| 0.168/0.839, |C| 0.033/0.110 km
+MEASURED slot 9 A256 all: n 749, median 4.563 km, 90th 12.533 km; median/90th |R| 0.124/0.267, |A| 4.558/12.525, |C| 0.117/0.245 km
+MEASURED slot 9 A256 without flagged fits: n 653, median 4.968 km, 90th 12.715 km; median/90th |R| 0.123/0.267, |A| 4.968/12.711, |C| 0.120/0.245 km
+MEASURED slot 9 A64 all: n 749, median 4.563 km, 90th 12.533 km; median/90th |R| 0.124/0.267, |A| 4.558/12.525, |C| 0.117/0.245 km
+MEASURED slot 9 A64 without flagged fits: n 653, median 4.968 km, 90th 12.715 km; median/90th |R| 0.123/0.267, |A| 4.968/12.711, |C| 0.120/0.245 km
+MEASURED slot 9 B all: n 749, median 0.270 km, 90th 1.172 km; median/90th |R| 0.043/0.110, |A| 0.252/1.145, |C| 0.040/0.142 km
+MEASURED slot 9 B without flagged fits: n 653, median 0.274 km, 90th 1.194 km; median/90th |R| 0.043/0.106, |A| 0.262/1.172, |C| 0.042/0.137 km
+MEASURED slot 11 A256 all: n 1004, median 4.105 km, 90th 13.211 km; median/90th |R| 0.133/0.287, |A| 4.101/13.211, |C| 0.096/0.224 km
+MEASURED slot 11 A256 without flagged fits: n 875, median 4.717 km, 90th 14.030 km; median/90th |R| 0.133/0.289, |A| 4.714/14.030, |C| 0.098/0.216 km
+MEASURED slot 11 A64 all: n 1004, median 4.105 km, 90th 13.211 km; median/90th |R| 0.133/0.287, |A| 4.101/13.211, |C| 0.096/0.224 km
+MEASURED slot 11 A64 without flagged fits: n 875, median 4.717 km, 90th 14.030 km; median/90th |R| 0.133/0.289, |A| 4.714/14.030, |C| 0.098/0.216 km
+MEASURED slot 11 B all: n 1004, median 0.291 km, 90th 1.410 km; median/90th |R| 0.049/0.128, |A| 0.265/1.377, |C| 0.050/0.170 km
+MEASURED slot 11 B without flagged fits: n 875, median 0.304 km, 90th 1.466 km; median/90th |R| 0.050/0.130, |A| 0.272/1.455, |C| 0.054/0.171 km
+MEASURED slot 12 A256 all: n 638, median 6.656 km, 90th 16.842 km; median/90th |R| 0.143/0.310, |A| 6.654/16.828, |C| 0.070/0.169 km
+MEASURED slot 12 A256 without flagged fits: n 552, median 7.483 km, 90th 18.038 km; median/90th |R| 0.144/0.310, |A| 7.481/18.038, |C| 0.070/0.166 km
+MEASURED slot 12 A64 all: n 638, median 6.656 km, 90th 16.842 km; median/90th |R| 0.143/0.310, |A| 6.654/16.828, |C| 0.070/0.169 km
+MEASURED slot 12 A64 without flagged fits: n 552, median 7.483 km, 90th 18.038 km; median/90th |R| 0.144/0.310, |A| 7.481/18.038, |C| 0.070/0.166 km
+MEASURED slot 12 B all: n 638, median 0.372 km, 90th 1.741 km; median/90th |R| 0.059/0.133, |A| 0.346/1.712, |C| 0.054/0.172 km
+MEASURED slot 12 B without flagged fits: n 552, median 0.382 km, 90th 1.825 km; median/90th |R| 0.060/0.133, |A| 0.356/1.792, |C| 0.058/0.181 km
+MEASURED slot 17 A256 all: n 848, median 10.103 km, 90th 26.500 km; median/90th |R| 0.146/0.367, |A| 10.101/26.499, |C| 0.109/0.238 km
+MEASURED slot 17 A256 without flagged fits: n 740, median 10.965 km, 90th 26.500 km; median/90th |R| 0.145/0.365, |A| 10.964/26.499, |C| 0.110/0.238 km
+MEASURED slot 17 A64 all: n 848, median 10.103 km, 90th 26.500 km; median/90th |R| 0.146/0.367, |A| 10.101/26.499, |C| 0.109/0.238 km
+MEASURED slot 17 A64 without flagged fits: n 740, median 10.965 km, 90th 26.500 km; median/90th |R| 0.145/0.365, |A| 10.964/26.499, |C| 0.110/0.238 km
+MEASURED slot 17 B all: n 848, median 0.511 km, 90th 3.087 km; median/90th |R| 0.071/0.184, |A| 0.484/3.085, |C| 0.063/0.229 km
+MEASURED slot 17 B without flagged fits: n 740, median 0.521 km, 90th 2.876 km; median/90th |R| 0.072/0.181, |A| 0.484/2.874, |C| 0.067/0.223 km
+MEASURED slot 19 A256 all: n 1459, median 10.354 km, 90th 31.218 km; median/90th |R| 0.152/0.397, |A| 10.352/31.217, |C| 0.086/0.226 km
+MEASURED slot 19 A256 without flagged fits: n 1285, median 11.554 km, 90th 31.608 km; median/90th |R| 0.152/0.398, |A| 11.551/31.601, |C| 0.085/0.224 km
+MEASURED slot 19 A64 all: n 1459, median 10.354 km, 90th 31.218 km; median/90th |R| 0.152/0.397, |A| 10.352/31.217, |C| 0.086/0.226 km
+MEASURED slot 19 A64 without flagged fits: n 1285, median 11.554 km, 90th 31.608 km; median/90th |R| 0.152/0.398, |A| 11.551/31.601, |C| 0.085/0.224 km
+MEASURED slot 19 B all: n 1459, median 0.566 km, 90th 4.363 km; median/90th |R| 0.083/0.212, |A| 0.535/4.318, |C| 0.077/0.281 km
+MEASURED slot 19 B without flagged fits: n 1285, median 0.591 km, 90th 4.637 km; median/90th |R| 0.085/0.211, |A| 0.550/4.612, |C| 0.085/0.283 km
+MEASURED slot 20 A256 all: n 439, median 14.778 km, 90th 31.282 km; median/90th |R| 0.150/0.417, |A| 14.778/31.282, |C| 0.072/0.163 km
+MEASURED slot 20 A256 without flagged fits: n 376, median 16.394 km, 90th 32.062 km; median/90th |R| 0.149/0.380, |A| 16.388/32.061, |C| 0.070/0.159 km
+MEASURED slot 20 A64 all: n 439, median 14.778 km, 90th 31.282 km; median/90th |R| 0.150/0.417, |A| 14.778/31.282, |C| 0.072/0.163 km
+MEASURED slot 20 A64 without flagged fits: n 376, median 16.394 km, 90th 32.062 km; median/90th |R| 0.149/0.380, |A| 16.388/32.061, |C| 0.070/0.159 km
+MEASURED slot 20 B all: n 439, median 0.870 km, 90th 3.623 km; median/90th |R| 0.095/0.196, |A| 0.865/3.617, |C| 0.072/0.233 km
+MEASURED slot 20 B without flagged fits: n 376, median 0.898 km, 90th 3.997 km; median/90th |R| 0.095/0.201, |A| 0.881/3.997, |C| 0.072/0.233 km
+MEASURED run A256 all: n 6760, median 5.275 km, 90th 22.537 km; median/90th |R| 0.130/0.315, |A| 5.267/22.532, |C| 0.091/0.213 km
+MEASURED run A256 all, horizon e-e0 <6 h: n 0
+MEASURED run A256 all, horizon e-e0 6-24 h: n 1067, median 1.367 km, 90th 4.157 km; median/90th |R| 0.096/0.211, |A| 1.344/4.154, |C| 0.083/0.185 km
+MEASURED run A256 all, horizon e-e0 1-2 d: n 2505, median 4.047 km, 90th 10.644 km; median/90th |R| 0.120/0.257, |A| 4.045/10.643, |C| 0.090/0.208 km
+MEASURED run A256 all, horizon e-e0 2-3 d: n 2263, median 9.554 km, 90th 22.226 km; median/90th |R| 0.141/0.336, |A| 9.554/22.226, |C| 0.093/0.214 km
+MEASURED run A256 all, horizon e-e0 3-7 d: n 794, median 18.856 km, 90th 47.522 km; median/90th |R| 0.176/0.578, |A| 18.854/47.491, |C| 0.096/0.267 km
+MEASURED run A256 all, horizon e-e0 >=7 d: n 131, median 60.080 km, 90th 239.914 km; median/90th |R| 0.557/6.972, |A| 60.063/239.874, |C| 0.156/0.421 km
+MEASURED run A256 all, run age e-T_s <6 h: n 937, median 2.277 km, 90th 7.750 km; median/90th |R| 0.110/0.228, |A| 2.273/7.749, |C| 0.085/0.194 km
+MEASURED run A256 all, run age e-T_s 6-24 h: n 2668, median 3.791 km, 90th 12.596 km; median/90th |R| 0.117/0.267, |A| 3.787/12.594, |C| 0.099/0.218 km
+MEASURED run A256 all, run age e-T_s 1-2 d: n 2720, median 9.703 km, 90th 27.594 km; median/90th |R| 0.150/0.373, |A| 9.700/27.592, |C| 0.090/0.221 km
+MEASURED run A256 all, run age e-T_s 2-3 d: n 435, median 14.787 km, 90th 31.282 km; median/90th |R| 0.148/0.423, |A| 14.786/31.282, |C| 0.070/0.159 km
+MEASURED run A256 all, perigee <500 km: n 204, median 9.126 km, 90th 51.164 km; median/90th |R| 0.188/0.607, |A| 9.126/51.162, |C| 0.081/0.197 km
+MEASURED run A256 all, perigee 500-800 km: n 4974, median 5.387 km, 90th 22.046 km; median/90th |R| 0.132/0.300, |A| 5.385/22.046, |C| 0.092/0.214 km
+MEASURED run A256 all, perigee >=800 km: n 1582, median 4.529 km, 90th 22.022 km; median/90th |R| 0.120/0.341, |A| 4.522/22.021, |C| 0.092/0.213 km
+MEASURED run A256 all, seed set's age at T_s <=1 d: n 4729, median 3.975 km, 90th 16.777 km; median/90th |R| 0.120/0.265, |A| 3.965/16.776, |C| 0.089/0.204 km
+MEASURED run A256 all, seed set's age at T_s 1-3 d: n 1694, median 9.368 km, 90th 27.333 km; median/90th |R| 0.145/0.356, |A| 9.367/27.325, |C| 0.091/0.229 km
+MEASURED run A256 all, seed set's age at T_s 3-7 d: n 269, median 33.635 km, 90th 92.361 km; median/90th |R| 0.284/1.444, |A| 33.585/92.346, |C| 0.113/0.294 km
+MEASURED run A256 all, seed set's age at T_s >7 d: n 68, median 92.604 km, 90th 353.739 km; median/90th |R| 0.985/11.005, |A| 92.555/353.658, |C| 0.187/0.550 km
+MEASURED run A256 all, fitted bc > 0: n 3391, median 3.436 km, 90th 21.520 km; median/90th |R| 0.121/0.322, |A| 3.427/21.518, |C| 0.091/0.213 km
+MEASURED run A256 all, fitted bc < 0: n 3369, median 7.623 km, 90th 23.136 km; median/90th |R| 0.138/0.311, |A| 7.615/23.134, |C| 0.091/0.214 km
+MEASURED run A256 without flagged fits: n 5904, median 5.937 km, 90th 23.331 km; median/90th |R| 0.130/0.316, |A| 5.932/23.329, |C| 0.092/0.211 km
+MEASURED run A256 without flagged fits, horizon e-e0 <6 h: n 0
+MEASURED run A256 without flagged fits, horizon e-e0 6-24 h: n 938, median 1.578 km, 90th 4.192 km; median/90th |R| 0.095/0.211, |A| 1.566/4.189, |C| 0.084/0.183 km
+MEASURED run A256 without flagged fits, horizon e-e0 1-2 d: n 2208, median 4.574 km, 90th 11.009 km; median/90th |R| 0.120/0.258, |A| 4.569/11.004, |C| 0.091/0.206 km
+MEASURED run A256 without flagged fits, horizon e-e0 2-3 d: n 1983, median 10.815 km, 90th 22.813 km; median/90th |R| 0.142/0.336, |A| 10.814/22.812, |C| 0.093/0.214 km
+MEASURED run A256 without flagged fits, horizon e-e0 3-7 d: n 679, median 22.040 km, 90th 48.856 km; median/90th |R| 0.178/0.617, |A| 22.039/48.856, |C| 0.095/0.268 km
+MEASURED run A256 without flagged fits, horizon e-e0 >=7 d: n 96, median 89.172 km, 90th 257.041 km; median/90th |R| 0.560/6.972, |A| 89.172/256.996, |C| 0.164/0.402 km
+MEASURED run A256 without flagged fits, run age e-T_s <6 h: n 831, median 2.614 km, 90th 8.386 km; median/90th |R| 0.108/0.232, |A| 2.603/8.381, |C| 0.084/0.191 km
+MEASURED run A256 without flagged fits, run age e-T_s 6-24 h: n 2312, median 4.143 km, 90th 13.134 km; median/90th |R| 0.118/0.270, |A| 4.141/13.134, |C| 0.100/0.216 km
+MEASURED run A256 without flagged fits, run age e-T_s 1-2 d: n 2388, median 10.543 km, 90th 28.416 km; median/90th |R| 0.150/0.374, |A| 10.541/28.412, |C| 0.090/0.221 km
+MEASURED run A256 without flagged fits, run age e-T_s 2-3 d: n 373, median 16.698 km, 90th 32.062 km; median/90th |R| 0.147/0.386, |A| 16.697/32.061, |C| 0.065/0.152 km
+MEASURED run A256 without flagged fits, perigee <500 km: n 204, median 9.126 km, 90th 51.164 km; median/90th |R| 0.188/0.607, |A| 9.126/51.162, |C| 0.081/0.197 km
+MEASURED run A256 without flagged fits, perigee 500-800 km: n 4516, median 5.674 km, 90th 22.537 km; median/90th |R| 0.132/0.300, |A| 5.671/22.533, |C| 0.093/0.214 km
+MEASURED run A256 without flagged fits, perigee >=800 km: n 1184, median 6.195 km, 90th 23.131 km; median/90th |R| 0.114/0.335, |A| 6.175/23.131, |C| 0.091/0.205 km
+MEASURED run A256 without flagged fits, seed set's age at T_s <=1 d: n 4124, median 4.267 km, 90th 17.576 km; median/90th |R| 0.119/0.265, |A| 4.264/17.575, |C| 0.089/0.203 km
+MEASURED run A256 without flagged fits, seed set's age at T_s 1-3 d: n 1519, median 10.131 km, 90th 28.748 km; median/90th |R| 0.145/0.367, |A| 10.129/28.748, |C| 0.093/0.230 km
+MEASURED run A256 without flagged fits, seed set's age at T_s 3-7 d: n 210, median 33.943 km, 90th 96.263 km; median/90th |R| 0.295/1.442, |A| 33.941/96.262, |C| 0.112/0.288 km
+MEASURED run A256 without flagged fits, seed set's age at T_s >7 d: n 51, median 118.058 km, 90th 353.739 km; median/90th |R| 1.360/7.540, |A| 118.056/353.658, |C| 0.203/0.489 km
+MEASURED run A256 without flagged fits, fitted bc > 0: n 3050, median 3.788 km, 90th 22.433 km; median/90th |R| 0.120/0.324, |A| 3.781/22.432, |C| 0.093/0.212 km
+MEASURED run A256 without flagged fits, fitted bc < 0: n 2854, median 8.284 km, 90th 23.760 km; median/90th |R| 0.138/0.306, |A| 8.282/23.759, |C| 0.090/0.209 km
+MEASURED run A64 all: n 6760, median 5.275 km, 90th 22.537 km; median/90th |R| 0.130/0.315, |A| 5.267/22.532, |C| 0.091/0.213 km
+MEASURED run A64 all, horizon e-e0 <6 h: n 0
+MEASURED run A64 all, horizon e-e0 6-24 h: n 1067, median 1.367 km, 90th 4.157 km; median/90th |R| 0.096/0.211, |A| 1.344/4.154, |C| 0.083/0.185 km
+MEASURED run A64 all, horizon e-e0 1-2 d: n 2505, median 4.047 km, 90th 10.644 km; median/90th |R| 0.120/0.257, |A| 4.045/10.643, |C| 0.090/0.208 km
+MEASURED run A64 all, horizon e-e0 2-3 d: n 2263, median 9.554 km, 90th 22.226 km; median/90th |R| 0.141/0.336, |A| 9.554/22.226, |C| 0.093/0.214 km
+MEASURED run A64 all, horizon e-e0 3-7 d: n 794, median 18.856 km, 90th 47.522 km; median/90th |R| 0.176/0.578, |A| 18.854/47.491, |C| 0.096/0.267 km
+MEASURED run A64 all, horizon e-e0 >=7 d: n 131, median 60.080 km, 90th 239.914 km; median/90th |R| 0.557/6.972, |A| 60.063/239.874, |C| 0.156/0.421 km
+MEASURED run A64 all, run age e-T_s <6 h: n 937, median 2.277 km, 90th 7.750 km; median/90th |R| 0.110/0.228, |A| 2.273/7.749, |C| 0.085/0.194 km
+MEASURED run A64 all, run age e-T_s 6-24 h: n 2668, median 3.791 km, 90th 12.596 km; median/90th |R| 0.117/0.267, |A| 3.787/12.594, |C| 0.099/0.218 km
+MEASURED run A64 all, run age e-T_s 1-2 d: n 2720, median 9.703 km, 90th 27.594 km; median/90th |R| 0.150/0.373, |A| 9.700/27.592, |C| 0.090/0.221 km
+MEASURED run A64 all, run age e-T_s 2-3 d: n 435, median 14.787 km, 90th 31.282 km; median/90th |R| 0.148/0.423, |A| 14.786/31.282, |C| 0.070/0.159 km
+MEASURED run A64 all, perigee <500 km: n 204, median 9.126 km, 90th 51.164 km; median/90th |R| 0.188/0.607, |A| 9.126/51.162, |C| 0.081/0.197 km
+MEASURED run A64 all, perigee 500-800 km: n 4974, median 5.387 km, 90th 22.046 km; median/90th |R| 0.132/0.300, |A| 5.385/22.046, |C| 0.092/0.214 km
+MEASURED run A64 all, perigee >=800 km: n 1582, median 4.529 km, 90th 22.022 km; median/90th |R| 0.120/0.341, |A| 4.522/22.021, |C| 0.092/0.213 km
+MEASURED run A64 all, seed set's age at T_s <=1 d: n 4729, median 3.975 km, 90th 16.777 km; median/90th |R| 0.120/0.265, |A| 3.965/16.776, |C| 0.089/0.204 km
+MEASURED run A64 all, seed set's age at T_s 1-3 d: n 1694, median 9.368 km, 90th 27.333 km; median/90th |R| 0.145/0.356, |A| 9.367/27.325, |C| 0.091/0.229 km
+MEASURED run A64 all, seed set's age at T_s 3-7 d: n 269, median 33.635 km, 90th 92.361 km; median/90th |R| 0.284/1.444, |A| 33.585/92.346, |C| 0.113/0.294 km
+MEASURED run A64 all, seed set's age at T_s >7 d: n 68, median 92.604 km, 90th 353.739 km; median/90th |R| 0.985/11.005, |A| 92.555/353.658, |C| 0.187/0.550 km
+MEASURED run A64 all, fitted bc > 0: n 3391, median 3.436 km, 90th 21.520 km; median/90th |R| 0.121/0.322, |A| 3.427/21.518, |C| 0.091/0.213 km
+MEASURED run A64 all, fitted bc < 0: n 3369, median 7.623 km, 90th 23.136 km; median/90th |R| 0.138/0.311, |A| 7.615/23.134, |C| 0.091/0.214 km
+MEASURED run A64 without flagged fits: n 5904, median 5.937 km, 90th 23.331 km; median/90th |R| 0.130/0.316, |A| 5.932/23.329, |C| 0.092/0.211 km
+MEASURED run A64 without flagged fits, horizon e-e0 <6 h: n 0
+MEASURED run A64 without flagged fits, horizon e-e0 6-24 h: n 938, median 1.578 km, 90th 4.192 km; median/90th |R| 0.095/0.211, |A| 1.566/4.189, |C| 0.084/0.183 km
+MEASURED run A64 without flagged fits, horizon e-e0 1-2 d: n 2208, median 4.574 km, 90th 11.009 km; median/90th |R| 0.120/0.258, |A| 4.569/11.004, |C| 0.091/0.206 km
+MEASURED run A64 without flagged fits, horizon e-e0 2-3 d: n 1983, median 10.815 km, 90th 22.813 km; median/90th |R| 0.142/0.336, |A| 10.814/22.812, |C| 0.093/0.214 km
+MEASURED run A64 without flagged fits, horizon e-e0 3-7 d: n 679, median 22.040 km, 90th 48.856 km; median/90th |R| 0.178/0.617, |A| 22.039/48.856, |C| 0.095/0.268 km
+MEASURED run A64 without flagged fits, horizon e-e0 >=7 d: n 96, median 89.172 km, 90th 257.041 km; median/90th |R| 0.560/6.972, |A| 89.172/256.996, |C| 0.164/0.402 km
+MEASURED run A64 without flagged fits, run age e-T_s <6 h: n 831, median 2.614 km, 90th 8.386 km; median/90th |R| 0.108/0.232, |A| 2.603/8.381, |C| 0.084/0.191 km
+MEASURED run A64 without flagged fits, run age e-T_s 6-24 h: n 2312, median 4.143 km, 90th 13.134 km; median/90th |R| 0.118/0.270, |A| 4.141/13.134, |C| 0.100/0.216 km
+MEASURED run A64 without flagged fits, run age e-T_s 1-2 d: n 2388, median 10.543 km, 90th 28.416 km; median/90th |R| 0.150/0.374, |A| 10.541/28.412, |C| 0.090/0.221 km
+MEASURED run A64 without flagged fits, run age e-T_s 2-3 d: n 373, median 16.698 km, 90th 32.062 km; median/90th |R| 0.147/0.386, |A| 16.697/32.061, |C| 0.065/0.152 km
+MEASURED run A64 without flagged fits, perigee <500 km: n 204, median 9.126 km, 90th 51.164 km; median/90th |R| 0.188/0.607, |A| 9.126/51.162, |C| 0.081/0.197 km
+MEASURED run A64 without flagged fits, perigee 500-800 km: n 4516, median 5.674 km, 90th 22.537 km; median/90th |R| 0.132/0.300, |A| 5.671/22.533, |C| 0.093/0.214 km
+MEASURED run A64 without flagged fits, perigee >=800 km: n 1184, median 6.195 km, 90th 23.131 km; median/90th |R| 0.114/0.335, |A| 6.175/23.131, |C| 0.091/0.205 km
+MEASURED run A64 without flagged fits, seed set's age at T_s <=1 d: n 4124, median 4.267 km, 90th 17.576 km; median/90th |R| 0.119/0.265, |A| 4.264/17.575, |C| 0.089/0.203 km
+MEASURED run A64 without flagged fits, seed set's age at T_s 1-3 d: n 1519, median 10.131 km, 90th 28.748 km; median/90th |R| 0.145/0.367, |A| 10.129/28.748, |C| 0.093/0.230 km
+MEASURED run A64 without flagged fits, seed set's age at T_s 3-7 d: n 210, median 33.943 km, 90th 96.263 km; median/90th |R| 0.295/1.442, |A| 33.941/96.262, |C| 0.112/0.288 km
+MEASURED run A64 without flagged fits, seed set's age at T_s >7 d: n 51, median 118.058 km, 90th 353.739 km; median/90th |R| 1.360/7.540, |A| 118.056/353.658, |C| 0.203/0.489 km
+MEASURED run A64 without flagged fits, fitted bc > 0: n 3050, median 3.788 km, 90th 22.433 km; median/90th |R| 0.120/0.324, |A| 3.781/22.432, |C| 0.093/0.212 km
+MEASURED run A64 without flagged fits, fitted bc < 0: n 2854, median 8.284 km, 90th 23.760 km; median/90th |R| 0.138/0.306, |A| 8.282/23.759, |C| 0.090/0.209 km
+MEASURED run B all: n 6760, median 0.335 km, 90th 2.175 km; median/90th |R| 0.055/0.153, |A| 0.305/2.162, |C| 0.048/0.192 km
+MEASURED run B all, horizon e-e0 <6 h: n 0
+MEASURED run B all, horizon e-e0 6-24 h: n 1067, median 0.125 km, 90th 0.410 km; median/90th |R| 0.027/0.056, |A| 0.113/0.405, |C| 0.024/0.070 km
+MEASURED run B all, horizon e-e0 1-2 d: n 2505, median 0.268 km, 90th 1.025 km; median/90th |R| 0.044/0.097, |A| 0.246/1.014, |C| 0.042/0.137 km
+MEASURED run B all, horizon e-e0 2-3 d: n 2263, median 0.508 km, 90th 2.442 km; median/90th |R| 0.076/0.158, |A| 0.476/2.433, |C| 0.061/0.213 km
+MEASURED run B all, horizon e-e0 3-7 d: n 794, median 0.903 km, 90th 4.990 km; median/90th |R| 0.113/0.239, |A| 0.874/4.983, |C| 0.096/0.336 km
+MEASURED run B all, horizon e-e0 >=7 d: n 131, median 13.150 km, 90th 87.761 km; median/90th |R| 0.341/2.387, |A| 13.138/87.726, |C| 0.332/0.937 km
+MEASURED run B all, run age e-T_s <6 h: n 937, median 0.155 km, 90th 0.625 km; median/90th |R| 0.029/0.081, |A| 0.140/0.617, |C| 0.029/0.093 km
+MEASURED run B all, run age e-T_s 6-24 h: n 2668, median 0.253 km, 90th 1.184 km; median/90th |R| 0.043/0.114, |A| 0.233/1.172, |C| 0.040/0.149 km
+MEASURED run B all, run age e-T_s 1-2 d: n 2720, median 0.533 km, 90th 3.561 km; median/90th |R| 0.075/0.195, |A| 0.504/3.550, |C| 0.069/0.249 km
+MEASURED run B all, run age e-T_s 2-3 d: n 435, median 0.799 km, 90th 3.623 km; median/90th |R| 0.093/0.182, |A| 0.789/3.617, |C| 0.071/0.232 km
+MEASURED run B all, perigee <500 km: n 204, median 3.188 km, 90th 38.105 km; median/90th |R| 0.114/0.491, |A| 3.182/38.105, |C| 0.092/0.344 km
+MEASURED run B all, perigee 500-800 km: n 4974, median 0.367 km, 90th 2.205 km; median/90th |R| 0.057/0.152, |A| 0.332/2.191, |C| 0.056/0.198 km
+MEASURED run B all, perigee >=800 km: n 1582, median 0.223 km, 90th 0.979 km; median/90th |R| 0.046/0.125, |A| 0.201/0.951, |C| 0.027/0.129 km
+MEASURED run B all, seed set's age at T_s <=1 d: n 4729, median 0.271 km, 90th 1.502 km; median/90th |R| 0.045/0.115, |A| 0.246/1.492, |C| 0.040/0.150 km
+MEASURED run B all, seed set's age at T_s 1-3 d: n 1694, median 0.464 km, 90th 2.264 km; median/90th |R| 0.073/0.171, |A| 0.432/2.257, |C| 0.070/0.240 km
+MEASURED run B all, seed set's age at T_s 3-7 d: n 269, median 2.555 km, 90th 16.204 km; median/90th |R| 0.179/0.534, |A| 2.547/16.192, |C| 0.187/0.533 km
+MEASURED run B all, seed set's age at T_s >7 d: n 68, median 19.670 km, 90th 206.364 km; median/90th |R| 0.489/2.625, |A| 19.655/206.358, |C| 0.382/1.043 km
+MEASURED run B all, fitted bc > 0: n 3391, median 0.417 km, 90th 4.042 km; median/90th |R| 0.058/0.185, |A| 0.394/4.037, |C| 0.052/0.205 km
+MEASURED run B all, fitted bc < 0: n 3369, median 0.276 km, 90th 1.319 km; median/90th |R| 0.052/0.129, |A| 0.243/1.299, |C| 0.044/0.183 km
+MEASURED run B without flagged fits: n 5904, median 0.345 km, 90th 2.271 km; median/90th |R| 0.056/0.154, |A| 0.311/2.266, |C| 0.050/0.194 km
+MEASURED run B without flagged fits, horizon e-e0 <6 h: n 0
+MEASURED run B without flagged fits, horizon e-e0 6-24 h: n 938, median 0.125 km, 90th 0.418 km; median/90th |R| 0.027/0.056, |A| 0.113/0.416, |C| 0.026/0.072 km
+MEASURED run B without flagged fits, horizon e-e0 1-2 d: n 2208, median 0.274 km, 90th 1.073 km; median/90th |R| 0.046/0.099, |A| 0.253/1.069, |C| 0.044/0.141 km
+MEASURED run B without flagged fits, horizon e-e0 2-3 d: n 1983, median 0.536 km, 90th 2.696 km; median/90th |R| 0.077/0.162, |A| 0.509/2.680, |C| 0.067/0.222 km
+MEASURED run B without flagged fits, horizon e-e0 3-7 d: n 679, median 0.957 km, 90th 5.126 km; median/90th |R| 0.118/0.241, |A| 0.928/5.086, |C| 0.102/0.343 km
+MEASURED run B without flagged fits, horizon e-e0 >=7 d: n 96, median 14.307 km, 90th 206.364 km; median/90th |R| 0.360/2.557, |A| 14.301/206.358, |C| 0.335/0.894 km
+MEASURED run B without flagged fits, run age e-T_s <6 h: n 831, median 0.151 km, 90th 0.625 km; median/90th |R| 0.029/0.079, |A| 0.138/0.617, |C| 0.030/0.094 km
+MEASURED run B without flagged fits, run age e-T_s 6-24 h: n 2312, median 0.259 km, 90th 1.247 km; median/90th |R| 0.044/0.116, |A| 0.239/1.244, |C| 0.043/0.152 km
+MEASURED run B without flagged fits, run age e-T_s 1-2 d: n 2388, median 0.556 km, 90th 3.882 km; median/90th |R| 0.077/0.191, |A| 0.526/3.881, |C| 0.073/0.250 km
+MEASURED run B without flagged fits, run age e-T_s 2-3 d: n 373, median 0.857 km, 90th 3.997 km; median/90th |R| 0.093/0.200, |A| 0.847/3.997, |C| 0.071/0.232 km
+MEASURED run B without flagged fits, perigee <500 km: n 204, median 3.188 km, 90th 38.105 km; median/90th |R| 0.114/0.491, |A| 3.182/38.105, |C| 0.092/0.344 km
+MEASURED run B without flagged fits, perigee 500-800 km: n 4516, median 0.370 km, 90th 2.264 km; median/90th |R| 0.057/0.153, |A| 0.337/2.248, |C| 0.058/0.198 km
+MEASURED run B without flagged fits, perigee >=800 km: n 1184, median 0.214 km, 90th 0.848 km; median/90th |R| 0.047/0.115, |A| 0.189/0.822, |C| 0.027/0.124 km
+MEASURED run B without flagged fits, seed set's age at T_s <=1 d: n 4124, median 0.276 km, 90th 1.621 km; median/90th |R| 0.046/0.118, |A| 0.253/1.611, |C| 0.043/0.155 km
+MEASURED run B without flagged fits, seed set's age at T_s 1-3 d: n 1519, median 0.478 km, 90th 2.356 km; median/90th |R| 0.075/0.176, |A| 0.447/2.347, |C| 0.071/0.246 km
+MEASURED run B without flagged fits, seed set's age at T_s 3-7 d: n 210, median 2.546 km, 90th 18.908 km; median/90th |R| 0.183/0.548, |A| 2.528/18.901, |C| 0.183/0.515 km
+MEASURED run B without flagged fits, seed set's age at T_s >7 d: n 51, median 25.793 km, 90th 227.434 km; median/90th |R| 0.514/3.818, |A| 25.785/227.400, |C| 0.417/0.953 km
+MEASURED run B without flagged fits, fitted bc > 0: n 3050, median 0.435 km, 90th 4.363 km; median/90th |R| 0.059/0.186, |A| 0.410/4.348, |C| 0.054/0.209 km
+MEASURED run B without flagged fits, fitted bc < 0: n 2854, median 0.276 km, 90th 1.288 km; median/90th |R| 0.053/0.126, |A| 0.242/1.276, |C| 0.047/0.181 km
+MEASURED (A256) misses less than (B), all: 324 of 6760 checks (4.8%); checks cluster by object and update, not independent trials
+MEASURED (A256) misses less than (B), without flagged fits: 291 of 5904 checks (4.9%); checks cluster by object and update, not independent trials
+MEASURED distinct objects checked: 2102 of 2687; checks per object: min 1, median 3.0, max 9; histogram 1: 449, 2: 434, 3: 393, 4: 329, 5: 222, 6: 142, 7: 89, 8: 33, 9: 11
+MEASURED flagged fits among the checks: 856 of 6760
+# ledger table <ledger>/debris-m/phase2/box-r1/departures_decays.tsv sha256 0f78d5981a0fc5ae59a8fc74ec241bc046abea629159cb78a78dce1228697440
+# ledger table <ledger>/debris-m/phase2/box-r1/objects.tsv sha256 bc374840cb6e2e0efbccd4c3112858f1da4cfa25b0bd5dda1f3becb34ea03dc0
+# ledger table <ledger>/debris-m/phase2/box-r1/t3_hits.tsv sha256 b36891467c152d0b14cf0fd4fb674c723009f486cb8d1f84ee36b981fd75391e
+
+# L3: H7 (a) PASS; (c) PASS; (d) PASS; (f) PASS; (b) and (e) MEASURED, not judged (by their letter they would read FAIL and NOT DETERMINED)
+# 12 checks, 0 failed; ended 2026-11-30 07:04:29 -0700 local

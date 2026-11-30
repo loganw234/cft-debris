@@ -1,0 +1,4 @@
+h_fetch.py sha256 98597766b7a59d8ab20eac2da8e51087d683c791a5b3645f6f4280b6e23e4db0; slot 6; live mode
+kept stations: 18 rows, 2976 bytes (936 on the wire, gzip), sha256 80ebd8eabccde44cf4e27cba92ee5eb54f2e8cba29f7b8a204d9994dc79bda59 FINDING equal to the previous body
+slot ended: no response for fengyun-1c-debris (TimeoutError: The read operation timed out)
+slot 6: noresponse (exit 4)

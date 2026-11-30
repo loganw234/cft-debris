@@ -1,0 +1,18 @@
+# m_screen_build.001.log, written by m_screen.py (SHA-256 552616f1f4acd9b9b4db84bb1caa5672c56d34073b9341d824c1fb23dde6bd63)
+# started 2026-11-24 09:20:13 -0700; python 3.12.3 on linux
+# CRITERIA:
+#    (the plan's "Objects that decay"; fixed before any data):
+#    build: m/EXPECTED.sha256 holds for every file of m/; m_screen.c equals in/tests/m1h.c (the staged DEBRIS-H driver) but
+#      for its header comment's first lines and the RMIN line, which reads 6523137.0 (6,498,137 m + 25 km); it compiles and
+#      links at H1's flags against H1's objects and libcft.a; its SHA-256 is printed.
+#    screen: every seed object is carried from T_s through K steps of 15 s at native64 (M1's full model, frame = 1, the
+#      table in/frame_h0.bin), W workers each a contiguous slice in index order, nice 19, the clock map 10^6 s in the past
+#      so that no step waits; every worker exits 0 and logs every step 1..K; every D line (an object whose distance from
+#      the centre was not above m_screen's RMIN at a step's end) is listed; a worker's non-finite stop (exit 4) fails it.
+PASS m/EXPECTED.sha256: 2 files, 0 differ or are missing []
+PASS m_screen.c (b2f00d14b9569fd70d0b4f41d2f5b6ef0fb8ab8fc262e85d409142dca37671d4) against in/tests/m1h.c (b37aae29b6a9ce91c77aa4aab7e8481730247f19ad679f2fb04e17239e3de2f7): header 9 lines (DEBRIS-M's), then m1h.c's 906 lines with only the RMIN line replaced
+PASS H1's objects, libcft.a and m1h present (all)
+# gcc -std=c11 -O2 -ffp-contract=off -Wall -Wextra -Icft-fp256/host/include -Iin/src -c m/tests/m_screen.c -o build/obj/m_screen.o: exit 0 
+# gcc -o build/m_screen build/obj/m_screen.o build/obj/m1_common.o build/obj/gfc.o build/obj/de421.o build/obj/m1_ftab.o build/obj/m1_nodes.o cft-fp256/host/libcft.a -lm: exit 0 
+PASS built build/m_screen sha256 e25fe664389d134898ee09d556cfbc7cabe90b7339e7df35bc300dd06e45acf4 (m1h sha256 5a3b65e56e9d8432923991ce771010400a61f374869c3f1f33023d97e92a86f5 beside)
+# PASS
