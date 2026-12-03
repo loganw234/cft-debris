@@ -1,0 +1,23 @@
+# controls.001.log, written by n_harness.py (SHA-256 04af37d6e30ecd5b23f0d2607dbfe35b00b2fdf094eab9daf344f438ce6613e0)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-11-30 09:53:55 -0700 local (2026-11-30 16:53:55 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   The controls C-N1, C-N2 and C-N6 shown to fail on the desktop first (DEBRIS-N's plan, "Controls, each of which must
+#   fail"); each control's pass is its comparison FAILING exactly as stated, and a control that does not fail as specified is
+#   reported as failed. On the desktop there is no card record: the card's side is a desktop run of the needed lanes, set at
+#   their lane numbers in a record of the card run's size (the other lanes zero; the comparison reads only the lanes it names).
+#    C-N1: the first binary256 N1 run's configuration (8,192 lanes, the hour from T_s, 6 records): its N-draw lanes (fixed by
+#      random.Random(20261202)) and C-N1's lane (cn1probe's), run unplanted as the card's side; the replay of the same lanes
+#      with C-N1's lane's x one unit in the last place up: N-draw's comparison must report exactly C-N1's lane, from the first
+#      boundary on (all 6 boundaries, its state), and no other lane;
+#    C-N2: the first binary64 N1 run's configuration (8,192 lanes, the hour): its N-draw lanes as the card's side, with lanes
+#      2,047 and 2,048 swapped (states and lane bytes) in a copy of its first record: N-draw's comparison must report exactly
+#      lanes 2,047 and 2,048 at that boundary (step 40), and nothing else; and with no swap, nothing;
+#    C-N6: N0(a)'s 64-lane binary64 run (k1, every segment kept) against a 128-lane run of the population's first 128 lanes
+#      for the same 40 steps (keep every segment): N-nest must find nothing; with one state byte flipped in lane 17's x at
+#      step 20 in a copy of the 128-lane record, it must report exactly (step 20, lane 17), and nothing else.
+FAIL C-N1 (control) lane 2687's x one ulp up at binary256, in the replay of 21 lanes of an 8,192-lane run's draw: N-draw reports [(2687, 'state')] at steps [40, 80] of [40, 80, 120, 160, 200, 240]: exactly that lane from the first boundary on, as it must
+PASS C-N2 (control) lanes 2,047 and 2,048 swapped in a copy of the first record (step 40) of an 8,192-lane binary64 run's draw: N-draw reports [(40, 2047), (40, 2048)] (and 0 differences without the swap): exactly both lanes at that boundary, as it must
+PASS C-N6 (control) one state byte flipped (lane 17's x, step 20) in a copy of the 128-lane record: N-nest reports [(20, 17, 'state')] (and 0 differences over 40 steps without the flip): exactly that lane, as it must
+# 3 checks, 1 failed; ended 2026-11-30 09:54:34 -0700 local

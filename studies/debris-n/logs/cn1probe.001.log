@@ -1,0 +1,12 @@
+# cn1probe.001.log, written by n_harness.py (SHA-256 04af37d6e30ecd5b23f0d2607dbfe35b00b2fdf094eab9daf344f438ce6613e0)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-11-30 09:53:55 -0700 local (2026-11-30 16:53:55 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   C-N1's lane, by the rule fixed before the data (DEBRIS-N's plan, C-N1; DEBRIS-M's tests/m_stage.py cm3_lane): the
+#   first copy lane from lane 2,687 up whose x one unit in the last place up survives the first 40 steps at binary256 on the
+#   desktop's executor: one-lane n_run runs (no artifact, depth 512, the staged f40 runs file, the s = 1 image, --keep-every 40)
+#   planted and not, whose 40-step states must differ in at least one word.
+C-N1's probe: lane 2687 (object 0, copy 1), x one ulp up: the state words differing after 40 steps: [1, 5]
+PASS C-N1's lane by the probe rule: 2687
+# 1 checks, 0 failed; ended 2026-11-30 09:53:55 -0700 local

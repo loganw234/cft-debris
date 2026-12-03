@@ -1,0 +1,18 @@
+# guard.001.log, written by n_harness.py (SHA-256 bc5acf34045d26088b7b9d2efa0013c53ff7ceaf53608a8e17da186f50104850)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-11-30 10:16:50 -0700 local (2026-11-30 17:16:50 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   The guard of --reopen-slow (the lead's ruling of 2026-11-30, before any card data: n_run --median-ref-ms R stops the run,
+#   exit 7, when the median of its first 16 timed calls exceeds 1.3 R), shown on the desktop (libcft's software executor,
+#   n_run rate, 64 lanes of the population, the staged f40 runs file, --chunk 16 so that the 16th timed call ends segment 4,
+#   --keep-every 40, --warmup-lanes 8, --reopen-slow 1.6), at binary64 and binary256:
+#    (g1) with R = 0.001 ms, which bites (a 16-lane call takes milliseconds): exit 7 after the 16th timed call (REPORT
+#         timed_calls 16, segments 4, median_stop 1), the provenance ABORTED with the median and the limit, and an empty
+#         .seg.bin (no record is kept before step 40) beside its calls file;
+#    (g2) with R = 100,000 ms, which must not bite: exit 0, all 40 segments, median_stop 0.
+PASS (g1) fp64, the reference 0.001 ms: exit 7, timed calls 16, segments 4, median_stop 1, the median 30.795 ms over the limit 0.0013 ms; provenance 'ABORTED the median of the first 16 timed calls, 30.795 ms (call 17), exceeds 1.3 x the ref' (INIT 119c99044411b29c)
+PASS (g2) fp64, the reference 100,000 ms: exit 0, segments 40, median_stop 0, the median 31.499 ms
+PASS (g1) fp256, the reference 0.001 ms: exit 7, timed calls 16, segments 4, median_stop 1, the median 43.286 ms over the limit 0.0013 ms; provenance 'ABORTED the median of the first 16 timed calls, 43.286 ms (call 17), exceeds 1.3 x the ref' (INIT 4109be84e18c3972)
+PASS (g2) fp256, the reference 100,000 ms: exit 0, segments 40, median_stop 0, the median 45.933 ms
+# 4 checks, 0 failed; ended 2026-11-30 10:17:03 -0700 local

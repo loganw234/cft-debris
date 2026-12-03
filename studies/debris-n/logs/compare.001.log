@@ -1,0 +1,139 @@
+# compare.001.log, written by n_harness.py (SHA-256 899e5629f60f23fdbf3354a4fd20f263436dcf397173cf074ff6aa349edfe5f6)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-12-03 06:41:13 -0700 local (2026-12-03 13:41:13 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   compare (phase 2, desktop): from the card's records as the lead copied them (ledger debris-n/gpu/<run>/), with the
+#   criteria of gpu-n0 to gpu-n3 unchanged, each comparison naming both sides (the image's SHA-256, s, the depth, C, F, the
+#   device's line or the software executor, the runs, INIT and copies files' SHA-256, the boundaries compared):
+#    N0's card half: the --chunk 1024, --chunk 2048 and reopen runs' records equal, byte for byte, at each format; and their
+#      lanes 0 to 63 equal N0(a2)'s 64-lane desktop run (n0a.002's k1, the software executor, no split, every segment kept) at
+#      the 40-step boundary (a check stated 2026-12-03, before this mode read the card's records: the desktop's 4,096-lane
+#      run flew 8 steps, the lead's ruling, so it holds no 40-step record);
+#    N-anchor: each format's first N1 run's lanes 0 to 2,686 at step 40 equal DEBRIS-M's piece 0, byte for byte;
+#    N-nest: every lane present in two valid runs of a format equals itself at every boundary both kept;
+#    N-draw: in every run of N1 to N3, the 20 lanes (logged before the run, recomputed here by the same rule) equal, at every
+#      kept boundary, the desktop's replay of those lanes (n_run, no artifact, no split, the same image, runs file and INIT
+#      rows), bit for bit; a lane with a mark on the card is judged only after the marks' replay (mode replay);
+#    C-N1b on the card's records (the lead's ruling of 2026-11-30, replacing C-N1, which failed as specified on the desktop):
+#      the first valid binary256 N1 run's N-draw lanes and C-N1b's lane (cn1b.json: 2,689) replayed on the desktop with that
+#      lane's x one unit in the last place up: N-draw must report exactly that lane, its state, at every one of the run's
+#      kept boundaries (6 for the hour), and no other lane;
+#    C-N2: the first valid binary64 N1 run's record with lanes 2,047 and 2,048 swapped (states and lane bytes) in a copy of
+#      its first kept record: N-draw against that run's replay must report exactly both lanes at that boundary, and nothing
+#      else;
+#    C-N6: the two smallest valid binary64 N1 runs (nested): one state byte flipped (lane 17's x) in a copy of the larger
+#      run's first kept record: N-nest must report exactly that lane at that boundary, and nothing else.
+#    Each comparison's line names the run's C and F from its own command line and its device from its own device line.
+PASS N0(b) and (c) fp64 on the card: --chunk 2048, --chunk 1024 and the reopen run give one record (ced2db3b1add3bed)
+PASS N0 fp64: the card's lanes 0 to 63 at step 40 (hip:0, 8192 lanes, --chunk 2048, image b7be3a3dba3068a3, runs 709463b5dbdfabec) against N0(a2)'s 64-lane desktop run (the software executor, no split; n0a.002's k1, 36cb4cd82ca95474): 0 differences
+PASS N0(b) and (c) fp256 on the card: --chunk 2048, --chunk 1024 and the reopen run give one record (5afc67b5bcd60552)
+PASS N0 fp256: the card's lanes 0 to 63 at step 40 (hip:0, 8192 lanes, --chunk 2048, image e0ea920af6013810, runs a604c895f00d123c) against N0(a2)'s 64-lane desktop run (the software executor, no split; n0a.002's k1, a82121dc8a12e919): 0 differences
+PASS N-anchor fp64: n1-fp64-N8192-a1 (8192 lanes, image b7be3a3dba3068a3, runs c2668919d0488c5d, INIT b45092f98e0d5d3c, C 2048, F 1.6, hip:0) lanes 0 to 2,686 at step 40 against DEBRIS-M's piece 0 (G64, f2fb0b4284faf6ce): 0 differences
+PASS N-nest fp64: n1-fp64-N8192-a1 (8192) against n1-fp64-N16384-a1 (16384) at steps [40, 80, 120, 160, 200, 240]: 0 differences
+PASS N-nest fp64: n1-fp64-N8192-a1 (8192) against n1-fp64-N32768-a1 (32768) at steps [40, 80, 120, 160, 200, 240]: 0 differences
+PASS N-nest fp64: n1-fp64-N8192-a1 (8192) against n1-fp64-N65536-a1 (65536) at steps [40, 80, 120, 160, 200, 240]: 0 differences
+PASS N-nest fp64: n1-fp64-N8192-a1 (8192) against n1-fp64-N131072-a1 (131072) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N8192-a1 (8192) against n1-fp64-N262144-a1 (262144) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N8192-a1 (8192) against n2-fp64-N223232-a1 (223232) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N8192-a1 (8192) against n2-fp64-N212992-a1 (212992) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N8192-a1 (8192) against n2-fp64-N202752-a1 (202752) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N8192-a1 (8192) against n2-fp64-N245760-r10-a1 (245760) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N8192-a1 (8192) against n3-fp64-N202752-p07 (202752) at steps [40, 80, 120, 160, 200, 240]: 0 differences
+PASS N-nest fp64: n1-fp64-N16384-a1 (16384) against n1-fp64-N32768-a1 (32768) at steps [40, 80, 120, 160, 200, 240]: 0 differences
+PASS N-nest fp64: n1-fp64-N16384-a1 (16384) against n1-fp64-N65536-a1 (65536) at steps [40, 80, 120, 160, 200, 240]: 0 differences
+PASS N-nest fp64: n1-fp64-N16384-a1 (16384) against n1-fp64-N131072-a1 (131072) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N16384-a1 (16384) against n1-fp64-N262144-a1 (262144) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N16384-a1 (16384) against n2-fp64-N223232-a1 (223232) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N16384-a1 (16384) against n2-fp64-N212992-a1 (212992) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N16384-a1 (16384) against n2-fp64-N202752-a1 (202752) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N16384-a1 (16384) against n2-fp64-N245760-r10-a1 (245760) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N16384-a1 (16384) against n3-fp64-N202752-p07 (202752) at steps [40, 80, 120, 160, 200, 240]: 0 differences
+PASS N-nest fp64: n1-fp64-N32768-a1 (32768) against n1-fp64-N65536-a1 (65536) at steps [40, 80, 120, 160, 200, 240]: 0 differences
+PASS N-nest fp64: n1-fp64-N32768-a1 (32768) against n1-fp64-N131072-a1 (131072) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N32768-a1 (32768) against n1-fp64-N262144-a1 (262144) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N32768-a1 (32768) against n2-fp64-N223232-a1 (223232) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N32768-a1 (32768) against n2-fp64-N212992-a1 (212992) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N32768-a1 (32768) against n2-fp64-N202752-a1 (202752) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N32768-a1 (32768) against n2-fp64-N245760-r10-a1 (245760) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N32768-a1 (32768) against n3-fp64-N202752-p07 (202752) at steps [40, 80, 120, 160, 200, 240]: 0 differences
+PASS N-nest fp64: n1-fp64-N65536-a1 (65536) against n1-fp64-N131072-a1 (131072) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N65536-a1 (65536) against n1-fp64-N262144-a1 (262144) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N65536-a1 (65536) against n2-fp64-N223232-a1 (223232) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N65536-a1 (65536) against n2-fp64-N212992-a1 (212992) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N65536-a1 (65536) against n2-fp64-N202752-a1 (202752) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N65536-a1 (65536) against n2-fp64-N245760-r10-a1 (245760) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N65536-a1 (65536) against n3-fp64-N202752-p07 (202752) at steps [40, 80, 120, 160, 200, 240]: 0 differences
+PASS N-nest fp64: n1-fp64-N131072-a1 (131072) against n1-fp64-N262144-a1 (262144) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N131072-a1 (131072) against n2-fp64-N223232-a1 (223232) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N131072-a1 (131072) against n2-fp64-N212992-a1 (212992) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N131072-a1 (131072) against n2-fp64-N202752-a1 (202752) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N131072-a1 (131072) against n2-fp64-N245760-r10-a1 (245760) at steps [40]: 0 differences
+PASS N-nest fp64: n1-fp64-N131072-a1 (131072) against n3-fp64-N202752-p07 (202752) at steps [40]: 0 differences
+PASS N-nest fp64: n2-fp64-N223232-a1 (223232) against n1-fp64-N262144-a1 (262144) at steps [40]: 0 differences
+PASS N-nest fp64: n2-fp64-N212992-a1 (212992) against n1-fp64-N262144-a1 (262144) at steps [40]: 0 differences
+PASS N-nest fp64: n2-fp64-N202752-a1 (202752) against n1-fp64-N262144-a1 (262144) at steps [40]: 0 differences
+PASS N-nest fp64: n2-fp64-N245760-r10-a1 (245760) against n1-fp64-N262144-a1 (262144) at steps [40]: 0 differences
+PASS N-nest fp64: n3-fp64-N202752-p07 (202752) against n1-fp64-N262144-a1 (262144) at steps [40]: 0 differences
+PASS N-nest fp64: n2-fp64-N212992-a1 (212992) against n2-fp64-N223232-a1 (223232) at steps [40]: 0 differences
+PASS N-nest fp64: n2-fp64-N202752-a1 (202752) against n2-fp64-N223232-a1 (223232) at steps [40]: 0 differences
+PASS N-nest fp64: n2-fp64-N223232-a1 (223232) against n2-fp64-N245760-r10-a1 (245760) at steps [40]: 0 differences
+PASS N-nest fp64: n3-fp64-N202752-p07 (202752) against n2-fp64-N223232-a1 (223232) at steps [40]: 0 differences
+PASS N-nest fp64: n2-fp64-N202752-a1 (202752) against n2-fp64-N212992-a1 (212992) at steps [40]: 0 differences
+PASS N-nest fp64: n2-fp64-N212992-a1 (212992) against n2-fp64-N245760-r10-a1 (245760) at steps [40]: 0 differences
+PASS N-nest fp64: n3-fp64-N202752-p07 (202752) against n2-fp64-N212992-a1 (212992) at steps [40]: 0 differences
+PASS N-nest fp64: n2-fp64-N202752-a1 (202752) against n2-fp64-N245760-r10-a1 (245760) at steps [40]: 0 differences
+PASS N-nest fp64: n2-fp64-N202752-a1 (202752) against n3-fp64-N202752-p07 (202752) at steps [40]: 0 differences
+PASS N-nest fp64: n3-fp64-N202752-p07 (202752) against n2-fp64-N245760-r10-a1 (245760) at steps [40]: 0 differences
+PASS N-anchor fp256: n1-fp256-N8192-a1 (8192 lanes, image e0ea920af6013810, runs dca03edd8a4b9c95, INIT f6185f6b8b67ba8a, C 2048, F 1.6, hip:0) lanes 0 to 2,686 at step 40 against DEBRIS-M's piece 0 (G256, da0f37a5acb0d2a2): 0 differences
+PASS N-nest fp256: n1-fp256-N8192-a1 (8192) against n1-fp256-N16384-a1 (16384) at steps [40, 80, 120, 160, 200, 240]: 0 differences
+PASS N-nest fp256: n1-fp256-N8192-a1 (8192) against n1-fp256-N32768-a1 (32768) at steps [40, 80, 120, 160, 200, 240]: 0 differences
+PASS N-nest fp256: n1-fp256-N8192-a1 (8192) against n1-fp256-N65536-a1 (65536) at steps [40]: 0 differences
+PASS N-nest fp256: n1-fp256-N8192-a1 (8192) against n1-fp256-N131072-a1 (131072) at steps [40]: 0 differences
+PASS N-nest fp256: n1-fp256-N8192-a1 (8192) against n2-fp256-N118784-a1 (118784) at steps [40]: 0 differences
+PASS N-nest fp256: n1-fp256-N8192-a1 (8192) against n2-fp256-N131072-r10-a1 (131072) at steps [40]: 0 differences
+PASS N-nest fp256: n1-fp256-N8192-a1 (8192) against n3-fp256-N118784-p07 (118784) at steps [40, 80, 120, 160, 200, 240]: 0 differences
+PASS N-nest fp256: n1-fp256-N16384-a1 (16384) against n1-fp256-N32768-a1 (32768) at steps [40, 80, 120, 160, 200, 240]: 0 differences
+PASS N-nest fp256: n1-fp256-N16384-a1 (16384) against n1-fp256-N65536-a1 (65536) at steps [40]: 0 differences
+PASS N-nest fp256: n1-fp256-N16384-a1 (16384) against n1-fp256-N131072-a1 (131072) at steps [40]: 0 differences
+PASS N-nest fp256: n1-fp256-N16384-a1 (16384) against n2-fp256-N118784-a1 (118784) at steps [40]: 0 differences
+PASS N-nest fp256: n1-fp256-N16384-a1 (16384) against n2-fp256-N131072-r10-a1 (131072) at steps [40]: 0 differences
+PASS N-nest fp256: n1-fp256-N16384-a1 (16384) against n3-fp256-N118784-p07 (118784) at steps [40, 80, 120, 160, 200, 240]: 0 differences
+PASS N-nest fp256: n1-fp256-N32768-a1 (32768) against n1-fp256-N65536-a1 (65536) at steps [40]: 0 differences
+PASS N-nest fp256: n1-fp256-N32768-a1 (32768) against n1-fp256-N131072-a1 (131072) at steps [40]: 0 differences
+PASS N-nest fp256: n1-fp256-N32768-a1 (32768) against n2-fp256-N118784-a1 (118784) at steps [40]: 0 differences
+PASS N-nest fp256: n1-fp256-N32768-a1 (32768) against n2-fp256-N131072-r10-a1 (131072) at steps [40]: 0 differences
+PASS N-nest fp256: n1-fp256-N32768-a1 (32768) against n3-fp256-N118784-p07 (118784) at steps [40, 80, 120, 160, 200, 240]: 0 differences
+PASS N-nest fp256: n1-fp256-N65536-a1 (65536) against n1-fp256-N131072-a1 (131072) at steps [40]: 0 differences
+PASS N-nest fp256: n1-fp256-N65536-a1 (65536) against n2-fp256-N118784-a1 (118784) at steps [40]: 0 differences
+PASS N-nest fp256: n1-fp256-N65536-a1 (65536) against n2-fp256-N131072-r10-a1 (131072) at steps [40]: 0 differences
+PASS N-nest fp256: n1-fp256-N65536-a1 (65536) against n3-fp256-N118784-p07 (118784) at steps [40]: 0 differences
+PASS N-nest fp256: n2-fp256-N118784-a1 (118784) against n1-fp256-N131072-a1 (131072) at steps [40]: 0 differences
+PASS N-nest fp256: n1-fp256-N131072-a1 (131072) against n2-fp256-N131072-r10-a1 (131072) at steps [40]: 0 differences
+PASS N-nest fp256: n3-fp256-N118784-p07 (118784) against n1-fp256-N131072-a1 (131072) at steps [40]: 0 differences
+PASS N-nest fp256: n2-fp256-N118784-a1 (118784) against n2-fp256-N131072-r10-a1 (131072) at steps [40]: 0 differences
+PASS N-nest fp256: n2-fp256-N118784-a1 (118784) against n3-fp256-N118784-p07 (118784) at steps [40]: 0 differences
+PASS N-nest fp256: n3-fp256-N118784-p07 (118784) against n2-fp256-N131072-r10-a1 (131072) at steps [40]: 0 differences
+PASS N-draw n1-fp64-N8192-a1 (fp64, 8192 lanes, image b7be3a3dba3068a3, s 1, depth 512, runs c2668919d0488c5d, INIT b45092f98e0d5d3c, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti) against the desktop's replay (the software executor, no split, no reopen) of lanes [0, 70, 96, 1087, 1373, 1936, 1939, 2047, 2048, 2473, 2547, 3887, 4150, 4480, 4572, 5000, 5984, 7184, 7397, 8191] at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-draw n1-fp64-N16384-a1 (fp64, 16384 lanes, image b7be3a3dba3068a3, s 1, depth 512, runs c2668919d0488c5d, INIT 0f9dac15b1492a6d, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti) against the desktop's replay (the software executor, no split, no reopen) of lanes [0, 140, 192, 2047, 2048, 2176, 2748, 3873, 3880, 4943, 5092, 7772, 8298, 8957, 9141, 9997, 11966, 14366, 14792, 16383] at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-draw n1-fp64-N32768-a1 (fp64, 32768 lanes, image b7be3a3dba3068a3, s 1, depth 512, runs c2668919d0488c5d, INIT 782e865d6d50252a, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti) against the desktop's replay (the software executor, no split, no reopen) of lanes [0, 279, 384, 2047, 2048, 4350, 5494, 7744, 7757, 9883, 10182, 15541, 16594, 17911, 18280, 19992, 23929, 28729, 29581, 32767] at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-draw n1-fp64-N65536-a1 (fp64, 65536 lanes, image b7be3a3dba3068a3, s 1, depth 512, runs c2668919d0488c5d, INIT e60b4ae8e3484bc9, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti) against the desktop's replay (the software executor, no split, no reopen) of lanes [0, 558, 768, 2047, 2048, 8697, 10986, 15486, 15512, 19764, 20362, 31080, 33185, 35820, 36557, 39982, 47855, 57455, 59160, 65535] at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-draw n1-fp64-N131072-a1 (fp64, 131072 lanes, image b7be3a3dba3068a3, s 1, depth 512, runs 709463b5dbdfabec, INIT 5dee847f11c77254, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti) against the desktop's replay (the software executor, no split, no reopen) of lanes [0, 1116, 1535, 2047, 2048, 17391, 21969, 30970, 31022, 39525, 40721, 62158, 66368, 71637, 73111, 79962, 95707, 114908, 118318, 131071] at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-draw n1-fp64-N262144-a1 (fp64, 262144 lanes, image b7be3a3dba3068a3, s 1, depth 512, runs 709463b5dbdfabec, INIT 344d19f87eb1403a, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti) against the desktop's replay (the software executor, no split, no reopen) of lanes [0, 2047, 2048, 2234, 3071, 34780, 43936, 61937, 62041, 79048, 81440, 124314, 132734, 143272, 146220, 159921, 191412, 229813, 236633, 262143] at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-draw n1-fp256-N8192-a1 (fp256, 8192 lanes, image e0ea920af6013810, s 1, depth 512, runs dca03edd8a4b9c95, INIT f6185f6b8b67ba8a, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti) against the desktop's replay (the software executor, no split, no reopen) of lanes [0, 70, 96, 1087, 1373, 1936, 1939, 2047, 2048, 2473, 2547, 3887, 4150, 4480, 4572, 5000, 5984, 7184, 7397, 8191] at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-draw n1-fp256-N16384-a1 (fp256, 16384 lanes, image e0ea920af6013810, s 1, depth 512, runs dca03edd8a4b9c95, INIT a9f54ce4ffd7ae5a, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti) against the desktop's replay (the software executor, no split, no reopen) of lanes [0, 140, 192, 2047, 2048, 2176, 2748, 3873, 3880, 4943, 5092, 7772, 8298, 8957, 9141, 9997, 11966, 14366, 14792, 16383] at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-draw n1-fp256-N32768-a1 (fp256, 32768 lanes, image e0ea920af6013810, s 1, depth 512, runs dca03edd8a4b9c95, INIT 49d5ba6464f8a015, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti) against the desktop's replay (the software executor, no split, no reopen) of lanes [0, 279, 384, 2047, 2048, 4350, 5494, 7744, 7757, 9883, 10182, 15541, 16594, 17911, 18280, 19992, 23929, 28729, 29581, 32767] at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-draw n1-fp256-N65536-a1 (fp256, 65536 lanes, image e0ea920af6013810, s 1, depth 512, runs a604c895f00d123c, INIT 790e1834fb3b5f79, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti) against the desktop's replay (the software executor, no split, no reopen) of lanes [0, 558, 768, 2047, 2048, 8697, 10986, 15486, 15512, 19764, 20362, 31080, 33185, 35820, 36557, 39982, 47855, 57455, 59160, 65535] at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-draw n1-fp256-N131072-a1 (fp256, 131072 lanes, image e0ea920af6013810, s 1, depth 512, runs a604c895f00d123c, INIT 43b16b2c3970c153, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti) against the desktop's replay (the software executor, no split, no reopen) of lanes [0, 1116, 1535, 2047, 2048, 17391, 21969, 30970, 31022, 39525, 40721, 62158, 66368, 71637, 73111, 79962, 95707, 114908, 118318, 131071] at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-draw n2-fp64-N223232-a1 (fp64, 223232 lanes, image b7be3a3dba3068a3, s 1, depth 512, runs 709463b5dbdfabec, INIT 6b6a9fd8f49bcc7b, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti) against the desktop's replay (the software executor, no split, no reopen) of lanes [0, 2047, 2048, 2234, 3071, 9471, 34780, 43936, 61937, 62041, 79048, 81440, 87374, 124314, 132734, 143272, 146220, 159921, 191412, 223231] at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-draw n2-fp64-N212992-a1 (fp64, 212992 lanes, image b7be3a3dba3068a3, s 1, depth 512, runs 709463b5dbdfabec, INIT 29c991ea377a3992, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti) against the desktop's replay (the software executor, no split, no reopen) of lanes [0, 2047, 2048, 2234, 3071, 9471, 34780, 43936, 61937, 62041, 79048, 81440, 87374, 124314, 132734, 143272, 146220, 159921, 191412, 212991] at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-draw n2-fp64-N202752-a1 (fp64, 202752 lanes, image b7be3a3dba3068a3, s 1, depth 512, runs 709463b5dbdfabec, INIT e5572f58a2707e86, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti) against the desktop's replay (the software executor, no split, no reopen) of lanes [0, 2047, 2048, 2234, 3071, 9471, 34780, 43936, 61937, 62041, 79048, 81440, 87374, 124314, 132734, 143272, 146220, 159921, 191412, 202751] at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-draw n2-fp64-N245760-r10-a1 (fp64, 245760 lanes, image b7be3a3dba3068a3, s 1, depth 512, runs 709463b5dbdfabec, INIT 34063f2aec201ba3, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti) against the desktop's replay (the software executor, no split, no reopen) of lanes [0, 2047, 2048, 2234, 3071, 34780, 43936, 61937, 62041, 79048, 81440, 124314, 132734, 143272, 146220, 159921, 191412, 229813, 236633, 245759] at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-draw n2-fp256-N118784-a1 (fp256, 118784 lanes, image e0ea920af6013810, s 1, depth 512, runs a604c895f00d123c, INIT 81c78267c586fa1a, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti) against the desktop's replay (the software executor, no split, no reopen) of lanes [0, 1116, 1535, 2047, 2048, 17391, 21969, 30970, 31022, 39525, 40721, 62158, 66368, 71637, 73111, 79962, 95707, 114908, 118318, 118783] at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-draw n2-fp256-N131072-r10-a1 (fp256, 131072 lanes, image e0ea920af6013810, s 1, depth 512, runs a604c895f00d123c, INIT 43b16b2c3970c153, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti) against the desktop's replay (the software executor, no split, no reopen) of lanes [0, 1116, 1535, 2047, 2048, 17391, 21969, 30970, 31022, 39525, 40721, 62158, 66368, 71637, 73111, 79962, 95707, 114908, 118318, 131071] at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-draw n3-fp256-N118784-p07 (fp256, 118784 lanes, image e0ea920af6013810, s 1, depth 512, runs 5eff46019c1f4a28, INIT 81c78267c586fa1a, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti) against the desktop's replay (the software executor, no split, no reopen) of lanes [0, 1116, 1535, 2047, 2048, 17391, 21969, 30970, 31022, 39525, 40721, 62158, 66368, 71637, 73111, 79962, 95707, 114908, 118318, 118783] at steps [40, 80, 120, 160, 200, 240, 280]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-draw n3-fp64-N202752-p07 (fp64, 202752 lanes, image b7be3a3dba3068a3, s 1, depth 512, runs 7ae5615e8643a2b7, INIT e5572f58a2707e86, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti) against the desktop's replay (the software executor, no split, no reopen) of lanes [0, 2047, 2048, 2234, 3071, 9471, 34780, 43936, 61937, 62041, 79048, 81440, 87374, 124314, 132734, 143272, 146220, 159921, 191412, 202751] at steps [40, 80, 120, 160, 200, 240, 280]: 0 differences (0 in marked lanes, pending the replay)
+PASS C-N1b (control) n1-fp256-N8192-a1 (fp256, 8192 lanes, image e0ea920af6013810, s 1, depth 512, runs dca03edd8a4b9c95, INIT f6185f6b8b67ba8a, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti): the replay of lanes [0, 70, 96, 1087, 1373, 1936, 1939, 2047, 2048, 2473, 2547, 2689, 3887, 4150, 4480, 4572, 5000, 5984, 7184, 7397, 8191] with lane 2689's x one ulp up: N-draw reports [(2689, 'state')] at steps [40, 80, 120, 160, 200, 240] of [40, 80, 120, 160, 200, 240]: exactly that lane at every boundary, as it must
+PASS C-N2 (control) n1-fp64-N8192-a1 (fp64, 8192 lanes, image b7be3a3dba3068a3, s 1, depth 512, runs c2668919d0488c5d, INIT b45092f98e0d5d3c, copies a099c2a92d20dec7, C 2048, F 1.6, device NVIDIA GeForce RTX 5060 Ti): lanes 2,047 and 2,048 swapped in a copy of its first record (step 40): N-draw reports [(40, 2047), (40, 2048)]: exactly both lanes at that boundary, as it must
+PASS C-N6 (control) n1-fp64-N8192-a1 against n1-fp64-N16384-a1 with one state byte flipped (lane 17's x, step 40) in a copy of the larger run's record: N-nest reports [(40, 17, 'state')]: exactly that lane, as it must
+# 111 checks, 0 failed; ended 2026-12-03 06:43:43 -0700 local

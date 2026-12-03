@@ -1,0 +1,28 @@
+n_run provenance 1
+mode rate
+build_id unknown
+artifact hip:0
+device cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <redacted>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug)
+caps backend hip seq_features 0x7ff1f max_scratch 512 abi 18
+depth 512
+seg_steps 1
+keep_every 40
+warmup_lanes 8
+abort_ms 1000
+chunk 2048
+reopen_slow 1.6
+reopen_every 0
+median_ref_ms 138.67 median_factor 1.3
+image in/img/program-d7-fp64.cftp sha256 b7be3a3dba3068a363bbfbff42370294ddab5cfed38c5d32175732069ce63d23 insns 19362 consts 403 scratch_in 210 scratch_out 210 scratch_used 378 esz 8
+runs in/runs/fp64/f40.runs.bin sha256 709463b5dbdfabec6312436b0b976b918d1ae114e6c7dbabde734f8b773b18d8 nruns 1 shared 202
+init work/init-fp64-223232.bin sha256 6b6a9fd8f49bcc7b0a8753ece731e2b40350836dc746a3a5efcb6bfb26e3f4a6 lanes 223232
+out out/n2.001/n2-fp64-N223232-a1.seg.bin sha256 e42906df14521b9ed82b5273005a57c5334c0652a509a5043fc1200d0620c46e bytes 12724232
+out out/n2.001/n2-fp64-N223232-a1.marks.bin sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 bytes 0
+out out/n2.001/n2-fp64-N223232-a1.open.txt sha256 23283e546a6557c6402cec04a0d6a626d52fa9e110ea65f9e0f91ad9a70ba3dd bytes 344
+out out/n2.001/n2-fp64-N223232-a1.calls.tsv sha256 5f9e5e967d09a5b298288a871d496b2c5eb929a2b02cf547e39025508b32fb91 bytes 341126
+segments 40 records 1 marks 0 flags 0x10 calls 4361 timed_calls 4360
+final_states_sha256 6abd7b9abe3dc9be1684ce66460c3927c74190ed2c3af314a9dcb2414c1bbabb
+timed_start_ns 1164618547228345 timed_end_ns 1165195983394443 call_max_ns 141388864 call_min_ns 129851853 warmup_ns 93319062
+timed_segments 40 partial_segments 0 median16_ns 131935694 median_stop 0
+reopens 0 slow 0 every 0 reopen_ns_total 0 reopen_warmup_max_ns 0 line_mismatches 0 caps_mismatches 0
+status DONE

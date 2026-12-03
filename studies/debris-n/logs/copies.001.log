@@ -1,0 +1,67 @@
+# copies.001.log, written by n_copies.py (SHA-256 5dc77bef91f7e4504fc28133717be9727ae80439f03153d5d216d7a8b0eb8226)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-11-30 09:43:26 -0700 local (2026-11-30 16:43:26 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   THE POPULATION (studies/DEBRIS-N-plan.md, "The population"), fixed here before any data:
+#     lane L carries object i = L mod 2,687 and copy c = floor(L / 2,687), for L = 0 .. 263,325 (2,687 x 98 lanes).
+#     Copy 0 is the object itself: lane i's row of DEBRIS-M's base (ledger debris-m/gpu-base/wk1/base-<fmt>.init.bin, the
+#     2,687 objects of seed 1 at T_s = 3,718,800 s TDB on M1's axis, 210 words a lane), bit for bit, at both formats.
+#     Copy c >= 1 starts at T_s on the object's osculating two-body orbit, its mean anomaly moved by c x 2 pi / 98:
+#       - the osculating elements come from the object's binary64 state (base-fp64's words 1 to 6, x y z vx vy vz) with
+#         M1's GM, 3.986004415e14 m^3/s^2 (EIGEN-6C4's: tests/g_pop.py, tests/i_harness.py; asserted to be a word of the
+#         binary64 bank of DEBRIS-M's first piece, ledger debris-m/gpu-stage/r3/in/runs/fp64/p0000.runs.bin);
+#       - every operation is binary64 (Python's float, its math module for sqrt, sin, cos and atan2), in this order:
+#           r = |(x, y, z)|; v2 = vx vx + vy vy + vz vz; rv = x vx + y vy + z vz; h = r x v; energy = v2 / 2 - GM / r;
+#           a = -GM / (2 energy); e_vec = ((v2 - GM / r) (x, y, z) - rv (vx, vy, vz)) / GM; e = |e_vec|;
+#           E0 = atan2(rv / sqrt(GM a), 1 - r / a); M0 = E0 - e sin(E0);
+#           dM = (2 pi c) / 98 (pi = math.pi); M = M0 + dM, reduced to (-pi, pi] by fmod;
+#           E: Newton's method on E - e sin E = M from E = M (e < 0.8) or pi (e >= 0.8), E -= (E - e sin E - M) /
+#              (1 - e cos E), until a step is at most 4e-16 (1 + |E|) in size, at most 60 steps (asserted to converge);
+#           P = e_vec / e; W = h / |h|; Q = W x P; b = a sqrt(1 - e e); n_ = sqrt(GM a);
+#           position = a (cos E - e) P + b sin E Q; rc = a (1 - e cos E);
+#           velocity = (n_ / rc) (-sin E P + sqrt(1 - e e) cos E Q);
+#       - where the object's e is below 1e-6 (no well-defined perigee) the copy is the object's state rotated about W by
+#         dM (Rodrigues: u cos dM + (W x u) sin dM + W (W . u)(1 - cos dM), for the position and the velocity alike);
+#       - its lane params, bc among them, are the object's own (the base row's words 7 to 209), and t is T_s (word 0);
+#       - its binary256 state is its binary64 state, widened exactly (DEBRIS-J's init_row's widening).
+#     THE COPIES FILE: copies-f64.bin, 97 x 2,687 records of 48 bytes (six little-endian binary64: x y z vx vy vz), in lane
+#     order from lane 2,687: record (c - 1) x 2,687 + i is copy c of object i. 12,510,672 bytes.
+#     THE INIT of a size N (a multiple of 2,048, at most 262,144): lanes 0 .. N - 1, lane L's row the base row of object i
+#     with words 1 to 6 replaced by copy c's state at the format (none replaced for c = 0). The populations nest: each
+#     size's INIT is the first rows of every larger size's.
+#   
+#   GATE N0(d), asserted for every copy (the plan's tolerances, fixed before the data):
+#     (d1) energy: its two-body energy (binary64, as above) equals the object's within 1e-9 relative;
+#     (d2) angular momentum: |h_copy - h_object| <= 1e-9 |h_object|;
+#     (d3) phase, where the object's e >= 1e-6: the copy's mean anomaly, computed from its own binary64 state as M0 is,
+#          less the object's M0, equals dM modulo 2 pi within 1e-9 rad; where e < 1e-6: the angle from the object's position
+#          to the copy's about W, atan2(W . (r_o x r_c), r_o . r_c), equals dM modulo 2 pi within 1e-9 rad (no node needed);
+#     (d4) the exact widening: each binary256 word of every copy, made here by a vectorised route (numpy), decodes (an
+#          independent standard-library decoder) back to the binary64 word, bit for bit; and copy 0's binary256 words 1 to 6
+#          in the base are the widening of its binary64 words.
+#     Also asserted: every object's orbit is elliptic (energy < 0, e < 1); the base files carry the SHA-256 of DEBRIS-M's
+#     gpu-base/wk1/EXPECTED.sha256 and 2,687 lanes of 210 words; every copy's words are finite.
+#   THE INIT SHA-256 (the stage and the card's runs check them): one streaming pass at each format over the 262,144-lane
+#     INIT, the row assembled by numpy from the base and the widened copies, the digest taken at every multiple of 2,048
+#     lanes, and at every multiple of 8 lanes to 1,024 for the desktop's functional tests (hashlib's copy of the running
+#     hash); nothing of it is stored.
+#   Outputs (per-object states: the ledger's debris-n/copies/<tag>/, new): copies-f64.bin, copies.json (the definition's
+#   constants, N0(d)'s results, the e < 1e-6 objects by lane number, the copies file's SHA-256, the INIT SHA-256 tables),
+#   EXPECTED.sha256. The log (aggregates, counts and hashes only) is studies/debris-n/logs/copies.NNN.log.
+PASS the base at fp64: 4514160 bytes = 2687 lanes x 210 words x 8; SHA-256 95f6b5499a22bb4beff0fd2b2666394c9d443ffda5df66914e6a0f8bcd0dd63c, DEBRIS-M's EXPECTED.sha256's and the plan's
+PASS the base at fp256: 18056640 bytes = 2687 lanes x 210 words x 32; SHA-256 97214e8b193eccdd3fe69e04f8252f6f26a5b29b0057e065ea578e4ffaa9d006, DEBRIS-M's EXPECTED.sha256's and the plan's
+PASS lanes.json: 2687 lanes, seed indices 0 .. 2686, T_s 3718800.0, 210 words a lane
+PASS M1's GM 398600441500000.0 is word [312] of the 403-word binary64 bank of DEBRIS-M's first piece (its runs file 709463b5dbdfabec, the plan's); the program's param gm is bank slot [312] (the s = 1 image's manifest); the runs file's n_scratch 210, n_state 7
+PASS copy 0: the base's binary256 words 0 to 6 are the exact widening of its binary64 words, every lane (0 words differ)
+the objects' osculating e (binary64, GM 398600441500000.0): least 7.469e-05, median 7.961e-03, largest 0.141568; 0 below 1e-06, by the rotation (lanes [])
+PASS the copies file: 260639 copies (97 x 2,687), 12510672 bytes
+PASS N0(d1) energy within 1e-09 relative: the largest 1.989e-15
+PASS N0(d2) angular momentum within 1e-09 of its length: the largest 1.015e-15
+PASS N0(d3) phase within 1e-09 rad: the largest 6.530e-12 by the mean anomaly (260639 copies), 0.000e+00 by the angle about W (0 copies); Newton's steps at most 5
+PASS N0(d4) the exact widening: 1563834 binary256 words decode back to their binary64 words (0 do not); 157 sampled words equal DEBRIS-J's integer widening (0 differ)
+PASS the INIT SHA-256 at fp64: 262144 lanes streamed, 256 sizes (every multiple of 2,048 to 262144, and of 8 to 1,024 for the desktop's tests); 8,192 lanes b45092f98e0d5d3c9511c27ea34fb8f1f8db58eda6b269b1179f70156c19bcac, 262,144 lanes 344d19f87eb1403aa7dd57e281c506a7ee42478cec62da99f84b5d6ca58b80f6
+PASS the INIT SHA-256 at fp256: 262144 lanes streamed, 256 sizes (every multiple of 2,048 to 262144, and of 8 to 1,024 for the desktop's tests); 8,192 lanes f6185f6b8b67ba8a6f72ff1de89f1f4d37435ad8db2b8c13914304ebf36831b8, 262,144 lanes f3764698ac28135cae06553a4cc4b1f338e9ffc1dd27252175be409c9e14d619
+written <ledger>/debris-n/copies/c1/: copies-f64.bin a099c2a92d20dec7e1766afbf83116d5785f5f049ce43684bf29dc152eb32bae (12510672 bytes), copies.json 6b84cca46d1fcd422c108a35e296341454ef0a104b1ceaec0e9172e896ea0565, EXPECTED.sha256 989155d08051a3c93ebf18afc49f247b681b214b68b31b7e4d69f4e0989002d5
+wall 6.5 s
+# 12 checks, 0 failed; ended 2026-11-30 09:43:32 -0700 local

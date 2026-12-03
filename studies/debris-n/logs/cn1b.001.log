@@ -1,0 +1,21 @@
+# cn1b.001.log, written by n_harness.py (SHA-256 0e2c6e43ff468f29b45f3ff52ee76f0f01540ee57dee8826feea6a76bc3efb20)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-11-30 09:55:53 -0700 local (2026-11-30 16:55:53 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   C-N1b, the proposed replacement of C-N1, fixed on 2026-11-30 before any card data, after C-N1 failed as specified on
+#   the desktop (controls.001.log: the plant on lane 2,687, chosen by the plan's 40-step probe, was rounded away between steps
+#   80 and 120 of the hour, so N-draw reported it at 2 of the 6 boundaries); C-N1 stays reported as failed. C-N1b's lane is the
+#   plan's probe rule run over the control's whole flight: the first copy lane from 2,687 up (at most 200 probed) whose x one
+#   unit in the last place up at binary256 survives every one of the hour's 6 boundaries on the desktop's executor (one-lane
+#   n_run runs, planted and not, the staged f240 runs file, the s = 1 image, --keep-every 40: at each of the 6 records some
+#   state word differs). Then the control as C-N1's: the first binary256 N1 run's configuration (8,192 lanes, the hour from
+#   T_s), its N-draw lanes and C-N1b's lane run unplanted as the card's side (set at their lane numbers in an 8,192-lane
+#   record), and the replay of the same lanes with the plant: N-draw must report exactly C-N1b's lane, its state, at all 6
+#   boundaries, and no other lane.
+C-N1b's probe: lane 2687 (object 0, copy 1), x one ulp up: the plant seen at the hour's boundaries ['40:yes', '80:yes', '120:no', '160:no', '200:no', '240:no']
+C-N1b's probe: lane 2688 (object 1, copy 1), x one ulp up: the plant seen at the hour's boundaries ['40:no', '80:no', '120:no', '160:no', '200:no', '240:no']
+C-N1b's probe: lane 2689 (object 2, copy 1), x one ulp up: the plant seen at the hour's boundaries ['40:yes', '80:yes', '120:yes', '160:yes', '200:yes', '240:yes']
+PASS C-N1b's lane by the probe rule over the hour: 2689
+PASS C-N1b (control) lane 2689's x one ulp up at binary256, in the replay of 21 lanes of an 8,192-lane run's draw: N-draw reports [(2689, 'state')] at steps [40, 80, 120, 160, 200, 240] of [40, 80, 120, 160, 200, 240]: exactly that lane at every boundary, as it must
+# 2 checks, 0 failed; ended 2026-11-30 09:56:24 -0700 local

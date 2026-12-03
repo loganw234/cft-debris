@@ -1,0 +1,441 @@
+{
+ "desktop_test": false,
+ "nests": [
+  {
+   "a": "n1-fp256-N8192-a1",
+   "b": "n3-fp256-N118784-p07",
+   "diffs": 0,
+   "pending": 0,
+   "steps": [
+    40,
+    80,
+    120,
+    160,
+    200,
+    240
+   ]
+  },
+  {
+   "a": "n1-fp256-N16384-a1",
+   "b": "n3-fp256-N118784-p07",
+   "diffs": 0,
+   "pending": 0,
+   "steps": [
+    40,
+    80,
+    120,
+    160,
+    200,
+    240
+   ]
+  },
+  {
+   "a": "n1-fp256-N32768-a1",
+   "b": "n3-fp256-N118784-p07",
+   "diffs": 0,
+   "pending": 0,
+   "steps": [
+    40,
+    80,
+    120,
+    160,
+    200,
+    240
+   ]
+  },
+  {
+   "a": "n1-fp256-N65536-a1",
+   "b": "n3-fp256-N118784-p07",
+   "diffs": 0,
+   "pending": 0,
+   "steps": [
+    40
+   ]
+  },
+  {
+   "a": "n3-fp256-N118784-p07",
+   "b": "n1-fp256-N131072-a1",
+   "diffs": 0,
+   "pending": 0,
+   "steps": [
+    40
+   ]
+  },
+  {
+   "a": "n2-fp256-N118784-a1",
+   "b": "n3-fp256-N118784-p07",
+   "diffs": 0,
+   "pending": 0,
+   "steps": [
+    40
+   ]
+  },
+  {
+   "a": "n3-fp256-N118784-p07",
+   "b": "n2-fp256-N131072-r10-a1",
+   "diffs": 0,
+   "pending": 0,
+   "steps": [
+    40
+   ]
+  },
+  {
+   "a": "n1-fp64-N8192-a1",
+   "b": "n3-fp64-N202752-p07",
+   "diffs": 0,
+   "pending": 0,
+   "steps": [
+    40,
+    80,
+    120,
+    160,
+    200,
+    240
+   ]
+  },
+  {
+   "a": "n1-fp64-N16384-a1",
+   "b": "n3-fp64-N202752-p07",
+   "diffs": 0,
+   "pending": 0,
+   "steps": [
+    40,
+    80,
+    120,
+    160,
+    200,
+    240
+   ]
+  },
+  {
+   "a": "n1-fp64-N32768-a1",
+   "b": "n3-fp64-N202752-p07",
+   "diffs": 0,
+   "pending": 0,
+   "steps": [
+    40,
+    80,
+    120,
+    160,
+    200,
+    240
+   ]
+  },
+  {
+   "a": "n1-fp64-N65536-a1",
+   "b": "n3-fp64-N202752-p07",
+   "diffs": 0,
+   "pending": 0,
+   "steps": [
+    40,
+    80,
+    120,
+    160,
+    200,
+    240
+   ]
+  },
+  {
+   "a": "n1-fp64-N131072-a1",
+   "b": "n3-fp64-N202752-p07",
+   "diffs": 0,
+   "pending": 0,
+   "steps": [
+    40
+   ]
+  },
+  {
+   "a": "n3-fp64-N202752-p07",
+   "b": "n1-fp64-N262144-a1",
+   "diffs": 0,
+   "pending": 0,
+   "steps": [
+    40
+   ]
+  },
+  {
+   "a": "n3-fp64-N202752-p07",
+   "b": "n2-fp64-N223232-a1",
+   "diffs": 0,
+   "pending": 0,
+   "steps": [
+    40
+   ]
+  },
+  {
+   "a": "n3-fp64-N202752-p07",
+   "b": "n2-fp64-N212992-a1",
+   "diffs": 0,
+   "pending": 0,
+   "steps": [
+    40
+   ]
+  },
+  {
+   "a": "n2-fp64-N202752-a1",
+   "b": "n3-fp64-N202752-p07",
+   "diffs": 0,
+   "pending": 0,
+   "steps": [
+    40
+   ]
+  },
+  {
+   "a": "n3-fp64-N202752-p07",
+   "b": "n2-fp64-N245760-r10-a1",
+   "diffs": 0,
+   "pending": 0,
+   "steps": [
+    40
+   ]
+  }
+ ],
+ "r_scale": 1.0,
+ "rows": [
+  {
+   "R": 1.1490342614727995,
+   "R_basis": {
+    "R": 1.1097237054864664,
+    "tag": "n2-fp256-N118784-a1"
+   },
+   "X": 136486.88571478502,
+   "abort": null,
+   "argv": "rate --depth 512 --out out/n3.001/n3-fp256-N118784-p07 --artifact hip:0 --expect-device NVIDIA GeForce RTX 5060 Ti --image in/img/program-d7-fp256.cftp --runs in/runs/fp256/n3-p07.runs.bin --init work/init-fp256-118784.bin --lanes 118784 --seg-steps 1 --keep-every 40 --warmup-lanes 8 --abort-ms 1000 --chunk 2048 --reopen-slow 1.6 --median-ref-ms 239.68",
+   "call_max_ms": 324.417654,
+   "call_min_ms": 203.85652,
+   "calls": 16241,
+   "calls_sha256": "77ee8dcee26f17ed06f97f5f7d59acd17108481dee01c60b08d7f068936e9632",
+   "device": "cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <redacted>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug)",
+   "draw": [
+    0,
+    1116,
+    1535,
+    2047,
+    2048,
+    17391,
+    21969,
+    30970,
+    31022,
+    39525,
+    40721,
+    62158,
+    66368,
+    71637,
+    73111,
+    79962,
+    95707,
+    114908,
+    118318,
+    118783
+   ],
+   "failed": [],
+   "flight_steps": 280,
+   "fmt": "fp256",
+   "image_sha256": "e0ea920af60138105d10d225a574d5eec4e3e153ba250df613e0f06849413f5d",
+   "init_sha256": "81c78267c586fa1a6bc8dbdc064620b7c89c504223510efd806f8b26edbba143",
+   "killed": null,
+   "lanes": 118784,
+   "marks": [],
+   "median16_ms": 224.425889,
+   "median_limit_ms": "311.584",
+   "median_stop": 0,
+   "mem_baselines": {
+    "0": 1233
+   },
+   "mem_beyond_max_mib": 0,
+   "mem_samples_judged": 364,
+   "nsegs": [
+    240,
+    40
+   ],
+   "partial_R": null,
+   "pieces": 7,
+   "pre": "<root>/out/n3.001/n3-fp256-N118784-p07",
+   "rc": 0,
+   "reopen_s_total": 0.0,
+   "reopen_storm": false,
+   "reopens": 0,
+   "reopens_slow": 0,
+   "runs": "n3-p07",
+   "runs_sha256": "5eff46019c1f4a28d55782b463f3c694e457dde6d758060a0b690bc3d2306a45",
+   "seg_sha256": "8a2deca91f896ed10a36947c3fab245db1dea49d17784e8c921ccaf180aef4a3",
+   "smi_after": "1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 307, 810, 8.23, P5",
+   "smi_before": "1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 34, 210, 405, 5.30, P8",
+   "steps": 280,
+   "tag": "n3-fp256-N118784-p07",
+   "ten_minute": [
+    {
+     "R": 1.125,
+     "seconds": 600.0,
+     "segments": 45,
+     "window": 0
+    },
+    {
+     "R": 1.15,
+     "seconds": 600.0,
+     "segments": 46,
+     "window": 1
+    },
+    {
+     "R": 1.15,
+     "seconds": 600.0,
+     "segments": 46,
+     "window": 2
+    },
+    {
+     "R": 1.15,
+     "seconds": 600.0,
+     "segments": 46,
+     "window": 3
+    },
+    {
+     "R": 1.175,
+     "seconds": 600.0,
+     "segments": 47,
+     "window": 4
+    },
+    {
+     "R": 1.125,
+     "seconds": 600.0,
+     "segments": 45,
+     "window": 5
+    },
+    {
+     "R": 1.3576261160904737,
+     "seconds": 55.243486488,
+     "segments": 5,
+     "window": 6
+    }
+   ],
+   "ten_minute_least": 1.125,
+   "ten_minute_trend": 1.0,
+   "timed_calls": 16240,
+   "timed_segments": 280,
+   "utc_end": "2026-12-03 01:43:35",
+   "utc_start": "2026-12-03 00:40:40",
+   "valid": true,
+   "wall_s": 3655.243486488,
+   "warmup_ms": 142.93274
+  },
+  {
+   "R": 1.1758984786254998,
+   "R_basis": {
+    "R": 1.1443707366618892,
+    "tag": "n2-fp64-N202752-a1"
+   },
+   "X": 238415.76833827732,
+   "abort": null,
+   "argv": "rate --depth 512 --out out/n3.001/n3-fp64-N202752-p07 --artifact hip:0 --expect-device NVIDIA GeForce RTX 5060 Ti --image in/img/program-d7-fp64.cftp --runs in/runs/fp64/n3-p07.runs.bin --init work/init-fp64-202752.bin --lanes 202752 --seg-steps 1 --keep-every 40 --warmup-lanes 8 --abort-ms 1000 --chunk 2048 --reopen-slow 1.6 --median-ref-ms 138.67",
+   "call_max_ms": 265.322449,
+   "call_min_ms": 117.618228,
+   "calls": 27722,
+   "calls_sha256": "aa892470be30a93a1e0c89435ac332bde081b21bcdbcec609625e944ecac39e0",
+   "device": "cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <redacted>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug)",
+   "draw": [
+    0,
+    2047,
+    2048,
+    2234,
+    3071,
+    9471,
+    34780,
+    43936,
+    61937,
+    62041,
+    79048,
+    81440,
+    87374,
+    124314,
+    132734,
+    143272,
+    146220,
+    159921,
+    191412,
+    202751
+   ],
+   "failed": [],
+   "flight_steps": 280,
+   "fmt": "fp64",
+   "image_sha256": "b7be3a3dba3068a363bbfbff42370294ddab5cfed38c5d32175732069ce63d23",
+   "init_sha256": "e5572f58a2707e8683bfbcb2896ab0edb8e1f2a878aecb4e687c7ae207017459",
+   "killed": null,
+   "lanes": 202752,
+   "marks": [],
+   "median16_ms": 129.836057,
+   "median_limit_ms": "180.271",
+   "median_stop": 0,
+   "mem_baselines": {
+    "0": 1233,
+    "1": 1233
+   },
+   "mem_beyond_max_mib": 0,
+   "mem_samples_judged": 355,
+   "nsegs": [
+    240,
+    40
+   ],
+   "partial_R": null,
+   "pieces": 7,
+   "pre": "<root>/out/n3.001/n3-fp64-N202752-p07",
+   "rc": 0,
+   "reopen_s_total": 0.179476359,
+   "reopen_storm": false,
+   "reopens": 1,
+   "reopens_slow": 1,
+   "runs": "n3-p07",
+   "runs_sha256": "7ae5615e8643a2b73326c8af898c3d20185c8f36928eb38b7914ec14021ca09a",
+   "seg_sha256": "98609039d093b51ed2206c88f9ee9143a80b345c82853691656117ac75925354",
+   "smi_after": "1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 480, 810, 13.31, P5",
+   "smi_before": "1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 39, 210, 405, 6.07, P8",
+   "steps": 280,
+   "tag": "n3-fp64-N202752-p07",
+   "ten_minute": [
+    {
+     "R": 1.175,
+     "seconds": 600.0,
+     "segments": 47,
+     "window": 0
+    },
+    {
+     "R": 1.15,
+     "seconds": 600.0,
+     "segments": 46,
+     "window": 1
+    },
+    {
+     "R": 1.2,
+     "seconds": 600.0,
+     "segments": 48,
+     "window": 2
+    },
+    {
+     "R": 1.175,
+     "seconds": 600.0,
+     "segments": 47,
+     "window": 3
+    },
+    {
+     "R": 1.175,
+     "seconds": 600.0,
+     "segments": 47,
+     "window": 4
+    },
+    {
+     "R": 1.180612947506937,
+     "seconds": 571.736911259,
+     "segments": 45,
+     "window": 5
+    }
+   ],
+   "ten_minute_least": 1.15,
+   "ten_minute_trend": 1.0,
+   "timed_calls": 27720,
+   "timed_segments": 280,
+   "utc_end": "2026-12-03 02:45:20",
+   "utc_start": "2026-12-03 01:43:42",
+   "valid": true,
+   "wall_s": 3571.736911259,
+   "warmup_ms": 92.465404
+  }
+ ]
+}

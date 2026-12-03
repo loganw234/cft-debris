@@ -1,0 +1,28 @@
+n_run provenance 1
+mode run
+build_id unknown
+artifact hip:0
+device cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <redacted>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug)
+caps backend hip seq_features 0x7ff1f max_scratch 512 abi 18
+depth 512
+seg_steps 1
+keep_every 40
+warmup_lanes 8
+abort_ms 1000
+chunk 1024
+reopen_slow 0
+reopen_every 0
+median_ref_ms 0 median_factor 1.3
+image in/img/program-d7-fp64.cftp sha256 b7be3a3dba3068a363bbfbff42370294ddab5cfed38c5d32175732069ce63d23 insns 19362 consts 403 scratch_in 210 scratch_out 210 scratch_used 378 esz 8
+runs in/runs/fp64/f40.runs.bin sha256 709463b5dbdfabec6312436b0b976b918d1ae114e6c7dbabde734f8b773b18d8 nruns 1 shared 202
+init work/init-fp64-8192.bin sha256 b45092f98e0d5d3c9511c27ea34fb8f1f8db58eda6b269b1179f70156c19bcac lanes 8192
+out out/n0.001/n0b-fp64-c1024.seg.bin sha256 ced2db3b1add3bed26ff4d23bd815c7959ecbda0c6a4455eec433122adeaecef bytes 466952
+out out/n0.001/n0b-fp64-c1024.marks.bin sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 bytes 0
+out out/n0.001/n0b-fp64-c1024.open.txt sha256 23283e546a6557c6402cec04a0d6a626d52fa9e110ea65f9e0f91ad9a70ba3dd bytes 344
+out out/n0.001/n0b-fp64-c1024.calls.tsv sha256 bbe9526f8a58e4a8be8ba4970113e240a2f3353a1ffe311c752f6bb25c99397c bytes 24713
+segments 40 records 1 marks 0 flags 0x10 calls 321 timed_calls 320
+final_states_sha256 110af64593d6454765a8ce426983e0ee6297b09b2b34324e72e2be7041c6c961
+timed_start_ns 1159102566678485 timed_end_ns 1159141436775906 call_max_ns 125408450 call_min_ns 117524019 warmup_ns 89115910
+timed_segments 40 partial_segments 0 median16_ns 119508254 median_stop 0
+reopens 0 slow 0 every 0 reopen_ns_total 0 reopen_warmup_max_ns 0 line_mismatches 0 caps_mismatches 0
+status DONE

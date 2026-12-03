@@ -1,0 +1,11 @@
+n_run provenance 1
+mode load
+build_id unknown
+artifact hip:0
+device cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <redacted>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug)
+caps backend hip seq_features 0x7ff1f max_scratch 512 abi 18
+depth 512
+load in/img/program-d7-fp64.cftp sha256 b7be3a3dba3068a363bbfbff42370294ddab5cfed38c5d32175732069ce63d23 status 0
+load in/img/program-d7-fp256.cftp sha256 e0ea920af60138105d10d225a574d5eec4e3e153ba250df613e0f06849413f5d status 0
+images 2 refused 0
+status DONE

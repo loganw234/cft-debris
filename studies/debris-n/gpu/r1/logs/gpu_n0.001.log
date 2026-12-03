@@ -1,0 +1,143 @@
+# gpu_n0.001.log, written by n_harness.py (SHA-256 da8456c41b0b96bedd9aa9866c2e5c17ad6de05f298123ca17ec4d39c2005119)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-12-02 08:10:32 -0700 local (2026-12-02 15:10:32 UTC)
+# python 3.12.3 on linux
+# CRITERIA (fixed before the data, asserted in code):
+#   gpu-n0: N0's card half (cft-gpu, the lead's run; DEBRIS-N's plan, gate N0), every criterion fixed before the data:
+#    B0 every staged file carries its SHA-256 (in/EXPECTED.sha256), and no file is unlisted;
+#    B1 python3, flock, nvidia-smi, make, tar and sha256sum present; every n_run starts with CUDA_DEVICE_ORDER=PCI_BUS_ID,
+#       CUDA_VISIBLE_DEVICES=<given> and CFT_HIP_INFO=1;
+#    N0(f) the build: tests/build_n.sh gpu with HIP=1 HIP_PLATFORM=nvidia and HIP_ROOT, HIP_ARCH and HIP_CUDA as given,
+#       libcft.a from the staged archive (9e8ff270) in <root>/build (hip-symcheck passing), n_run linked with the
+#       Makefile's NVIDIA libraries: "BUILD PASS (gpu)", every compiled source's SHA-256 printed, the n_run.c compiled the
+#       staged one;
+#    then inside the lock for each run, nvidia-smi read before and after and the processes listed, the controls first:
+#    C-N4 (control) n_run run --expect-device <another card's name> on hip:0: exit 5, a device line, no image line (stopped
+#       before any image loads);
+#    C-N5 (control) the INIT of 8,192 lanes at binary64 built with lane 5,000's x one unit in the last place up: its SHA-256
+#       differs from the desktop's, so it is refused and no driver starts;
+#    C-N3 (control) n_run rate at 8,192 lanes (binary64, --chunk 2048, --warmup-lanes 8, --abort-ms 1): exit 6 after its
+#       first timed call (REPORT calls 2, timed_calls 1), its provenance's status ABORTED;
+#    N0(f) n_run load on hip:0 at depth 512 with --expect-device <the given name>: both images CFT_OK, each the staged
+#       SHA-256; the device line's name exactly the given one, "of 1 visible", CUDA_VISIBLE_DEVICES the given value, HIP
+#       platform nvidia, HIP_ARCH the given value; cft_get_caps: backend hip, seq_features 0x7ff1f, max_scratch 512;
+#       nvidia-smi's index names the given device before and after;
+#    N0(e) each INIT built here (8,192 lanes at binary64 and binary256) has the desktop's SHA-256, and its lanes 0 to 2,686
+#       equal DEBRIS-M's base byte for byte;
+#    N0(b) at each format, 8,192 lanes of the population for the first 40 steps from T_s (s = 1, depth 512, --keep-every 40,
+#       --warmup-lanes 8, --abort-ms 1000, mode run): --chunk 1024 gives the --chunk 2048 run's .seg.bin and .marks.bin byte
+#       for byte, and the same flags, bus and marks on every segment line;
+#    N0(c) at each format, the same with --chunk 2048 --reopen-every 16 in mode rate: its .seg.bin and .marks.bin equal the
+#       --chunk 2048 run's byte for byte; its reopens are 9 (after segment calls 16, 32, ..., 144 of 160), every one's device
+#       line and caps the first open's;
+#    an early N-anchor, stated here: lanes 0 to 2,686 of the --chunk 2048 run's 40-step record equal DEBRIS-M's piece 0
+#       (G64 or G256 p0000.a01.seg.bin, staged as ref/anchor-<fmt>.seg.bin) byte for byte, states and lane bytes;
+#    validity of every run: its device line is the load's (N0(f)), nvidia-smi within --mem-max-mib and --util-max before and
+#       after when given, and no call past 1,000 ms after the warm-up (an exit 6 other than C-N3's fails N0).
+#    N0's card half passes when every check passes; out/n0.NNN/n0.json then holds the device line and n_run's SHA-256.
+PASS B0 the 78 staged files carry the SHA-256 of in/EXPECTED.sha256 (0 differ or are missing; 0 unlisted)
+this attempt's outputs: out/n0.001
+PASS B1 tools: flock /usr/bin/flock, make /usr/bin/make, nvidia-smi /usr/lib/wsl/lib/nvidia-smi, python3 /usr/bin/python3, sha256sum /usr/bin/sha256sum, tar /usr/bin/tar
+B1 python 3.12.3; environment for n_run: CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 CFT_HIP_INFO=1
+  build_n.sh 798a9de4fc91533a156d7caacee16b2180b3ffc8ec96600271b0da299738e75a
+  G0: HIP=1
+  G0: HIP_PLATFORM=nvidia
+  G0: HIP_ROOT=/opt/rocm-7.2.4
+  G0: HIP_ARCH=120
+  G0: HIP_CUDA=/usr/local/cuda-12.9
+  CRITERION G0 PASS
+  A1: archive SHA-256 7814576d5d4d23fa4c1797553a32cd19b4e1d4c8f2d67fb7faecc9cfecb1c4bb
+  A1: extracted into the work dir's cft-fp256-9e8ff270
+  A1: tar --diff: 0 lines, every one a mode, owner or time; none of contents, size, type or presence
+  CRITERION A1 PASS (2824 members, the tree's contents equal to them)
+  B1: cc -dumpmachine: x86_64-linux-gnu
+  cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  CRITERION B1 PASS
+  B2: make -C <tree>/host HIP=1 HIP_PLATFORM=nvidia HIP_ROOT=/opt/rocm-7.2.4 HIP_ARCH=120 HIP_CUDA=/usr/local/cuda-12.9 libcft.a
+  cc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Iinclude -DCFT_ENABLE_XRT -DCFT_ENABLE_HIP  -c src/formatof.c -o src/formatof.o
+  cc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Iinclude -DCFT_ENABLE_XRT -DCFT_ENABLE_HIP  -c src/conformance.c -o src/conformance.o
+  cc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Iinclude -DCFT_ENABLE_XRT -DCFT_ENABLE_HIP  -c src/sha256.c -o src/sha256.o
+  cc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Iinclude -DCFT_ENABLE_XRT -DCFT_ENABLE_HIP  -c src/backend_remote.c -o src/backend_remote.o
+  build id: unknown - git cannot place .. in a work tree: fatal: not a git repository (or any of the parent directories): .git (gen/cft_build_id.h)
+  cc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Iinclude -DCFT_ENABLE_XRT -DCFT_ENABLE_HIP -DCFT_BUILD_ID_H='"../gen/cft_build_id.h"' -c src/build_id.c -o src/build_id.o
+  HIP_PLATFORM=nvidia HIP_PATH=/opt/rocm-7.2.4 CUDA_PATH=/usr/local/cuda-12.9 /opt/rocm-7.2.4/bin/hipcc -x cu -isystem /opt/rocm-7.2.4/include -Xptxas -v -gencode arch=compute_120,code=sm_120 -std=c++17 -O2 -Xcompiler -Wall,-Wextra,-Wno-unused-function -Iinclude -DCFT_ENABLE_XRT -DCFT_ENABLE_HIP \
+  	-DCFT_HIP_ARCH_TOKENS=120  -c src/backend_hip.cpp -o src/backend_hip.o > gen/hip/backend_hip-nvidia.log 2>&1 \
+  	|| { cat gen/hip/backend_hip-nvidia.log; exit 1; }
+  hip-symcheck: 109 symbols defined in src/backend_hip.o, 259 in the 16 host objects, none in both
+  ar rcs libcft.a src/bigint.o src/softfloat.o src/device.o src/divsqrt.o src/clause5.o src/chars.o src/augmented.o src/mpfloat.o src/transcend.o src/program.o src/reduce.o src/formatof.o src/conformance.o src/sha256.o src/backend_remote.o src/build_id.o src/backend_hip.o
+  make: Leaving directory '<tree>/host'
+  CRITERION B2 PASS
+  B3: libcft.a 53d3ad0da39120bd90a4bfb1833917d511b3bbb2b340f82ba58e975ddcaa7778
+  B3: include/cft.h c15fe1f87e1865c05d4d5f959044447bff2e66de93fa941c12f7f881beb73ef5
+  B3: tests/n_run.c 36950f8535a6d3c90dab4e63284acf6c8ad736e5c667fef48e09670582c334d4
+  CRITERION B3 PASS (the hashes above)
+  B4: cc -std=c11 -O2 -ffp-contract=off -Wall -Wextra -I<tree>/host/include -o <work>/n_run tests/n_run.c <tree>/host/libcft.a -L/usr/local/cuda-12.9/lib64 -Wl,-rpath,/usr/local/cuda-12.9/lib64 -lcudart -lstdc++ -lpthread -ldl -lrt -lm
+  B4: ldd: 	libcudart.so.12 => /usr/local/cuda-12.9/lib64/libcudart.so.12, in HIP_CUDA's lib64
+  B4: n_run acd3000fe93fc78b10036c8cd1d358615a11cbac4d5ecbaafb8fa160f36f9c5d
+  CRITERION B4 PASS
+  BUILD PASS (gpu)
+PASS N0(f) build_n.sh gpu: exit 0, BUILD PASS, n_run.c the staged one
+n_run: acd3000fe93fc78b10036c8cd1d358615a11cbac4d5ecbaafb8fa160f36f9c5d
+PASS N0(e) the INIT of 8192 lanes at fp64 (built): SHA-256 b45092f98e0d5d3c9511c27ea34fb8f1f8db58eda6b269b1179f70156c19bcac, the desktop's b45092f98e0d5d3c9511c27ea34fb8f1f8db58eda6b269b1179f70156c19bcac; lanes 0 to 2686 the base's: checked; 0.1 s
+PASS N0(e) the INIT of 8192 lanes at fp256 (built): SHA-256 f6185f6b8b67ba8a6f72ff1de89f1f4d37435ad8db2b8c13914304ebf36831b8, the desktop's f6185f6b8b67ba8a6f72ff1de89f1f4d37435ad8db2b8c13914304ebf36831b8; lanes 0 to 2686 the base's: checked; 0.2 s
+lock taken (cn4) at 08:11:43, after 0.0 s
+lock released (cn4) at 08:11:45
+PASS C-N4 (control) --expect-device "NVIDIA GeForce RTX 4070": exit 5, device line present, image line False: stopped before any image loads, as it must
+PASS C-N5 (control) the INIT with lane 5000's word 1 one unit in the last place up: SHA-256 139ed982f9c03e07 against the desktop's b45092f98e0d5d3c: refused before any driver starts, as it must
+lock taken (cn3) at 08:11:45, after 0.0 s
+nvidia-smi before cn3: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 2572, 14006, 20.75, P0
+processes like GPU work, other than this harness: none
+nvidia-smi after cn3: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2377, 7001, 22.85, P5
+lock released (cn3) at 08:11:49
+PASS C-N3 (control) --abort-ms 1: exit 6, calls 2, timed calls 1, provenance 'ABORTED call 2 (run 0 segment 1 part 1, lanes 0 to 2047) took 129.7 ms, over 1 m': stopped after its first timed call, as it must
+lock taken (load) at 08:11:49, after 0.0 s
+nvidia-smi before load: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2377, 7001, 22.85, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after load: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 2565, 14006, 20.71, P0
+lock released (load) at 08:11:52
+PASS N0(f) both images load at depth 512: 2 of 2 CFT_OK with the staged SHA-256, exit 0
+PASS N0(f) device line: name 'NVIDIA GeForce RTX 5060 Ti', arch sm_120, 1 visible, CUDA_VISIBLE_DEVICES 1, platform nvidia, HIP_ARCH 120
+PASS N0(f) nvidia-smi index 1 names 'NVIDIA GeForce RTX 5060 Ti' before and 'NVIDIA GeForce RTX 5060 Ti' after
+PASS N0(f) caps: backend hip seq_features 0x7ff1f max_scratch 512 abi 18
+lock taken (n0b-fp64-c2048) at 08:11:52, after 0.0 s
+nvidia-smi before n0b-fp64-c2048: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 2565, 14006, 20.71, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after n0b-fp64-c2048: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 2842, 7001, 25.29, P3
+lock released (n0b-fp64-c2048) at 08:12:17
+run n0b-fp64-c2048: exit 0, wall 22.6 s; device line; segments 40, calls 161, timed 160, marks 0; call max 129.0 ms
+lock taken (n0b-fp64-c1024) at 08:12:17, after 0.0 s
+nvidia-smi before n0b-fp64-c1024: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 2842, 7001, 25.29, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after n0b-fp64-c1024: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 2842, 7001, 25.21, P5
+lock released (n0b-fp64-c1024) at 08:13:01
+run n0b-fp64-c1024: exit 0, wall 41.7 s; device line; segments 40, calls 321, timed 320, marks 0; call max 125.4 ms
+PASS N0(b) fp64, 8192 lanes, 40 steps: --chunk 1024 and --chunk 2048 give the same records (ced2db3b1add3bed), marks and segment lines: True; calls a segment 8 and 4; device lines N0(f)'s: True; nvidia-smi within the thresholds: True
+lock taken (n0c-fp64-c2048-e16) at 08:13:01, after 0.0 s
+nvidia-smi before n0c-fp64-c2048-e16: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 2842, 7001, 25.21, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after n0c-fp64-c2048-e16: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 1605, 7001, 22.57, P5
+lock released (n0c-fp64-c2048-e16) at 08:13:27
+PASS N0(c) fp64, 8192 lanes: --reopen-every 16 (mode rate) gives the --chunk 2048 run's records and marks: True; reopens 9 (wanted 9), their device lines and caps the first's: True; reopens' time 0.95 s
+PASS early N-anchor fp64: lanes 0 to 2,686 of the --chunk 2048 run's 40-step record against DEBRIS-M's piece 0 (G64, f2fb0b4284faf6ce): 0 lane differences (0 in marked lanes, pending the replay)
+lock taken (n0b-fp256-c2048) at 08:13:27, after 0.0 s
+nvidia-smi before n0b-fp256-c2048: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 1605, 7001, 22.57, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after n0b-fp256-c2048: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 39, 2385, 7001, 22.44, P5
+lock released (n0b-fp256-c2048) at 08:14:07
+run n0b-fp256-c2048: exit 0, wall 37.6 s; device line; segments 40, calls 161, timed 160, marks 0; call max 224.6 ms
+lock taken (n0b-fp256-c1024) at 08:14:07, after 0.0 s
+nvidia-smi before n0b-fp256-c1024: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 39, 2385, 7001, 22.44, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after n0b-fp256-c1024: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 2872, 14006, 22.59, P3
+lock released (n0b-fp256-c1024) at 08:15:24
+run n0b-fp256-c1024: exit 0, wall 74.7 s; device line; segments 40, calls 321, timed 320, marks 0; call max 219.8 ms
+PASS N0(b) fp256, 8192 lanes, 40 steps: --chunk 1024 and --chunk 2048 give the same records (5afc67b5bcd60552), marks and segment lines: True; calls a segment 8 and 4; device lines N0(f)'s: True; nvidia-smi within the thresholds: True
+lock taken (n0c-fp256-c2048-e16) at 08:15:24, after 0.0 s
+nvidia-smi before n0c-fp256-c2048-e16: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 765, 7001, 22.59, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after n0c-fp256-c2048-e16: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 41, 2872, 14006, 24.07, P5
+lock released (n0c-fp256-c2048-e16) at 08:16:06
+PASS N0(c) fp256, 8192 lanes: --reopen-every 16 (mode rate) gives the --chunk 2048 run's records and marks: True; reopens 9 (wanted 9), their device lines and caps the first's: True; reopens' time 1.34 s
+PASS early N-anchor fp256: lanes 0 to 2,686 of the --chunk 2048 run's 40-step record against DEBRIS-M's piece 0 (G256, da0f37a5acb0d2a2): 0 lane differences (0 in marked lanes, pending the replay)
+N0's card half PASS; out/n0.001/n0.json written
+# 18 checks, 0 failed; ended 2026-12-02 08:16:06 -0700 local

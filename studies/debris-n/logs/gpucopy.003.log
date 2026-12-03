@@ -1,0 +1,73 @@
+# gpucopy.003.log, written by n_harness.py (SHA-256 096c93352ba6677df8eab37a6e397b1226567ed2cc2763a00d99032c8ec32bc4)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-12-03 06:58:25 -0700 local (2026-12-03 13:58:25 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   gpucopy: the repository's copies of the card's aggregate records (studies/debris-n/gpu/<run>/), made from the ledger's
+#   debris-n/gpu/<run>/: every log of logs/, and of each out/<mode>.<NNN>/ the json results (n0.json to n3.json), each run's
+#   provenance (.prov.txt) and its nvidia-smi samples (.smi.tsv); never a .seg.bin, .marks.bin, INIT, .open.txt or stdout, and no
+#   calls file (N3's binary64 calls file is 2.2 MB, past the repository's 2-MB line: the calls files stay in the ledger, and
+#   analyze's log carries their aggregates); each with the run folder's path (found in every file to be copied)
+#   written as <root>, every PCI bus address as "bus <redacted>" and the lock's path as <lock>. Asserted: no file copied holds a
+#   bus address (with or without the word "bus"), the run folder's path, any /root/ or /home/ path, the lock's path or a home
+#   path of the desktop. (gpucopy.001 and .002 looked for the run folder's path in logs/ alone and their check could not see
+#   what they had not found: their copies kept it in the four json files. Both copies were removed by the folder's literal
+#   path; this version's copy replaces them.)
+the run folder's paths found in the files to be copied: 1 (each written as <root>)
+copied gpu/r1/logs/gpu_n0.001.log: 0 lines changed; SHA-256 6e8be8fbf4b315e9d938a06747e1d27000d2b0c7484a0ed100f11b00f7413e24
+copied gpu/r1/logs/gpu_n1.001.log: 1 lines changed; SHA-256 bb4f30f72656dd81ea111199e63a3eba415d8108a434c61bb2a3bce001966137
+copied gpu/r1/logs/gpu_n2.001.log: 0 lines changed; SHA-256 57242b46a99b2ffb231011036a5a7ac5d1dabcea6f1cfc1fe3ca5476ff32cda8
+copied gpu/r1/logs/gpu_n3.001.log: 0 lines changed; SHA-256 2df5aa28a8507e447e9712accdcc42073b10af7713c60a6d3af20ae191822535
+copied gpu/r1/out/n0.001/load.prov.txt: 1 lines changed; SHA-256 1dd554e767fa46d34abf0098868921fc7421ebe9e68ee47689a9436e4e4877a0
+copied gpu/r1/out/n0.001/n0.json: 7 lines changed; SHA-256 1341b954301dd87198daf6aa8990f0d2c886ea47b27945b062a53bc4470f862a
+copied gpu/r1/out/n0.001/n0b-fp256-c1024.prov.txt: 1 lines changed; SHA-256 939c414820d31bd7d7c05885ca625ddaa25860f64cdc73bb01f2b6a6e5303f6d
+copied gpu/r1/out/n0.001/n0b-fp256-c2048.prov.txt: 1 lines changed; SHA-256 8048b56898c1d4542c207cd70071f124ef3385df10315594a7edcb6e94e838e1
+copied gpu/r1/out/n0.001/n0b-fp64-c1024.prov.txt: 1 lines changed; SHA-256 fe332f5ae57a6cd826dcefec6ff7d40861f862c1926bac5e4ee388f2a468f6f9
+copied gpu/r1/out/n0.001/n0b-fp64-c2048.prov.txt: 1 lines changed; SHA-256 0692fe14ee202cdee7be8d606cceaef2aa78c3cde9afa3be0b49df80ca354cc9
+copied gpu/r1/out/n0.001/n0c-fp256-c2048-e16.prov.txt: 1 lines changed; SHA-256 c15d3f99f7cf6f5691ce6a4a68f5d115c6ca8acfafd4b16227c3b51bc1345628
+copied gpu/r1/out/n0.001/n0c-fp256-c2048-e16.smi.tsv: 0 lines changed; SHA-256 3c91527227d11b347f3d692e646a064f8f6c0457046b9906468d44e14d82be0b
+copied gpu/r1/out/n0.001/n0c-fp64-c2048-e16.prov.txt: 1 lines changed; SHA-256 2be45755ec8101f463db4b7c19217b1f51525bd5922a11cfb4ccb3ee22e1f7eb
+copied gpu/r1/out/n0.001/n0c-fp64-c2048-e16.smi.tsv: 0 lines changed; SHA-256 1417235b681c0f1c1625dfb581d3a5b2ea230370700946c4fa490b3234d68e38
+copied gpu/r1/out/n1.001/n1-fp256-N131072-a1.prov.txt: 1 lines changed; SHA-256 991cd1e0e486612a01881cb4541efad43b30fd6b441eba52dfc89f64f7f943d1
+copied gpu/r1/out/n1.001/n1-fp256-N131072-a1.smi.tsv: 0 lines changed; SHA-256 0be5c4ab04dfda1e6d9af0e40bbee881251ea5811c2b7ccd9aabc7ede651e809
+copied gpu/r1/out/n1.001/n1-fp256-N16384-a1.prov.txt: 1 lines changed; SHA-256 b872910c7abc035b53b9c248926820d9b4b66bb8d0805fa9288d420e021f87f6
+copied gpu/r1/out/n1.001/n1-fp256-N16384-a1.smi.tsv: 0 lines changed; SHA-256 69e45216751ece7a1ce17be6ec46806416d3a4efdecf99c7e50546391fac53ee
+copied gpu/r1/out/n1.001/n1-fp256-N32768-a1.prov.txt: 1 lines changed; SHA-256 66f777421d803e41f20b919af2e85a35d0892a71686bad42de4e7cf3d0c88ee1
+copied gpu/r1/out/n1.001/n1-fp256-N32768-a1.smi.tsv: 0 lines changed; SHA-256 59fa4bce707f7aaffb070ed0a6f1563999c38eab2bcf8b738f0d4fb2ab34bfce
+copied gpu/r1/out/n1.001/n1-fp256-N65536-a1.prov.txt: 1 lines changed; SHA-256 f4e9ccd9258850d22da989959d5bb91de23b05c0aa07e30220c855de7d3adb35
+copied gpu/r1/out/n1.001/n1-fp256-N65536-a1.smi.tsv: 0 lines changed; SHA-256 4ef983341c2209dc1eb918a9d20fdacacce689ece42205557a0865da3d177282
+copied gpu/r1/out/n1.001/n1-fp256-N8192-a1.prov.txt: 1 lines changed; SHA-256 22e1199380300f6ecb923468b84fe1a382a6c5cff9bcf3d831cded6eb0c7acdc
+copied gpu/r1/out/n1.001/n1-fp256-N8192-a1.smi.tsv: 0 lines changed; SHA-256 058d9e3f43092a010ff3e2eba8b93e790a96301917d6cad7d999bd4ae48cf71a
+copied gpu/r1/out/n1.001/n1-fp64-N131072-a1.prov.txt: 1 lines changed; SHA-256 fcc8bc4ffba6997b086fc4802643ac6d514034f707d01310fc01ac666af7d667
+copied gpu/r1/out/n1.001/n1-fp64-N131072-a1.smi.tsv: 0 lines changed; SHA-256 a9292180ec0e2c8ef351a4872d5db9ae33086475da14228f1650e659e88d7740
+copied gpu/r1/out/n1.001/n1-fp64-N16384-a1.prov.txt: 1 lines changed; SHA-256 c806eca51a739c9d95bdb5439bdcc95a1fac631f9336f5c3a438c942f4294370
+copied gpu/r1/out/n1.001/n1-fp64-N16384-a1.smi.tsv: 0 lines changed; SHA-256 89ef0eea97405ca0aaef30497d59e4e6e545e53749d2fb9511a79448b48e094c
+copied gpu/r1/out/n1.001/n1-fp64-N262144-a1.prov.txt: 1 lines changed; SHA-256 b447eb90cbaa61862dfe4c437efd817c171acbd711d8f3b958057888f37bd581
+copied gpu/r1/out/n1.001/n1-fp64-N262144-a1.smi.tsv: 0 lines changed; SHA-256 1776004bbf209e8a58fb4686d7990298610eaf9679a9e8dce5e5073841d05902
+copied gpu/r1/out/n1.001/n1-fp64-N32768-a1.prov.txt: 1 lines changed; SHA-256 882b644980a53f17c3662be50fc420a18c8f8efa584d55c9e0bfafa0f63fc51a
+copied gpu/r1/out/n1.001/n1-fp64-N32768-a1.smi.tsv: 0 lines changed; SHA-256 f652fdb61a50b3703f3fecc39d60c7b1bf7bbcdcaee77adc6f4f7a3aff50084c
+copied gpu/r1/out/n1.001/n1-fp64-N65536-a1.prov.txt: 1 lines changed; SHA-256 958d6c30951e62fabc5cc62fce2af0c27779987ab870797bd4a3d3b2dec7ff0b
+copied gpu/r1/out/n1.001/n1-fp64-N65536-a1.smi.tsv: 0 lines changed; SHA-256 04aa411dce9505529e7bafb0960460b2c6f09a5b59e776ea208122617e713b7e
+copied gpu/r1/out/n1.001/n1-fp64-N8192-a1.prov.txt: 1 lines changed; SHA-256 ed55397be07fbece9d6a441a01502299117183cc844cc082858f25f01d35ffec
+copied gpu/r1/out/n1.001/n1-fp64-N8192-a1.smi.tsv: 0 lines changed; SHA-256 2262bdf33dd1470b98fdc50bb6eb2c2cafacce155a8ccbf766c593e3f8267230
+copied gpu/r1/out/n1.001/n1.json: 22 lines changed; SHA-256 6f0eff46d6bb683d9b7e4b8fd11765963ff68bdb901f3919aedd56e4bd4cc973
+copied gpu/r1/out/n2.001/n2-fp256-N118784-a1.prov.txt: 1 lines changed; SHA-256 60a6f33ff6e17d2c8c8e7101c8080752485378d6d68e131cf782881f5ece9131
+copied gpu/r1/out/n2.001/n2-fp256-N118784-a1.smi.tsv: 0 lines changed; SHA-256 efe89e8b9bf184c8fc5c9b06f389293a38224e3c4835dbd65315914be50f5d49
+copied gpu/r1/out/n2.001/n2-fp256-N131072-r10-a1.prov.txt: 1 lines changed; SHA-256 e0497966357f5a98a01572c58756ee7f41b3da65597363ed1dd87432cf43e304
+copied gpu/r1/out/n2.001/n2-fp256-N131072-r10-a1.smi.tsv: 0 lines changed; SHA-256 ed38e352b9ecc185f94c3dbbe13d7a78cfae1ebd72e0a5802c6cd14467c5610f
+copied gpu/r1/out/n2.001/n2-fp64-N202752-a1.prov.txt: 1 lines changed; SHA-256 23f1d969c320ab24121d9a607bab17b0d18afc46d902245c4a056f52dc948e94
+copied gpu/r1/out/n2.001/n2-fp64-N202752-a1.smi.tsv: 0 lines changed; SHA-256 1e7d3714440c7a551c406cdfeb2dec066dd25339677e0330842c0f57ba8dda57
+copied gpu/r1/out/n2.001/n2-fp64-N212992-a1.prov.txt: 1 lines changed; SHA-256 cb155f77bee8dbdddf90ea44338d0fa685d22b7d1e3d905c22d89cf2a57387e9
+copied gpu/r1/out/n2.001/n2-fp64-N212992-a1.smi.tsv: 0 lines changed; SHA-256 46c2604969dc02ac928594fa2bfc49825d8a4a88bc2300ca9832677155e0369e
+copied gpu/r1/out/n2.001/n2-fp64-N223232-a1.prov.txt: 1 lines changed; SHA-256 df4452b81c1e8db1608c8cda2128890a0cb28aa78cdc92fd009c4a630ade22fc
+copied gpu/r1/out/n2.001/n2-fp64-N223232-a1.smi.tsv: 0 lines changed; SHA-256 1d11ac93f07762eca563b5400203a4aa4eca687743096619753157f3a787d2b3
+copied gpu/r1/out/n2.001/n2-fp64-N245760-r10-a1.prov.txt: 1 lines changed; SHA-256 39d3067f509a4818602ca593e60f18040f32f6233f2ae5ad3aa53eefde3657d4
+copied gpu/r1/out/n2.001/n2-fp64-N245760-r10-a1.smi.tsv: 0 lines changed; SHA-256 195afd9de191ce6c5c3e4d05148cb0c912476bc31d7e747d9594f301a9c03cd2
+copied gpu/r1/out/n2.001/n2.json: 12 lines changed; SHA-256 ea94d9916e8849f42ec1072ad73fdd0f55c598eb646021f8311a3c06a3695f2c
+copied gpu/r1/out/n3.001/n3-fp256-N118784-p07.prov.txt: 1 lines changed; SHA-256 40e6a9f522fcbc28cb741c35de28436e841611d9da49cb853bd680f24c5c6d8b
+copied gpu/r1/out/n3.001/n3-fp256-N118784-p07.smi.tsv: 0 lines changed; SHA-256 2748d356f1b264ab8df7d21c79f1b00c756234e3d14b0aadc474647cccfb8798
+copied gpu/r1/out/n3.001/n3-fp64-N202752-p07.prov.txt: 1 lines changed; SHA-256 48a992c31b4f6797a39aeedc59a2aeed2871f745eae77f929a035983d6e83442
+copied gpu/r1/out/n3.001/n3-fp64-N202752-p07.smi.tsv: 0 lines changed; SHA-256 a280253b243219d24d98f1785541001e13a1d9309b5fd74b397dd25ad8118251
+copied gpu/r1/out/n3.001/n3.json: 4 lines changed; SHA-256 628cfc1546c14b9cf638a7a4bf2dcc5969da038a68afee171f1af647685e38f7
+PASS 55 files copied; none holds a bus address (with or without the word bus), the run folder's path, any /root/ or /home/ path, the lock's path or a home path of the desktop
+# 1 checks, 0 failed; ended 2026-12-03 06:58:25 -0700 local

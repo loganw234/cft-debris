@@ -1,0 +1,24 @@
+{
+ "desktop_test": false,
+ "device": "cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <redacted>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug)",
+ "fp256": {
+  "chunk_runs": [
+   "<root>/out/n0.001/n0b-fp256-c2048",
+   "<root>/out/n0.001/n0b-fp256-c1024"
+  ],
+  "reopen_run": "<root>/out/n0.001/n0c-fp256-c2048-e16",
+  "seg_sha256": "5afc67b5bcd60552952bf9ab9cb5810ed387d97d049c63191482b89784cefe24"
+ },
+ "fp64": {
+  "chunk_runs": [
+   "<root>/out/n0.001/n0b-fp64-c2048",
+   "<root>/out/n0.001/n0b-fp64-c1024"
+  ],
+  "reopen_run": "<root>/out/n0.001/n0c-fp64-c2048-e16",
+  "seg_sha256": "ced2db3b1add3bed26ff4d23bd815c7959ecbda0c6a4455eec433122adeaecef"
+ },
+ "lanes": 8192,
+ "n_run_sha256": "acd3000fe93fc78b10036c8cd1d358615a11cbac4d5ecbaafb8fa160f36f9c5d",
+ "pass": true,
+ "time": "2026-12-02 08:16:06 -0700"
+}

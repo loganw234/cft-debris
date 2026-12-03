@@ -1,0 +1,43 @@
+# stage.001.log, written by n_harness.py (SHA-256 04af37d6e30ecd5b23f0d2607dbfe35b00b2fdf094eab9daf344f438ce6613e0)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-11-30 09:51:15 -0700 local (2026-11-30 16:51:15 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   stage: the card's run folder <ledger>/debris-n/gpu-stage/<run>/in (written once: refused if it exists), every file
+#   listed in in/EXPECTED.sha256:
+#    tests/ n_harness.py, i_lib.py, n_run.c, build_n.sh, n_gpu.sh (no CR byte in any); the archive cft-fp256-9e8ff270.tar
+#       (7814576d...);
+#    img/ the two s = 1 images DEBRIS-M's pieces ran (program-d7-fp64.cftp b7be3a3d..., program-d7-fp256.cftp e0ea920a...,
+#       each image's one REPEAT count 1, from DEBRIS-M's stage r3);
+#    base/ DEBRIS-M's base (gpu-base/wk1, its EXPECTED.sha256's SHA-256); copies/ the copies file (n_copies.py's, its
+#       copies.json's SHA-256);
+#    runs/<fmt>/ f40 (DEBRIS-M's piece-0 runs file byte for byte, 709463b5... and a604c895...: one run of 40 segments from
+#       T_s), f240 (the same with 240 segments: the first hour), and n3-p07 .. n3-p36 (N3's flights: hour h's run from
+#       DEBRIS-M's piece 6h with nseg 240, the last with the rest; asserted: every hour's run carries its piece's t, bank and
+#       shared values byte for byte, and t at hour h is T_s + 3,600 h); every flight of N1 to N3 starts at T_s;
+#    ref/ DEBRIS-M's piece-0 records (G64 and G256 p0000.a01.seg.bin: f2fb0b42..., da0f37a5...), N-anchor's reference;
+#    plan.json: the constants, J2's X, the sizes, the flights (each runs file's SHA-256 and segments), the INIT SHA-256 of
+#       every multiple of 2,048 lanes to 262,144 at both formats (copies.json's), N-draw's seed, C-N5's plant.
+PASS tests: n_harness.py 04af37d6e30ecd5b, i_lib.py 98925848e733127a, n_run.c 57d7391f8e8d6a2d, build_n.sh 798a9de4fc91533a, n_gpu.sh 28b651a70650a21f (no CR byte in any)
+PASS the archive is 9e8ff270's (7814576d5d4d23fa)
+PASS img fp64: SHA-256 b7be3a3dba3068a363bbfbff42370294ddab5cfed38c5d32175732069ce63d23 (DEBRIS-M's pieces'), one REPEAT of count [1]
+PASS base fp64: 95f6b5499a22bb4beff0fd2b2666394c9d443ffda5df66914e6a0f8bcd0dd63c (DEBRIS-M's gpu-base/wk1)
+PASS ref anchor fp64: DEBRIS-M's G64 p0000.a01.seg.bin f2fb0b4284faf6ce61b4aecdea9468e8d018516cde50493f9bcf68c431685fae, 153167 bytes
+PASS runs fp64: DEBRIS-M's p0000.runs.bin 709463b5dbdfabec6312436b0b976b918d1ae114e6c7dbabde734f8b773b18d8 (the plan's)
+PASS runs fp64: DEBRIS-M's pieces 0, 6, 12, 18, 24, 30 are one run of 40 segments each, with t at T_s + 3,600 h exactly (0 not)
+PASS runs fp64: f40, f240 and n3-p07 to n3-p36 written; f240 c2668919d0488c5d; n3-p07 7ae5615e8643a2b7 (runs [240, 40])
+PASS img fp256: SHA-256 e0ea920af60138105d10d225a574d5eec4e3e153ba250df613e0f06849413f5d (DEBRIS-M's pieces'), one REPEAT of count [1]
+PASS base fp256: 97214e8b193eccdd3fe69e04f8252f6f26a5b29b0057e065ea578e4ffaa9d006 (DEBRIS-M's gpu-base/wk1)
+PASS ref anchor fp256: DEBRIS-M's G256 p0000.a01.seg.bin da0f37a5acb0d2a2ca3b61a15874448b7bae822ddba0a8a56b7920774c3721a3, 604583 bytes
+PASS runs fp256: DEBRIS-M's p0000.runs.bin a604c895f00d123ca8b9d47b7ced561aec4505afd073955c662220e70546e498 (the plan's)
+PASS runs fp256: DEBRIS-M's pieces 0, 6, 12, 18, 24, 30 are one run of 40 segments each, with t at T_s + 3,600 h exactly (0 not)
+PASS runs fp256: f40, f240 and n3-p07 to n3-p36 written; f240 dca03edd8a4b9c95; n3-p07 5eff46019c1f4a28 (runs [240, 40])
+PASS copies: a099c2a92d20dec7e1766afbf83116d5785f5f049ce43684bf29dc152eb32bae, 12510672 bytes (copies.json's; n_copies.py 5dc77bef91f7e450)
+PASS INIT fp64 2048 lanes: this harness's route d0417f31bb5ae1c6 equals n_copies.py's d0417f31bb5ae1c6
+PASS INIT fp64 4096 lanes: this harness's route c5dfcf1a59bfa13e equals n_copies.py's c5dfcf1a59bfa13e
+PASS INIT fp64 8192 lanes: this harness's route b45092f98e0d5d3c equals n_copies.py's b45092f98e0d5d3c
+PASS INIT fp256 2048 lanes: this harness's route d11a94ddb01830bb equals n_copies.py's d11a94ddb01830bb
+PASS INIT fp256 4096 lanes: this harness's route ab0545eb89b31916 equals n_copies.py's ab0545eb89b31916
+PASS INIT fp256 8192 lanes: this harness's route f6185f6b8b67ba8a equals n_copies.py's f6185f6b8b67ba8a
+staged 78 files and EXPECTED.sha256 (21160727ee8578ab9c474760e1816024f972613056c4913b709329bb73e975f2), 103261706 bytes, in <ledger>\debris-n\gpu-stage\r1\in; plan.json 880fe4067f249331c19792227acc70039197784a2d9d024149ed54cffb1cd899
+# 21 checks, 0 failed; ended 2026-11-30 09:51:17 -0700 local

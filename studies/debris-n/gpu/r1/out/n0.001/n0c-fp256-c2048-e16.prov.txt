@@ -1,0 +1,37 @@
+n_run provenance 1
+mode rate
+build_id unknown
+artifact hip:0
+device cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <redacted>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug)
+caps backend hip seq_features 0x7ff1f max_scratch 512 abi 18
+depth 512
+seg_steps 1
+keep_every 40
+warmup_lanes 8
+abort_ms 1000
+chunk 2048
+reopen_slow 0
+reopen_every 16
+median_ref_ms 0 median_factor 1.3
+image in/img/program-d7-fp256.cftp sha256 e0ea920af60138105d10d225a574d5eec4e3e153ba250df613e0f06849413f5d insns 19758 consts 425 scratch_in 210 scratch_out 210 scratch_used 378 esz 32
+runs in/runs/fp256/f40.runs.bin sha256 a604c895f00d123ca8b9d47b7ced561aec4505afd073955c662220e70546e498 nruns 1 shared 202
+init work/init-fp256-8192.bin sha256 f6185f6b8b67ba8a6f72ff1de89f1f4d37435ad8db2b8c13914304ebf36831b8 lanes 8192
+out out/n0.001/n0c-fp256-c2048-e16.seg.bin sha256 5afc67b5bcd60552952bf9ab9cb5810ed387d97d049c63191482b89784cefe24 bytes 1843208
+out out/n0.001/n0c-fp256-c2048-e16.marks.bin sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 bytes 0
+out out/n0.001/n0c-fp256-c2048-e16.open.txt sha256 23283e546a6557c6402cec04a0d6a626d52fa9e110ea65f9e0f91ad9a70ba3dd bytes 344
+out out/n0.001/n0c-fp256-c2048-e16.open.1.txt sha256 23283e546a6557c6402cec04a0d6a626d52fa9e110ea65f9e0f91ad9a70ba3dd bytes 344
+out out/n0.001/n0c-fp256-c2048-e16.open.2.txt sha256 23283e546a6557c6402cec04a0d6a626d52fa9e110ea65f9e0f91ad9a70ba3dd bytes 344
+out out/n0.001/n0c-fp256-c2048-e16.open.3.txt sha256 23283e546a6557c6402cec04a0d6a626d52fa9e110ea65f9e0f91ad9a70ba3dd bytes 344
+out out/n0.001/n0c-fp256-c2048-e16.open.4.txt sha256 23283e546a6557c6402cec04a0d6a626d52fa9e110ea65f9e0f91ad9a70ba3dd bytes 344
+out out/n0.001/n0c-fp256-c2048-e16.open.5.txt sha256 23283e546a6557c6402cec04a0d6a626d52fa9e110ea65f9e0f91ad9a70ba3dd bytes 344
+out out/n0.001/n0c-fp256-c2048-e16.open.6.txt sha256 23283e546a6557c6402cec04a0d6a626d52fa9e110ea65f9e0f91ad9a70ba3dd bytes 344
+out out/n0.001/n0c-fp256-c2048-e16.open.7.txt sha256 23283e546a6557c6402cec04a0d6a626d52fa9e110ea65f9e0f91ad9a70ba3dd bytes 344
+out out/n0.001/n0c-fp256-c2048-e16.open.8.txt sha256 23283e546a6557c6402cec04a0d6a626d52fa9e110ea65f9e0f91ad9a70ba3dd bytes 344
+out out/n0.001/n0c-fp256-c2048-e16.open.9.txt sha256 23283e546a6557c6402cec04a0d6a626d52fa9e110ea65f9e0f91ad9a70ba3dd bytes 344
+out out/n0.001/n0c-fp256-c2048-e16.calls.tsv sha256 71bc7e96a59d5663d7b7ff1eea7126b83a00894861e56967cb69e89381d3c761 bytes 14357
+segments 40 records 1 marks 0 flags 0x10 calls 170 timed_calls 160
+final_states_sha256 07344c462d29296dcd12578e03bf738ed826a55b8ca6264e816f4ec7de22ae1a
+timed_start_ns 1159278743802198 timed_end_ns 1159314630602237 call_max_ns 222535514 call_min_ns 209817371 warmup_ns 135919320
+timed_segments 40 partial_segments 0 median16_ns 213886056 median_stop 0
+reopens 9 slow 0 every 9 reopen_ns_total 1337930890 reopen_warmup_max_ns 126221320 line_mismatches 0 caps_mismatches 0
+status DONE

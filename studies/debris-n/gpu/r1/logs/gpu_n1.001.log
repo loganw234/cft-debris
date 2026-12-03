@@ -1,0 +1,182 @@
+# gpu_n1.001.log, written by n_harness.py (SHA-256 da8456c41b0b96bedd9aa9866c2e5c17ad6de05f298123ca17ec4d39c2005119)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-12-02 08:16:44 -0700 local (2026-12-02 15:16:44 UTC)
+# python 3.12.3 on linux
+# CRITERIA (fixed before the data, asserted in code):
+#   gpu-n1: N1, the sweep (a measurement with no pass condition; its statistics, configurations and sample fixed before
+#   the data in DEBRIS-N's plan, "The measurement", and asserted here):
+#    sizes 8,192, 16,384, 32,768, 65,536, 131,072 and 262,144 lanes of the population (the first N lanes), at binary64 and then
+#       binary256 (each format's sizes in that order); one run a configuration;
+#    the flight: one hour from T_s (240 one-step segments, 6 records: in/runs/<fmt>/f240) unless N x 3,600 s / J2's X (233,407.4
+#       at binary64, 134,394.9 at binary256) passes 20 minutes, then 10 minutes (40 segments, 1 record: f40, DEBRIS-M's
+#       piece-0 runs file byte for byte);
+#    every run: n_run rate, s = 1, depth 512, --chunk 2048, --keep-every 40, --warmup-lanes 8, --abort-ms 1000, --reopen-slow
+#       1.6 with its guard --median-ref-ms (J0c's 2,048-lane call: 138.67 ms at binary64, 239.68 at binary256; n_run stops,
+#       exit 7, if the median of the first 16 timed calls exceeds 1.3 times it: 180.3 and 311.6 ms; the lead's ruling of
+#       2026-11-30, before any card data), on hip:0 with --expect-device; its INIT built here and checked against the
+#       desktop's SHA-256 before it starts; nvidia-smi before and after, and every 10 s during it; N-draw's 20 lanes logged
+#       before it starts;
+#    the statistic: R = the timed region's steps x 15 s / its wall time (the region from the first call after the warm-up to
+#       the last call's end; REPORT timed_segments, timed_start_ns, timed_end_ns), X = N R; real time is R >= 1.0;
+#    validity: the device line N0's, every reopen's line and caps the first's, the INIT's SHA-256 the desktop's, nvidia-smi
+#       within --mem-max-mib and --util-max before and after; the card's memory beyond the run's own at most 64 MiB in every
+#       judged 10-s sample (the lead's ruling of 2026-11-30: the scratch pool grows on demand, so each handle's own memory is
+#       the first sample whose reading starts after that handle's first full 2,048-lane call ends, by the calls file's
+#       times; the samples after it, to the handle's end, are judged; samples before it, or inside a reopen, are not; a
+#       handle that lives over 30 s with no readable sample cannot be judged, and the run is void); exit 0 and every segment
+#       flown; a run stopped by the 1,000-ms rule (exit 6) or by the guard (exit 7) is void; a void run repeats once, 60 s
+#       after it ended, and a size void twice is reported as void and counts as not carried, which ends its format's sweep;
+#    the build: n_run's SHA-256 is the one N0's card half built and checked (out/n0.NNN/n0.json), or the mode stops;
+#    the stop rules: a format's sweep stops after its first size with R below 1.0; a size is not started if the R just
+#       measured times the size just measured over that size is below 0.8 (the plan's words, "times that size over this
+#       one", read as its worked example reads them: 1.025 x 131,072 / 262,144 = 0.51);
+#    N-anchor: in each format's first run, lanes 0 to 2,686 at the 40-step boundary equal DEBRIS-M's G64 or G256
+#       p0000.a01.seg.bin (ref/anchor-<fmt>.seg.bin) byte for byte, states and lane bytes;
+#    N-nest: every lane present in two valid runs of one format equals itself at every boundary both kept, byte for byte;
+#    marks: counted by run, segment and lane; a lane with a mark is judged only after the desktop's replay (phase 2);
+#    reported for each run: R, X, the calls, the reopens (a reopen storm above 1 in 100 calls flagged, not voided), the
+#       largest call, the memory beyond the run's own, and nvidia-smi's readings.
+PASS B0 the 78 staged files carry the SHA-256 of in/EXPECTED.sha256 (0 differ or are missing; 0 unlisted)
+PASS n_run acd3000fe93fc78b10036c8cd1d358615a11cbac4d5ecbaafb8fa160f36f9c5d is N0's build (acd3000fe93fc78b10036c8cd1d358615a11cbac4d5ecbaafb8fa160f36f9c5d, out/n0.001)
+this attempt's outputs: out/n1.001; N0's: n0.001; the device line: cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <redacted>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug)
+fp64 8192 lanes: the hour projects to 126.4 s; the flight is f240 (240 segments), projected 126.4 s
+PASS N0(e) the INIT of 8192 lanes at fp64 (reused): SHA-256 b45092f98e0d5d3c9511c27ea34fb8f1f8db58eda6b269b1179f70156c19bcac, the desktop's b45092f98e0d5d3c9511c27ea34fb8f1f8db58eda6b269b1179f70156c19bcac; lanes 0 to 2686 the base's: checked; 0.0 s
+N-draw n1-fp64-N8192-a1: lanes [0, 70, 96, 1087, 1373, 1936, 1939, 2047, 2048, 2473, 2547, 3887, 4150, 4480, 4572, 5000, 5984, 7184, 7397, 8191] (drawn [70, 96, 1087, 1373, 1936, 1939, 2473, 2547, 3887, 4150, 4480, 4572, 5000, 5984, 7184, 7397]; fixed before the run)
+lock taken (n1-fp64-N8192-a1) at 08:16:44, after 0.0 s
+nvidia-smi before n1-fp64-N8192-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 210, 405, 5.40, P8
+processes like GPU work, other than this harness: none
+nvidia-smi after n1-fp64-N8192-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 705, 7001, 23.10, P3
+lock released (n1-fp64-N8192-a1) at 08:18:53
+RUN n1-fp64-N8192-a1: 8192 lanes, R 30.2662, X 247940.9 obj-s/s; 240 steps in 118.94 s; 960 calls (largest 131.2 ms, median of the first 16 124.1 ms), 0 reopens (0.00 s); marks 0; memory beyond the run's own at most 0 MiB over 10 samples; VALID
+PASS N-anchor fp64: n1-fp64-N8192-a1's lanes 0 to 2,686 at the 40-step boundary against DEBRIS-M's piece 0 (G64, f2fb0b4284faf6ce): 0 differences (0 in lanes marked by then, pending the replay)
+fp64 16384 lanes: the hour projects to 252.7 s; the flight is f240 (240 segments), projected 252.7 s
+PASS N0(e) the INIT of 16384 lanes at fp64 (built): SHA-256 0f9dac15b1492a6d200344c75c06cadadef4f4475f5292ed53fe129f6d039574, the desktop's 0f9dac15b1492a6d200344c75c06cadadef4f4475f5292ed53fe129f6d039574; lanes 0 to 2686 the base's: checked; 0.0 s
+N-draw n1-fp64-N16384-a1: lanes [0, 140, 192, 2047, 2048, 2176, 2748, 3873, 3880, 4943, 5092, 7772, 8298, 8957, 9141, 9997, 11966, 14366, 14792, 16383] (drawn [140, 192, 2176, 2748, 3873, 3880, 4943, 5092, 7772, 8298, 8957, 9141, 9997, 11966, 14366, 14792]; fixed before the run)
+lock taken (n1-fp64-N16384-a1) at 08:18:53, after 0.0 s
+nvidia-smi before n1-fp64-N16384-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 705, 7001, 23.10, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after n1-fp64-N16384-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 2865, 14006, 22.43, P3
+lock released (n1-fp64-N16384-a1) at 08:23:11
+RUN n1-fp64-N16384-a1: 16384 lanes, R 15.1174, X 247683.7 obj-s/s; 240 steps in 238.14 s; 1920 calls (largest 131.2 ms, median of the first 16 124.1 ms), 0 reopens (0.00 s); marks 0; memory beyond the run's own at most 0 MiB over 22 samples; VALID
+PASS N-nest fp64: n1-fp64-N8192-a1 (8192 lanes) against n1-fp64-N16384-a1 (16384 lanes) at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+fp64 32768 lanes: the hour projects to 505.4 s; the flight is f240 (240 segments), projected 505.4 s
+PASS N0(e) the INIT of 32768 lanes at fp64 (built): SHA-256 782e865d6d50252aa365c3fed434a3dc1fa0f0afc7d5faeb3641d72b47bd4400, the desktop's 782e865d6d50252aa365c3fed434a3dc1fa0f0afc7d5faeb3641d72b47bd4400; lanes 0 to 2686 the base's: checked; 0.1 s
+N-draw n1-fp64-N32768-a1: lanes [0, 279, 384, 2047, 2048, 4350, 5494, 7744, 7757, 9883, 10182, 15541, 16594, 17911, 18280, 19992, 23929, 28729, 29581, 32767] (drawn [279, 384, 4350, 5494, 7744, 7757, 9883, 10182, 15541, 16594, 17911, 18280, 19992, 23929, 28729, 29581]; fixed before the run)
+lock taken (n1-fp64-N32768-a1) at 08:23:11, after 0.0 s
+nvidia-smi before n1-fp64-N32768-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 547, 7001, 22.43, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after n1-fp64-N32768-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 2865, 14006, 23.35, P3
+lock released (n1-fp64-N32768-a1) at 08:31:44
+RUN n1-fp64-N32768-a1: 32768 lanes, R 7.5520, X 247463.3 obj-s/s; 240 steps in 476.70 s; 3840 calls (largest 135.6 ms, median of the first 16 124.8 ms), 0 reopens (0.00 s); marks 0; memory beyond the run's own at most 0 MiB over 46 samples; VALID
+PASS N-nest fp64: n1-fp64-N8192-a1 (8192 lanes) against n1-fp64-N32768-a1 (32768 lanes) at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-nest fp64: n1-fp64-N16384-a1 (16384 lanes) against n1-fp64-N32768-a1 (32768 lanes) at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+fp64 65536 lanes: the hour projects to 1010.8 s; the flight is f240 (240 segments), projected 1010.8 s
+PASS N0(e) the INIT of 65536 lanes at fp64 (built): SHA-256 e60b4ae8e3484bc9e7399394f6a6f0549c9f446f898b1c357204e61ea56488a0, the desktop's e60b4ae8e3484bc9e7399394f6a6f0549c9f446f898b1c357204e61ea56488a0; lanes 0 to 2686 the base's: checked; 0.3 s
+N-draw n1-fp64-N65536-a1: lanes [0, 558, 768, 2047, 2048, 8697, 10986, 15486, 15512, 19764, 20362, 31080, 33185, 35820, 36557, 39982, 47855, 57455, 59160, 65535] (drawn [558, 768, 8697, 10986, 15486, 15512, 19764, 20362, 31080, 33185, 35820, 36557, 39982, 47855, 57455, 59160]; fixed before the run)
+lock taken (n1-fp64-N65536-a1) at 08:31:45, after 0.0 s
+nvidia-smi before n1-fp64-N65536-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 682, 7001, 23.35, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after n1-fp64-N65536-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 2865, 14006, 22.82, P5
+lock released (n1-fp64-N65536-a1) at 08:48:47
+RUN n1-fp64-N65536-a1: 65536 lanes, R 3.7774, X 247556.9 obj-s/s; 240 steps in 953.03 s; 7680 calls (largest 133.2 ms, median of the first 16 124.9 ms), 0 reopens (0.00 s); marks 0; memory beyond the run's own at most 0 MiB over 94 samples; VALID
+PASS N-nest fp64: n1-fp64-N8192-a1 (8192 lanes) against n1-fp64-N65536-a1 (65536 lanes) at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-nest fp64: n1-fp64-N16384-a1 (16384 lanes) against n1-fp64-N65536-a1 (65536 lanes) at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-nest fp64: n1-fp64-N32768-a1 (32768 lanes) against n1-fp64-N65536-a1 (65536 lanes) at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+fp64 131072 lanes: the hour projects to 2021.6 s; the flight is f40 (40 segments), projected 336.9 s
+PASS N0(e) the INIT of 131072 lanes at fp64 (built): SHA-256 5dee847f11c77254cdb8f87174c72ce4d238a2eae2b616259d33e7a69d9436a4, the desktop's 5dee847f11c77254cdb8f87174c72ce4d238a2eae2b616259d33e7a69d9436a4; lanes 0 to 2686 the base's: checked; 0.6 s
+N-draw n1-fp64-N131072-a1: lanes [0, 1116, 1535, 2047, 2048, 17391, 21969, 30970, 31022, 39525, 40721, 62158, 66368, 71637, 73111, 79962, 95707, 114908, 118318, 131071] (drawn [1116, 1535, 17391, 21969, 30970, 31022, 39525, 40721, 62158, 66368, 71637, 73111, 79962, 95707, 114908, 118318]; fixed before the run)
+lock taken (n1-fp64-N131072-a1) at 08:48:48, after 0.0 s
+nvidia-smi before n1-fp64-N131072-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 997, 7001, 9.30, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after n1-fp64-N131072-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 772, 7001, 21.73, P3
+lock released (n1-fp64-N131072-a1) at 08:54:32
+RUN n1-fp64-N131072-a1: 131072 lanes, R 1.8922, X 248015.0 obj-s/s; 40 steps in 317.09 s; 2560 calls (largest 130.5 ms, median of the first 16 124.9 ms), 0 reopens (0.00 s); marks 0; memory beyond the run's own at most 0 MiB over 30 samples; VALID
+PASS N-nest fp64: n1-fp64-N8192-a1 (8192 lanes) against n1-fp64-N131072-a1 (131072 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-nest fp64: n1-fp64-N16384-a1 (16384 lanes) against n1-fp64-N131072-a1 (131072 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-nest fp64: n1-fp64-N32768-a1 (32768 lanes) against n1-fp64-N131072-a1 (131072 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-nest fp64: n1-fp64-N65536-a1 (65536 lanes) against n1-fp64-N131072-a1 (131072 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+fp64 262144 lanes: the hour projects to 4043.2 s; the flight is f40 (40 segments), projected 673.9 s
+PASS N0(e) the INIT of 262144 lanes at fp64 (built): SHA-256 344d19f87eb1403aa7dd57e281c506a7ee42478cec62da99f84b5d6ca58b80f6, the desktop's 344d19f87eb1403aa7dd57e281c506a7ee42478cec62da99f84b5d6ca58b80f6; lanes 0 to 2686 the base's: checked; 0.9 s
+N-draw n1-fp64-N262144-a1: lanes [0, 2047, 2048, 2234, 3071, 34780, 43936, 61937, 62041, 79048, 81440, 124314, 132734, 143272, 146220, 159921, 191412, 229813, 236633, 262143] (drawn [2234, 3071, 34780, 43936, 61937, 62041, 79048, 81440, 124314, 132734, 143272, 146220, 159921, 191412, 229813, 236633]; fixed before the run)
+lock taken (n1-fp64-N262144-a1) at 08:54:33, after 0.0 s
+nvidia-smi before n1-fp64-N262144-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 487, 810, 9.81, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after n1-fp64-N262144-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 997, 7001, 21.61, P5
+lock released (n1-fp64-N262144-a1) at 09:05:58
+RUN n1-fp64-N262144-a1: 262144 lanes, R 0.9445, X 247608.0 obj-s/s; 40 steps in 635.22 s; 5120 calls (largest 136.3 ms, median of the first 16 124.3 ms), 0 reopens (0.00 s); marks 0; memory beyond the run's own at most 0 MiB over 62 samples; VALID
+PASS N-nest fp64: n1-fp64-N8192-a1 (8192 lanes) against n1-fp64-N262144-a1 (262144 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-nest fp64: n1-fp64-N16384-a1 (16384 lanes) against n1-fp64-N262144-a1 (262144 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-nest fp64: n1-fp64-N32768-a1 (32768 lanes) against n1-fp64-N262144-a1 (262144 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-nest fp64: n1-fp64-N65536-a1 (65536 lanes) against n1-fp64-N262144-a1 (262144 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-nest fp64: n1-fp64-N131072-a1 (131072 lanes) against n1-fp64-N262144-a1 (262144 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+STOP fp64: R 0.9445 at 262144 lanes, below 1.00; the sweep stops after this size
+fp256 8192 lanes: the hour projects to 219.4 s; the flight is f240 (240 segments), projected 219.4 s
+PASS N0(e) the INIT of 8192 lanes at fp256 (reused): SHA-256 f6185f6b8b67ba8a6f72ff1de89f1f4d37435ad8db2b8c13914304ebf36831b8, the desktop's f6185f6b8b67ba8a6f72ff1de89f1f4d37435ad8db2b8c13914304ebf36831b8; lanes 0 to 2686 the base's: checked; 0.1 s
+N-draw n1-fp256-N8192-a1: lanes [0, 70, 96, 1087, 1373, 1936, 1939, 2047, 2048, 2473, 2547, 3887, 4150, 4480, 4572, 5000, 5984, 7184, 7397, 8191] (drawn [70, 96, 1087, 1373, 1936, 1939, 2473, 2547, 3887, 4150, 4480, 4572, 5000, 5984, 7184, 7397]; fixed before the run)
+lock taken (n1-fp256-N8192-a1) at 09:05:58, after 0.0 s
+nvidia-smi before n1-fp256-N8192-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 997, 7001, 21.61, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after n1-fp256-N8192-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 1477, 7001, 22.90, P3
+lock released (n1-fp256-N8192-a1) at 09:09:44
+RUN n1-fp256-N8192-a1: 8192 lanes, R 16.6904, X 136728.1 obj-s/s; 240 steps in 215.69 s; 960 calls (largest 240.0 ms, median of the first 16 215.3 ms), 0 reopens (0.00 s); marks 0; memory beyond the run's own at most 0 MiB over 20 samples; VALID
+PASS N-anchor fp256: n1-fp256-N8192-a1's lanes 0 to 2,686 at the 40-step boundary against DEBRIS-M's piece 0 (G256, da0f37a5acb0d2a2): 0 differences (0 in lanes marked by then, pending the replay)
+fp256 16384 lanes: the hour projects to 438.9 s; the flight is f240 (240 segments), projected 438.9 s
+PASS N0(e) the INIT of 16384 lanes at fp256 (built): SHA-256 a9f54ce4ffd7ae5a999be259043e35760fad4f4d4468fd8981e4ac4c46b55f9b, the desktop's a9f54ce4ffd7ae5a999be259043e35760fad4f4d4468fd8981e4ac4c46b55f9b; lanes 0 to 2686 the base's: checked; 0.3 s
+N-draw n1-fp256-N16384-a1: lanes [0, 140, 192, 2047, 2048, 2176, 2748, 3873, 3880, 4943, 5092, 7772, 8298, 8957, 9141, 9997, 11966, 14366, 14792, 16383] (drawn [140, 192, 2176, 2748, 3873, 3880, 4943, 5092, 7772, 8298, 8957, 9141, 9997, 11966, 14366, 14792]; fixed before the run)
+lock taken (n1-fp256-N16384-a1) at 09:09:44, after 0.0 s
+nvidia-smi before n1-fp256-N16384-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 1477, 7001, 22.90, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after n1-fp256-N16384-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 2857, 14006, 22.69, P3
+lock released (n1-fp256-N16384-a1) at 09:17:10
+RUN n1-fp256-N16384-a1: 16384 lanes, R 8.2640, X 135398.2 obj-s/s; 240 steps in 435.62 s; 1920 calls (largest 243.5 ms, median of the first 16 217.6 ms), 0 reopens (0.00 s); marks 0; memory beyond the run's own at most 0 MiB over 42 samples; VALID
+PASS N-nest fp256: n1-fp256-N8192-a1 (8192 lanes) against n1-fp256-N16384-a1 (16384 lanes) at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+fp256 32768 lanes: the hour projects to 877.7 s; the flight is f240 (240 segments), projected 877.7 s
+PASS N0(e) the INIT of 32768 lanes at fp256 (built): SHA-256 49d5ba6464f8a01528d8f9adb735e5a7a8e6320e3261f0ceaa336c06ac2788b5, the desktop's 49d5ba6464f8a01528d8f9adb735e5a7a8e6320e3261f0ceaa336c06ac2788b5; lanes 0 to 2686 the base's: checked; 0.6 s
+N-draw n1-fp256-N32768-a1: lanes [0, 279, 384, 2047, 2048, 4350, 5494, 7744, 7757, 9883, 10182, 15541, 16594, 17911, 18280, 19992, 23929, 28729, 29581, 32767] (drawn [279, 384, 4350, 5494, 7744, 7757, 9883, 10182, 15541, 16594, 17911, 18280, 19992, 23929, 28729, 29581]; fixed before the run)
+lock taken (n1-fp256-N32768-a1) at 09:17:10, after 0.0 s
+nvidia-smi before n1-fp256-N32768-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 1912, 7001, 8.86, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after n1-fp256-N32768-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 607, 7001, 17.77, P5
+lock released (n1-fp256-N32768-a1) at 09:31:59
+RUN n1-fp256-N32768-a1: 32768 lanes, R 4.0800, X 133693.2 obj-s/s; 240 steps in 882.35 s; 3840 calls (largest 242.0 ms, median of the first 16 227.5 ms), 0 reopens (0.00 s); marks 0; memory beyond the run's own at most 0 MiB over 87 samples; VALID
+PASS N-nest fp256: n1-fp256-N8192-a1 (8192 lanes) against n1-fp256-N32768-a1 (32768 lanes) at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-nest fp256: n1-fp256-N16384-a1 (16384 lanes) against n1-fp256-N32768-a1 (32768 lanes) at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+fp256 65536 lanes: the hour projects to 1755.5 s; the flight is f40 (40 segments), projected 292.6 s
+PASS N0(e) the INIT of 65536 lanes at fp256 (built): SHA-256 790e1834fb3b5f7983c751701452480cebb7e9745438e249eca19c4f5fcd0ec2, the desktop's 790e1834fb3b5f7983c751701452480cebb7e9745438e249eca19c4f5fcd0ec2; lanes 0 to 2686 the base's: checked; 1.1 s
+N-draw n1-fp256-N65536-a1: lanes [0, 558, 768, 2047, 2048, 8697, 10986, 15486, 15512, 19764, 20362, 31080, 33185, 35820, 36557, 39982, 47855, 57455, 59160, 65535] (drawn [558, 768, 8697, 10986, 15486, 15512, 19764, 20362, 31080, 33185, 35820, 36557, 39982, 47855, 57455, 59160]; fixed before the run)
+lock taken (n1-fp256-N65536-a1) at 09:32:00, after 0.0 s
+nvidia-smi before n1-fp256-N65536-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 375, 810, 8.37, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after n1-fp256-N65536-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 765, 7001, 20.21, P3
+lock released (n1-fp256-N65536-a1) at 09:37:03
+RUN n1-fp256-N65536-a1: 65536 lanes, R 2.0212, X 132460.2 obj-s/s; 40 steps in 296.86 s; 1280 calls (largest 254.3 ms, median of the first 16 232.0 ms), 0 reopens (0.00 s); marks 0; memory beyond the run's own at most 0 MiB over 28 samples; VALID
+PASS N-nest fp256: n1-fp256-N8192-a1 (8192 lanes) against n1-fp256-N65536-a1 (65536 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-nest fp256: n1-fp256-N16384-a1 (16384 lanes) against n1-fp256-N65536-a1 (65536 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-nest fp256: n1-fp256-N32768-a1 (32768 lanes) against n1-fp256-N65536-a1 (65536 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+fp256 131072 lanes: the hour projects to 3511.0 s; the flight is f40 (40 segments), projected 585.2 s
+PASS N0(e) the INIT of 131072 lanes at fp256 (built): SHA-256 43b16b2c3970c15301efb334b479a633cceadb1c42d1b68df082a921df89a257, the desktop's 43b16b2c3970c15301efb334b479a633cceadb1c42d1b68df082a921df89a257; lanes 0 to 2686 the base's: checked; 2.3 s
+N-draw n1-fp256-N131072-a1: lanes [0, 1116, 1535, 2047, 2048, 17391, 21969, 30970, 31022, 39525, 40721, 62158, 66368, 71637, 73111, 79962, 95707, 114908, 118318, 131071] (drawn [1116, 1535, 17391, 21969, 30970, 31022, 39525, 40721, 62158, 66368, 71637, 73111, 79962, 95707, 114908, 118318]; fixed before the run)
+lock taken (n1-fp256-N131072-a1) at 09:37:06, after 0.0 s
+nvidia-smi before n1-fp256-N131072-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 39, 277, 810, 6.09, P8
+processes like GPU work, other than this harness: none
+nvidia-smi after n1-fp256-N131072-a1: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 41, 2857, 14006, 17.27, P5
+lock released (n1-fp256-N131072-a1) at 09:47:15
+RUN n1-fp256-N131072-a1: 131072 lanes, R 1.0002, X 131100.4 obj-s/s; 40 steps in 599.87 s; 2560 calls (largest 271.6 ms, median of the first 16 232.4 ms), 0 reopens (0.00 s); marks 0; memory beyond the run's own at most 0 MiB over 59 samples; VALID
+PASS N-nest fp256: n1-fp256-N8192-a1 (8192 lanes) against n1-fp256-N131072-a1 (131072 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-nest fp256: n1-fp256-N16384-a1 (16384 lanes) against n1-fp256-N131072-a1 (131072 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-nest fp256: n1-fp256-N32768-a1 (32768 lanes) against n1-fp256-N131072-a1 (131072 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS N-nest fp256: n1-fp256-N65536-a1 (65536 lanes) against n1-fp256-N131072-a1 (131072 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+STOP fp256: 262144 lanes not started: R 1.0002 measured at 131072 lanes x 131072 / 262144 = 0.5001, below 0.80
+per-run records: out/n1.001/n1.json SHA-256 5baffcfddaadc19e366b6fe23c91674d9947562818c92ca25b098ae06ec7b9ef
+FIG N1 fp64 N=8192 try 1: R 30.2662, X 247940.9 obj-s/s, valid
+FIG N1 fp64 N=16384 try 1: R 15.1174, X 247683.7 obj-s/s, valid
+FIG N1 fp64 N=32768 try 1: R 7.5520, X 247463.3 obj-s/s, valid
+FIG N1 fp64 N=65536 try 1: R 3.7774, X 247556.9 obj-s/s, valid
+FIG N1 fp64 N=131072 try 1: R 1.8922, X 248015.0 obj-s/s, valid
+FIG N1 fp64 N=262144 try 1: R 0.9445, X 247608.0 obj-s/s, valid
+FIG N1 fp256 N=8192 try 1: R 16.6904, X 136728.1 obj-s/s, valid
+FIG N1 fp256 N=16384 try 1: R 8.2640, X 135398.2 obj-s/s, valid
+FIG N1 fp256 N=32768 try 1: R 4.0800, X 133693.2 obj-s/s, valid
+FIG N1 fp256 N=65536 try 1: R 2.0212, X 132460.2 obj-s/s, valid
+FIG N1 fp256 N=131072 try 1: R 1.0002, X 131100.4 obj-s/s, valid
+# 40 checks, 0 failed; ended 2026-12-02 09:47:15 -0700 local

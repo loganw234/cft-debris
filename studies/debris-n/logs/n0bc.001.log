@@ -1,0 +1,40 @@
+# n0bc.001.log, written by n_harness.py (SHA-256 da8456c41b0b96bedd9aa9866c2e5c17ad6de05f298123ca17ec4d39c2005119)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-11-30 11:15:08 -0700 local (2026-11-30 18:15:08 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   N0(b) and N0(c), the desktop's half (libcft's software executor, n_run, depth 512, no artifact), on the population's
+#   first L lanes (L = 4,096 unless the lead rules otherwise; --lanes) for the first S steps from T_s at s = 1 (S = 40 unless the
+#   lead rules otherwise; --steps: the staged f40 runs file with its one run's nseg set to S), --keep-every S, mode run, at
+#   binary64 and binary256:
+#    (b) --chunk 2048, --chunk 1000 and --chunk 7 each give the unsplit run's .seg.bin and .marks.bin byte for byte, and its
+#        segment lines' flags, bus and marks;
+#    (c) --reopen-every 3 (no --chunk) gives the same, with its reopens (S / 3 rounded so that none follows the last call)
+#        counted;
+#    and two checks stated here, not gates: N-anchor on the desktop (lanes 0 to 2,686 of the unsplit run's 40-step record
+#    against DEBRIS-M's piece 0, G64 or G256, when S = 40); and N-nest on the desktop (N0(a)'s 64-lane run against the unsplit
+#    run, at their common boundaries).
+this run: L = 4096 lanes, S = 8 steps, 2 drivers at once (narrower than the plan's 4,096 lanes for 40 steps: the lead's ruling of 2026-11-30, option 2, pending Logan's word on phase 1's CPU budget)
+PASS fp64: the 4096-lane INIT c5dfcf1a59bfa13e, the desktop table's
+PASS fp256: the 4096-lane INIT ab0545eb89b31916, the desktop table's
+ran fp64 c2048: exit 0, 8 segments, 16 calls, 0 reopens, wall 58.1 s
+ran fp64 u: exit 0, 8 segments, 8 calls, 0 reopens, wall 58.7 s
+ran fp64 c1000: exit 0, 8 segments, 40 calls, 0 reopens, wall 57.1 s
+ran fp64 c7: exit 0, 8 segments, 4688 calls, 0 reopens, wall 63.6 s
+ran fp64 e3: exit 0, 8 segments, 8 calls, 2 reopens, wall 70.9 s
+ran fp256 u: exit 0, 8 segments, 8 calls, 0 reopens, wall 107.0 s
+ran fp256 c2048: exit 0, 8 segments, 16 calls, 0 reopens, wall 88.6 s
+ran fp256 c1000: exit 0, 8 segments, 40 calls, 0 reopens, wall 87.1 s
+ran fp256 c7: exit 0, 8 segments, 4688 calls, 0 reopens, wall 92.1 s
+ran fp256 e3: exit 0, 8 segments, 8 calls, 2 reopens, wall 79.6 s
+PASS N0(b) fp64 4096 lanes, 8 steps: --chunk 2048 (2 calls a segment) gives the unsplit run's records (134dad89f6716f32) and marks: True
+PASS N0(b) fp64 4096 lanes, 8 steps: --chunk 1000 (5 calls a segment) gives the unsplit run's records (134dad89f6716f32) and marks: True
+PASS N0(b) fp64 4096 lanes, 8 steps: --chunk 7 (586 calls a segment) gives the unsplit run's records (134dad89f6716f32) and marks: True
+PASS N0(c) fp64 4096 lanes, 8 steps: --reopen-every 3 gives the unsplit run's records and marks: True; reopens 2 (wanted 2)
+PASS N-nest on the desktop fp64 (stated, not a gate): N0(a)'s 64-lane run against the 4096-lane unsplit run at steps [8]: 0 differences
+PASS N0(b) fp256 4096 lanes, 8 steps: --chunk 2048 (2 calls a segment) gives the unsplit run's records (fcc488ecb19be825) and marks: True
+PASS N0(b) fp256 4096 lanes, 8 steps: --chunk 1000 (5 calls a segment) gives the unsplit run's records (fcc488ecb19be825) and marks: True
+PASS N0(b) fp256 4096 lanes, 8 steps: --chunk 7 (586 calls a segment) gives the unsplit run's records (fcc488ecb19be825) and marks: True
+PASS N0(c) fp256 4096 lanes, 8 steps: --reopen-every 3 gives the unsplit run's records and marks: True; reopens 2 (wanted 2)
+PASS N-nest on the desktop fp256 (stated, not a gate): N0(a)'s 64-lane run against the 4096-lane unsplit run at steps [8]: 0 differences
+# 12 checks, 0 failed; ended 2026-11-30 11:21:46 -0700 local

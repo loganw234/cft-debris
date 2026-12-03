@@ -1,0 +1,59 @@
+# n0a.002.log, written by n_harness.py (SHA-256 bc5acf34045d26088b7b9d2efa0013c53ff7ceaf53608a8e17da186f50104850)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-11-30 10:17:04 -0700 local (2026-11-30 17:17:04 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   N0(a), no change without the options (desktop, libcft's software executor, n_run and DEBRIS-J's j_run built from one
+#   libcft.a by tests/build_n.sh desktop, depth 512, no artifact): with neither --chunk nor --reopen-slow, n_run writes j_run's
+#   .seg.bin and .marks.bin byte for byte, prints segment lines equal to j_run's but for their call times, and gives the same
+#   REPORT values (segments, marks, flags, final_states_sha256, records, calls, timed_calls, seg_sha256, marks_sha256):
+#    (a1) on I1's 32 cases at s = 40 (DEBRIS-I's staged images, runs and INIT files, ledger debris-i/box-stage/r1/in), --keep-
+#         every 1; and n_run's .seg.bin has R1's SHA-256 (i1/EXPECTED-segs.sha256);
+#    (a2) on 64 lanes of DEBRIS-M's base (the population's lanes 0 to 63) for 40 steps at s = 1 (the staged f40 runs file,
+#         the s = 1 images), at binary64 and binary256, once with --keep-every 1 and once with --keep-every 40
+#         --warmup-lanes 8 --abort-ms 60000, in mode run, and once in mode rate with --keep-every 40 --warmup-lanes 8.
+#   The 64-lane runs' outputs are kept for N-nest's desktop check and C-N6 (ledger debris-n/desktop/n0a/).
+n_run 17f28af88ea1d4fdb7923e303004e4831b2323f6f9d5e50a4978049dd1a6e759; j_run fb1cd8d8456fbebbc3b5e1af0917ddf67378e6bc6ff6fd6a3e18ebc88254d248 (build_n.sh desktop)
+== N0(a1): I1's 32 cases at s = 40 ==
+PASS N0(a1) i1-program-d2-fp128: n_run's .seg.bin and .marks.bin equal j_run's (192564eb8bb5cc6d, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 192564eb8bb5cc6d
+PASS N0(a1) i1-program-d2-fp256: n_run's .seg.bin and .marks.bin equal j_run's (8c8e189bf344eb7f, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 8c8e189bf344eb7f
+PASS N0(a1) i1-program-d2-fp32: n_run's .seg.bin and .marks.bin equal j_run's (a132d8def556d86e, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 a132d8def556d86e
+PASS N0(a1) i1-program-d2-fp64: n_run's .seg.bin and .marks.bin equal j_run's (b43d82927fc41ea2, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 b43d82927fc41ea2
+PASS N0(a1) i1-program-d7-fp128: n_run's .seg.bin and .marks.bin equal j_run's (783e4ab75676d40f, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 783e4ab75676d40f
+PASS N0(a1) i1-program-d7-fp256: n_run's .seg.bin and .marks.bin equal j_run's (ae9e56115d4c7ab1, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 ae9e56115d4c7ab1
+PASS N0(a1) i1-program-d7-fp32: n_run's .seg.bin and .marks.bin equal j_run's (458b2a1cbaf038d7, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 458b2a1cbaf038d7
+PASS N0(a1) i1-program-d7-fp64: n_run's .seg.bin and .marks.bin equal j_run's (f07e59b4275c440a, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 f07e59b4275c440a
+PASS N0(a1) i1p-part-bodies-fp128: n_run's .seg.bin and .marks.bin equal j_run's (888cf809c1c98fc1, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 888cf809c1c98fc1
+PASS N0(a1) i1p-part-bodies-fp256: n_run's .seg.bin and .marks.bin equal j_run's (2b70fd2cadc10d8e, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 2b70fd2cadc10d8e
+PASS N0(a1) i1p-part-bodies-fp32: n_run's .seg.bin and .marks.bin equal j_run's (7c22eb3dbee928f1, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 7c22eb3dbee928f1
+PASS N0(a1) i1p-part-bodies-fp64: n_run's .seg.bin and .marks.bin equal j_run's (5d1bb7a983e3628a, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 5d1bb7a983e3628a
+PASS N0(a1) i1p-part-central-fp128: n_run's .seg.bin and .marks.bin equal j_run's (6a18edc6358f975f, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 6a18edc6358f975f
+PASS N0(a1) i1p-part-central-fp256: n_run's .seg.bin and .marks.bin equal j_run's (f0abdcaf7228e728, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 f0abdcaf7228e728
+PASS N0(a1) i1p-part-central-fp32: n_run's .seg.bin and .marks.bin equal j_run's (eb351fccb801d05d, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 eb351fccb801d05d
+PASS N0(a1) i1p-part-central-fp64: n_run's .seg.bin and .marks.bin equal j_run's (a198ee68189cc45e, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 a198ee68189cc45e
+PASS N0(a1) i1p-part-drag-fp128: n_run's .seg.bin and .marks.bin equal j_run's (9467f8830d46fc17, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 9467f8830d46fc17
+PASS N0(a1) i1p-part-drag-fp256: n_run's .seg.bin and .marks.bin equal j_run's (f017b67639315c0d, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 f017b67639315c0d
+PASS N0(a1) i1p-part-drag-fp32: n_run's .seg.bin and .marks.bin equal j_run's (f4d280299adb7347, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 f4d280299adb7347
+PASS N0(a1) i1p-part-drag-fp64: n_run's .seg.bin and .marks.bin equal j_run's (d861962045a80c29, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 d861962045a80c29
+PASS N0(a1) i1p-part-frame-fp128: n_run's .seg.bin and .marks.bin equal j_run's (129226ad926f39a7, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 129226ad926f39a7
+PASS N0(a1) i1p-part-frame-fp256: n_run's .seg.bin and .marks.bin equal j_run's (3ab0f9e91709b3c8, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 3ab0f9e91709b3c8
+PASS N0(a1) i1p-part-frame-fp32: n_run's .seg.bin and .marks.bin equal j_run's (0885108fb6865bb2, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 0885108fb6865bb2
+PASS N0(a1) i1p-part-frame-fp64: n_run's .seg.bin and .marks.bin equal j_run's (231e94e22e71ee4e, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 231e94e22e71ee4e
+PASS N0(a1) i1p-part-grav-fp128: n_run's .seg.bin and .marks.bin equal j_run's (0fb06747ee068ca6, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 0fb06747ee068ca6
+PASS N0(a1) i1p-part-grav-fp256: n_run's .seg.bin and .marks.bin equal j_run's (5a04468bf2ddf4a4, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 5a04468bf2ddf4a4
+PASS N0(a1) i1p-part-grav-fp32: n_run's .seg.bin and .marks.bin equal j_run's (5c0f4f21ab2cbbec, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 5c0f4f21ab2cbbec
+PASS N0(a1) i1p-part-grav-fp64: n_run's .seg.bin and .marks.bin equal j_run's (261a82467229cfba, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 261a82467229cfba
+PASS N0(a1) i1p-part-tides-fp128: n_run's .seg.bin and .marks.bin equal j_run's (c2a3a0fc8b3c5ca4, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 c2a3a0fc8b3c5ca4
+PASS N0(a1) i1p-part-tides-fp256: n_run's .seg.bin and .marks.bin equal j_run's (c6b956e604c40187, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 c6b956e604c40187
+PASS N0(a1) i1p-part-tides-fp32: n_run's .seg.bin and .marks.bin equal j_run's (14f0e2e0d85b7227, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 14f0e2e0d85b7227
+PASS N0(a1) i1p-part-tides-fp64: n_run's .seg.bin and .marks.bin equal j_run's (d7d7ecdaf25fba09, 0 marks bytes), its 4 segment lines and REPORT values j_run's: True; R1's SHA-256 d7d7ecdaf25fba09
+== N0(a2): 64 lanes of DEBRIS-M's base, 40 steps at s = 1 ==
+PASS fp64: the 64 lanes' INIT (119c99044411b29c) is the base's first 64 rows
+PASS N0(a2) fp64 --keep-every 1: n_run's .seg.bin and .marks.bin equal j_run's (36cb4cd82ca95474, 0 marks bytes), its 40 segment lines and REPORT values j_run's: True
+PASS N0(a2) fp64 --keep-every 40 --warmup-lanes 8 --abort-ms 60000: n_run's .seg.bin and .marks.bin equal j_run's (c0f6856d1f256db0, 0 marks bytes), its 40 segment lines and REPORT values j_run's: True
+PASS N0(a2) fp64 mode rate --keep-every 40 --warmup-lanes 8: n_run's .seg.bin and .marks.bin equal j_run's (c0f6856d1f256db0, 0 marks bytes), its 0 segment lines and REPORT values j_run's: True
+PASS fp256: the 64 lanes' INIT (4109be84e18c3972) is the base's first 64 rows
+PASS N0(a2) fp256 --keep-every 1: n_run's .seg.bin and .marks.bin equal j_run's (a82121dc8a12e919, 0 marks bytes), its 40 segment lines and REPORT values j_run's: True
+PASS N0(a2) fp256 --keep-every 40 --warmup-lanes 8 --abort-ms 60000: n_run's .seg.bin and .marks.bin equal j_run's (9cdd8441f5055082, 0 marks bytes), its 40 segment lines and REPORT values j_run's: True
+PASS N0(a2) fp256 mode rate --keep-every 40 --warmup-lanes 8: n_run's .seg.bin and .marks.bin equal j_run's (9cdd8441f5055082, 0 marks bytes), its 0 segment lines and REPORT values j_run's: True
+# 40 checks, 0 failed; ended 2026-11-30 10:19:23 -0700 local

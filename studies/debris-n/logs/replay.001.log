@@ -1,0 +1,17 @@
+# replay.001.log, written by n_harness.py (SHA-256 899e5629f60f23fdbf3354a4fd20f263436dcf397173cf074ff6aa349edfe5f6)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-12-03 06:41:02 -0700 local (2026-12-03 13:41:02 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   replay (phase 2, desktop): every mark on the card (each run's .marks.bin: run, segment, lane, the lane's scratch
+#   before and its state after) replayed by the archive's interpreter (cft_golden.lang, the program's source at its format,
+#   the run's bank and shared values from the staged runs file) for one segment from the mark's boundary state, its state
+#   compared with the card's after the segment (equal bits, or both NaN): equal, the lane's records stand; not equal, that
+#   lane's later states are void (DEBRIS-J's replay, tests/j_harness.py). Its selftest: unmarked lane-segments of the desktop's
+#   own N0(a) outputs replayed the same way equal the executor's state.
+PASS selftest fp64: N0(a2)'s run, segment 1, lane 0: the interpreter's state equals the executor's (flags 0x10, lane byte 0x10)
+PASS selftest fp64: N0(a2)'s run, segment 1, lane 1: the interpreter's state equals the executor's (flags 0x10, lane byte 0x10)
+PASS selftest fp256: N0(a2)'s run, segment 1, lane 0: the interpreter's state equals the executor's (flags 0x10, lane byte 0x10)
+PASS selftest fp256: N0(a2)'s run, segment 1, lane 1: the interpreter's state equals the executor's (flags 0x10, lane byte 0x10)
+the card's marks replayed: 0
+# 4 checks, 0 failed; ended 2026-12-03 06:41:04 -0700 local
