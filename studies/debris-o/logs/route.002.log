@@ -1,0 +1,39 @@
+# route.002.log, written by o_harness.py (SHA-256 cc9e01dcdb19c8e28445193bdd40aaa5daf9366f763652b1cce74b06614840d7)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with o_compile.py (SHA-256 310322c6175dcc0f2afc68566ceeea5358b07001ecc671fd025438529f1d58de)
+# started 2026-12-07 09:32:17 -0700 local (2026-12-07 16:32:17 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   route: "The design" section 4, applied to O0's records (studies/debris-o/compiles.tsv), fixed before O0:
+#    route A when (a) (the full model, degree 20, layout LF, binary64, sw:2048) compiled: F is the full model at sw:2048;
+#    route B when (a) was refused or not determined at its cap: F is the highest degree (b) compiled (layout LF, binary64,
+#       sw:2048); while (a) runs, route B's F is built (marked provisional) and set aside if (a) then compiles;
+#    S is the highest degree (c) compiled at binary256 at sw:512; if L1 and L2 reach the same degree, L1;
+#    if (b) compiled no degree, F is not built; if F's degree is not above S's, only S is built; if (c) compiled degree 7
+#       in neither layout, S is not built.
+#    Each program's images are the rows of compiles.tsv that compiled its source (by SHA-256) for its target, one a format
+#    (the latest). Only a compile that compiled shows that a degree fits; refused and not determined are reported as they
+#    came.
+compiles.tsv SHA-256 3edbec8c0072af33ed5a1fc2bf54994d544db69084601fbc75d9d7b91fa3179d, 14 rows
+O0 (a): (a) has no row yet: it is running -> route B-provisional
+O0 (b) d8: compiled, 92.8 CPU-s by cycles
+O0 (b) d14: not determined at its cap of 1800 CPU-s (by cycles), 1800.4 CPU-s by cycles
+O0 (b) d11: compiled, 451.3 CPU-s by cycles
+O0 (b) d12: compiled, 879.3 CPU-s by cycles
+O0 (b) d13: not determined at its cap of 1800 CPU-s (by cycles), 1800.7 CPU-s by cycles
+O0 (c) d7 L1 fp256: compiled, 51.2 CPU-s by cycles
+O0 (c) d8 L1 fp256: refused bank-capacity: cftc: refused bank-capacity: <repo>/studies/debris-o/systems/program-d8-L1.cftl: 376 params, 8 constants and 172 words of the routines th, 1.8 CPU-s by cycles
+O0 (c) d7 L2 fp256: compiled, 51.8 CPU-s by cycles
+O0 (c) d8 L2 fp256: compiled, 86.8 CPU-s by cycles
+O0 (c) d9 L2 fp256: refused bank-capacity: cftc: refused bank-capacity: studies/debris-o/systems/program-d9-L2.cftl: 359 params, 8 constants and 172 words of the routines the compi, 1.8 CPU-s by cycles
+O0 (c) d8 L2 fp64: compiled, 56.2 CPU-s by cycles
+O0 (c) d8 L2 fp128: compiled, 85.4 CPU-s by cycles
+O0 (c) d8 L2 fp32: compiled, 229.3 CPU-s by cycles
+S: degree 8, layout L2 (L1 reached 7, L2 8)
+S: degree 8, layout L2 (bank:grav,scal,srpc;lane:bands,de,frame), sw:512; source studies/debris-o/systems/program-d8-L2.cftl SHA-256 c0afd70f4e401f5e7211e846d3cf9198437cd5b34e5118844727b6ccfe31f0ab; images fp128 o0c-d8-L2-fp128-sw512 (324f6d7f785eb868f7289ff5b2fa3a3cc5c34571af814decded691666d97e0ea); fp256 o0c-d8-L2-fp256-sw512 (98576670c1f7a05c8796480a2c95fe6b722c6475a87d4985007688b39edf8178); fp32 o0c-d8-L2-fp32-sw512 (3e835dfa09e86d10b7c4043949c39fd7074103fee037166eff830159111c2873); fp64 o0c-d8-L2-fp64-sw512 (8bdf98454a9b58811d7b6e82b254615b38c48b6c281b58c170e132ac403128b3)
+F: degree 12, layout LF (bank:bands,scal,srpc;lane:grav,de,frame), sw:2048; source studies/debris-o/systems/program-d12-LF.cftl SHA-256 c3694ed55782da4dadedeb36e7dcd092af5647bba65e57bfcd8d3969d19cdb1c; images fp128 fB-d12-LF-fp128-sw2048 (eccb4a440bba0d4d8f7cb2289686075ea75650650cb120ab60cb0b8d91a82154); fp64 o0b-d12-LF-fp64-sw2048 (c5a35f4524a793474778affcfeb06aa2974eabfcd901fa8aa424cf2c21095b15)
+the earlier programs.json kept as programs.001.json
+programs.json SHA-256 44ee2425f4cac0b35136a0b4f3c192ad12279e7e69bc0cc036eed6444694ba5b: route B-provisional, programs ['F', 'S']
+# 0 checks, 0 failed; ended 2026-12-07 09:32:17 -0700 local

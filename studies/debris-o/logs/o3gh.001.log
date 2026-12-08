@@ -1,0 +1,139 @@
+# o3gh.001.log, written by o_harness.py (SHA-256 ddbf7024d4e9bcd1843ffb99b1dd99655b1dc8c848c0587f7aa1ad3972518ebb)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with o_compile.py (SHA-256 310322c6175dcc0f2afc68566ceeea5358b07001ecc671fd025438529f1d58de)
+# started 2026-12-07 10:06:51 -0700 local (2026-12-07 17:06:51 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   O3 (g) and (h), the plan's "The design" section 6 (draft 6), written here before the data.
+#   Parts: (g) ph_shadow_geom's outputs sin A, sin B, cos C; (h) ph_srp's acceleration (3) and nu. Both sides read the same
+#   inputs from one file: the state's position, the Sun's geocentric position, and cram. The program's side is O's part
+#   systems shadow and srp (tests/o_gen.py, the program's own expressions; data as lane params, o_vals.py's values) on the
+#   executor, one segment; M1's is tests/o_m1i.c kern shadow and srp at cft64, cft128 and cft256, and native64 with --cr.
+#   Inputs (PRNG seed GH_SEED; per-object data, kept in the ledger's debris-o/, their SHA-256 here):
+#    - I2's 1,000 states (the 936 drawn by DEBRIS-E's E1 recipes for (c), each with its own Sun 1.47e11 to 1.52e11 m away,
+#      and the test seed's 64 with M1's Sun at T_s), cram drawn from 0.002 to 0.05 m^2/kg (the seed's own for its 64);
+#    - built, each between 100 and 40,000 km above R_EARTH unless named, the Sun drawn as above, the object at the angle
+#      from the anti-Sun axis that puts C where named (mpmath's findroot at 100 digits), then rounded to binary64:
+#      sunlit 100 (50 with C uniform from A + B + 0.01 to pi - 0.05; 10 from 2^-10 A to 0.01 above A + B, log-uniform;
+#      20 from 2^-12 A to 2^-10 A above it; 20 from 0.5 to 0.9 x 2^-30 above it, outside the band);
+#      penumbra 100 (80 with C = B - A + 2A u, u from 0.02 to 0.98; 10 from 2^-12 A to 2^-10 A inside each edge);
+#      umbra 100 (60 with C = (B - A) u, u from 0.001 to 0.98; 20 from 2^-12 A to 2^-10 A inside B - A; 20 from 0.5 to
+#      0.9 x 2^-30 inside it, outside the band);
+#      on the penumbra's edges, 10 with C = A + B and 10 with C = B - A; on the axis, C = 0, 10 in the umbra and 10 in the
+#      annular region (1.5 to 3 million km from the Earth's centre);
+#      annular, 1.5 to 3 million km: 20 with C = (A - B) u, u from 0.05 to 0.9 (inside the band); 10 from 0.5 to 0.9 x 2^-30
+#      inside A - B (outside the band).
+#    Asserted before the data, each input placed in mpmath at 100 digits from its rounded values: every input at least
+#    100 km above R_EARTH; at least 100 built inputs in each of sunlit, penumbra and umbra; at least 20 penumbra inputs
+#    from 2^-12 A to 2^-10 A from an edge; at least 10 sunlit and 10 umbra inputs outside the band and at least 2^-24 A from
+#    every edge; the edge inputs within 2^-24 A of their edge; the axis inputs with C under 2^-40 rad in their region; at
+#    least 20 annular inputs inside the band. A penumbra input outside the band lies within about 2^-30 A (A + B) / B of an
+#    edge (COMPUTED: x/A = 1 - dC B / (A (A + B)) near C = A + B, and alike near B - A), so no penumbra input is both
+#    outside the band and 2^-24 A from an edge; the plan's "at least 10 of each of the three regions" holds for two (a
+#    finding of the plan, reported), and the annular shell gives the clause "elsewhere" its inputs.
+#   The band: a penumbra input is inside it when x/A and (C - x)/B lie in [-1 + 2^-30, 1 - 2^-30]; an input of another
+#    region when C lies at least 2^-30 from A + B, B - A and A - B. Regions in M1's order: sunlit if C >= A + B, umbra if
+#    C <= B - A, annular if C <= A - B, else penumbra. An input's distance from an edge: min |C - e| over the three.
+#   Criteria, component by component, at each format:
+#    (g) every input: |program - M1| <= 2^-200 x the component's largest |M1| over the inputs at binary256, 2^-80 at
+#        binary128; at binary64 a measurement in ulps against cft64 and native64 --cr;
+#    (h) every input inside the band: the same with 2^-190 and 2^-70 (acceleration and nu); binary64 measured;
+#    outside the band, every input at least 2^-24 A from every edge: every output of both sides (program, M1 at the
+#        matching kind, and at binary64 M1 native64 --cr) finite; sunlit (by mpmath) nu exactly 1 on every side, umbra
+#        exactly 0; elsewhere |nu - nu_mp| <= 2^-4 on every side; each value differing reported with its input, no criterion;
+#    on the edges and the axis: every output finite on every side, and nu in [-2^-4, 1 + 2^-4] on every side;
+#    any other input nearer than 2^-24 A to an edge: reported, no criterion;
+#    the invalid flag: bit 0 of the program's lane byte (cft.h CFT_FLAG_INVALID = 1u << 0; the lane byte's [4:0] are the
+#        five IEEE flags, LANGUAGE.md) clear on every input of (g) and (h) at every format. M1 reports its flags only as one
+#        sticky OR over all lanes (o_m1i's "# cft_flags" line, cft kinds), so the assertion is on the program's lanes; M1's
+#        word is logged beside.
+#    Reported: the values differing, and (g)'s largest difference in units of 2^-237 of each value at binary256.
+#   Controls at binary256, each of which must FAIL its criterion; each plant's movement, computed in mpmath from the
+#    inputs, is asserted to exceed its tolerance by at least 2^20 before the data:
+#    C-O1 psun x (1 + 2^-100) fails (h) on the sunlit inputs inside the band;
+#    C-O2 rsun x (1 + 2^-100) fails (h) on the penumbra inputs inside the band;
+#    C-O3 rearth x (1 + 2^-100) fails (g) on every input;
+#    C-O6 part srp compiled with x/A's clamp removed (the select kept with identical arms: o_gen's plant noclamp_xa) raises
+#         the invalid flag on the sunlit inputs and on the umbra inputs at least 2^-24 A from every edge: at least one of
+#         each (the plan expects every one), so the flag assertion FAILS on both.
+PASS (g)(h) inputs: every one at least 100 km above R_EARTH (lowest 222.4 km); 1370 inputs
+PASS (g)(h) inputs: 100 built sunlit inputs placed sunlit (at least 100)
+PASS (g)(h) inputs: 100 built penumbra inputs placed penumbra (at least 100)
+PASS (g)(h) inputs: 100 built umbra inputs placed umbra (at least 100)
+PASS (g)(h) inputs: 20 penumbra inputs from 2^-12 A to 2^-10 A from an edge (at least 20)
+PASS (g)(h) inputs: 20 sunlit inputs outside the band and at least 2^-24 A from every edge (at least 10)
+PASS (g)(h) inputs: 20 umbra inputs outside the band and at least 2^-24 A from every edge (at least 10)
+(g)(h) inputs: 0 penumbra inputs outside the band and at least 2^-24 A from every edge (none can be: see the criteria)
+(g)(h) inputs: 10 annular inputs outside the band and at least 2^-24 A from every edge
+PASS (g)(h) inputs: 10 on the edge C = A + B, each within 2^-24 A of it (largest distance 4.633e-17 rad; regions ['penumbra', 'sunlit'])
+PASS (g)(h) inputs: 10 on the edge C = B - A, each within 2^-24 A of it (largest distance 7.423e-17 rad; regions ['penumbra', 'umbra'])
+PASS (g)(h) inputs: 10 on the axis in the umbra region, C under 2^-40 rad (largest C 3.804e-17)
+PASS (g)(h) inputs: 10 on the axis in the annular region, C under 2^-40 rad (largest C 4.310e-17)
+PASS (g)(h) inputs: 20 annular inputs inside the band, off the axis (at least 20)
+(g)(h) inputs by tag, region and place (in the band / outside it, at least 2^-24 A from edges / nearer): annular annular in 20; annular-shell annular shell 10; axis-annular annular in 10; axis-umbra umbra in 10; edge-sunlit penumbra near 4; edge-sunlit sunlit near 6; edge-umbra penumbra near 3; edge-umbra umbra near 7; i2 penumbra in 6; i2 sunlit in 708; i2 umbra in 222; i2-seed sunlit in 56; i2-seed umbra in 8; penumbra penumbra in 80; penumbra-near penumbra in 20; sunlit sunlit in 60; sunlit-near sunlit in 20; sunlit-shell sunlit shell 20; umbra umbra in 60; umbra-near umbra in 20; umbra-shell umbra shell 20
+PASS margin C-O1: psun x (1 + 2^-100) on 844 sunlit inputs moves a by 1.238e+27 of (h)'s tolerance (at least 2^20)
+PASS margin C-O2: rsun x (1 + 2^-100) on 106 penumbra inputs moves (h) by 5.152e+26 of its tolerance (at least 2^20)
+PASS margin C-O3: rearth x (1 + 2^-100) moves sin B by 1.268e+30 of (g)'s tolerance (at least 2^20)
+(g)(h) inputs written to the ledger as debris-o/o3gh_inputs.001.tsv, SHA-256 a7c74c08bcea213c4ea961e46be18b9bbb9770876a9c4935cedc70d826ea2957 (1370 lanes)
+(h) inside the band: 1300 inputs; outside it and at least 2^-24 A from every edge: 50; on the edges and the axis: 40; others nearer than 2^-24 A to an edge (no criterion): 0
+
+== (g) and (h) at fp64, M1 cft64 ==
+image part-shadow-d8-fp64: reused (manifest names source 2bffa5ceb8f0ec91044ccbeff44a61b4b10f5e896e7ee5e66af21c749f077964); image cce51f742f8896ac2424da52a72153a6f32498b76ed6e603092abc44d6a82a3c
+part shadow fp64: source studies/debris-o/systems/part-shadow-d8.cftl sha256 2bffa5ceb8f0ec91044ccbeff44a61b4b10f5e896e7ee5e66af21c749f077964; image sha256 cce51f742f8896ac2424da52a72153a6f32498b76ed6e603092abc44d6a82a3c; 8 lane params, 3 outputs
+image part-srp-d8-fp64: reused (manifest names source 784efe664962f87f15b7e9263b77dcf8568c7268e3f6220570f6b4937eca6881); image f51310b32810808576aeaacc55b5069b2011f2bd1d684cd58795ca76833b465a
+part srp fp64: source studies/debris-o/systems/part-srp-d8.cftl sha256 784efe664962f87f15b7e9263b77dcf8568c7268e3f6220570f6b4937eca6881; image sha256 f51310b32810808576aeaacc55b5069b2011f2bd1d684cd58795ca76833b465a; 12 lane params, 4 outputs
+M1 shadow cft64: inputs cb576886bdeaa29661252e10ba6b4bb1e88f6275082bdcd01ef9c2b0a712a694 outputs c088d675eb28c21e53b7c4ed67bf7e4c5fa650b30504265873d26ea351c7f02e; flags word 0x10
+M1 srp cft64: inputs 6a66a83a92073d4dea9b535cc614fd0f69ec288596f1717c8a5059ed0b094c0c outputs 8a0b6d3e1042e0a5c79421b60ce5bd6bc5ead0afc3d5349d98da2226b12279c4; flags word 0x12
+M1 shadow native64 --cr: inputs cb576886bdeaa29661252e10ba6b4bb1e88f6275082bdcd01ef9c2b0a712a694 outputs 4ba57efe4e9d3d4479c2a99ec3bcf6f504d8239c5e458137a8b5b9d99ba1be7f; flags word 0x0
+M1 srp native64 --cr: inputs 6a66a83a92073d4dea9b535cc614fd0f69ec288596f1717c8a5059ed0b094c0c outputs b5d5e3065cf74e46f09505178e036c34b56d3b7a18ea33cd3ab6925e0c70f336; flags word 0x10
+program: shadow segments 7efdfda3c1b7f1b0ff8134b1fac7adad0f2d52c74588fe736dca479ca59c4c45, srp segments f485f982c760cae064aed8da27d8234d723416f2db0e177e5fee11eb89efb280; marks 0 and 0
+  (g) binary64 against cft64: ulps median 0 largest 0 (0 of 4110 differ)
+  (g) binary64 against native64 --cr: ulps median 0 largest 0 (0 of 4110 differ)
+  (h) binary64 inside the band against cft64: ulps median 0 largest 0 (0 of 5200 differ)
+  (h) binary64 inside the band against native64 --cr: ulps median 0 largest 0 (0 of 5200 differ)
+PASS O3 (h) fp64 outside the band, 50 inputs at least 2^-24 A from every edge: finite on every side, sunlit nu exactly 1, umbra exactly 0, elsewhere within 2^-4 of mpmath's (sides program, M1 cft64, M1 native64)
+PASS O3 (g)(h) fp64 on the edges and the axis, 40 inputs: every output finite on every side, nu in [-2^-4, 1 + 2^-4]
+  nearer than 2^-24 A to an edge, not built on one (no criterion): 0 inputs, 0 differing from M1 cft64
+PASS O3 (g)(h) fp64 the invalid flag (lane byte bit 0) clear on every input: (g) 0 raised, (h) 0 raised, of 1370
+
+== (g) and (h) at fp128, M1 cft128 ==
+image part-shadow-d8-fp128: reused (manifest names source 2bffa5ceb8f0ec91044ccbeff44a61b4b10f5e896e7ee5e66af21c749f077964); image 3bd5c959a401014977705ca6c925c659abd8ce81c404048441cd7080baae9e61
+part shadow fp128: source studies/debris-o/systems/part-shadow-d8.cftl sha256 2bffa5ceb8f0ec91044ccbeff44a61b4b10f5e896e7ee5e66af21c749f077964; image sha256 3bd5c959a401014977705ca6c925c659abd8ce81c404048441cd7080baae9e61; 8 lane params, 3 outputs
+image part-srp-d8-fp128: reused (manifest names source 784efe664962f87f15b7e9263b77dcf8568c7268e3f6220570f6b4937eca6881); image c8eed146c52571f6c2625e296c7aed670cfee4763b6dfbc9683766090e1d99a3
+part srp fp128: source studies/debris-o/systems/part-srp-d8.cftl sha256 784efe664962f87f15b7e9263b77dcf8568c7268e3f6220570f6b4937eca6881; image sha256 c8eed146c52571f6c2625e296c7aed670cfee4763b6dfbc9683766090e1d99a3; 12 lane params, 4 outputs
+M1 shadow cft128: inputs cb576886bdeaa29661252e10ba6b4bb1e88f6275082bdcd01ef9c2b0a712a694 outputs e2d47679f819f56e71de369a9ed3cfcbbc878f9f182d491457f0cd837397abe5; flags word 0x10
+M1 srp cft128: inputs 6a66a83a92073d4dea9b535cc614fd0f69ec288596f1717c8a5059ed0b094c0c outputs 88f385486732392b99bb3c44fac029cba01c97fdc003a35b4c70a676d33e88a9; flags word 0x12
+program: shadow segments 532ccdb082306ff83ac44d30eeb628b9324542e7590414348607ef73024f9eaa, srp segments 92669bf4993af00ca29e018c12af49fb62fe5e3c1b35ad713b5240239a490b15; marks 0 and 0
+PASS O3 (g) fp128: |program - M1| <= 2^-80 of each component's largest |M1| on all 1370 inputs; largest share 0; values differing 0 of 4110
+PASS O3 (h) fp128: |program - M1| <= 2^-70 of each component's largest |M1| on the 1300 inputs inside the band; largest share 0; values differing 0 of 5200
+PASS O3 (h) fp128 outside the band, 50 inputs at least 2^-24 A from every edge: finite on every side, sunlit nu exactly 1, umbra exactly 0, elsewhere within 2^-4 of mpmath's (sides program, M1 cft128)
+PASS O3 (g)(h) fp128 on the edges and the axis, 40 inputs: every output finite on every side, nu in [-2^-4, 1 + 2^-4]
+  nearer than 2^-24 A to an edge, not built on one (no criterion): 0 inputs, 0 differing from M1 cft128
+PASS O3 (g)(h) fp128 the invalid flag (lane byte bit 0) clear on every input: (g) 0 raised, (h) 0 raised, of 1370
+
+== (g) and (h) at fp256, M1 cft256 ==
+image part-shadow-d8-fp256: reused (manifest names source 2bffa5ceb8f0ec91044ccbeff44a61b4b10f5e896e7ee5e66af21c749f077964); image 99b8bb2368ecb67d1e24045a663a6f00b41724c603e1f0e41197075a29eafd98
+part shadow fp256: source studies/debris-o/systems/part-shadow-d8.cftl sha256 2bffa5ceb8f0ec91044ccbeff44a61b4b10f5e896e7ee5e66af21c749f077964; image sha256 99b8bb2368ecb67d1e24045a663a6f00b41724c603e1f0e41197075a29eafd98; 8 lane params, 3 outputs
+image part-srp-d8-fp256: reused (manifest names source 784efe664962f87f15b7e9263b77dcf8568c7268e3f6220570f6b4937eca6881); image 61d804c63972b1cd9fe37efcaeca8cc09e2e500639be95189ad040871f3214e6
+part srp fp256: source studies/debris-o/systems/part-srp-d8.cftl sha256 784efe664962f87f15b7e9263b77dcf8568c7268e3f6220570f6b4937eca6881; image sha256 61d804c63972b1cd9fe37efcaeca8cc09e2e500639be95189ad040871f3214e6; 12 lane params, 4 outputs
+M1 shadow cft256: inputs cb576886bdeaa29661252e10ba6b4bb1e88f6275082bdcd01ef9c2b0a712a694 outputs 352081993e6c4e338003035df105f4765d82e86138e4d3d15968df1ac60678e8; flags word 0x10
+M1 srp cft256: inputs 6a66a83a92073d4dea9b535cc614fd0f69ec288596f1717c8a5059ed0b094c0c outputs 5249b2f6ff97ae0ee61f9869f8b34244f309584257906a2be9c9ef0d392c65dd; flags word 0x10
+program: shadow segments 961aabe9dcd97ef761b0c06165955ef0a5d501ebe433c812a2bfd79aa1ef4ee7, srp segments 1ca115f47aa4d34608a23882257a9200f85d3780d290fdb8220a62270f4741c4; marks 0 and 0
+PASS O3 (g) fp256: |program - M1| <= 2^-200 of each component's largest |M1| on all 1370 inputs; largest share 0; values differing 0 of 4110
+  (g) binary256: largest difference 0 units of 2^-237 of its value
+PASS O3 (h) fp256: |program - M1| <= 2^-190 of each component's largest |M1| on the 1300 inputs inside the band; largest share 0; values differing 0 of 5200
+PASS O3 (h) fp256 outside the band, 50 inputs at least 2^-24 A from every edge: finite on every side, sunlit nu exactly 1, umbra exactly 0, elsewhere within 2^-4 of mpmath's (sides program, M1 cft256)
+PASS O3 (g)(h) fp256 on the edges and the axis, 40 inputs: every output finite on every side, nu in [-2^-4, 1 + 2^-4]
+  nearer than 2^-24 A to an edge, not built on one (no criterion): 0 inputs, 0 differing from M1 cft256
+PASS O3 (g)(h) fp256 the invalid flag (lane byte bit 0) clear on every input: (g) 0 raised, (h) 0 raised, of 1370
+PASS C-O1 (control) psun x (1 + 2^-100), srp fp256 on 844 lanes: the criterion FAILS, as it must
+PASS C-O2 (control) rsun x (1 + 2^-100), srp fp256 on 106 lanes: the criterion FAILS, as it must
+PASS C-O3 (control) rearth x (1 + 2^-100), shadow fp256 on 1370 lanes: the criterion FAILS, as it must
+  compile part-srp-d8-noclamp_xa-fp256 (O-part): source studies/debris-o/systems/part-srp-d8-noclamp_xa.cftl sha256 f06abbe15d03b8a9ff273729d097c373a976b186541f73970d7654582e61a6ba, fp256 at sw:512, cap 600 CPU-s by cycles; pid 18528
+  part-srp-d8-noclamp_xa-fp256: compiled; image e4c5ea75e93040f822182d1ae14698aaf06f7b0e9a6085d78edfebd3ce300cfd; 3811 instructions, bank 108 (0 params + 3 consts + 105 words), scratch 24 (4 state + 12 lane + 8 spills), depth 512; 4.3 CPU-s by cycles, 5.6 s wall
+part srp fp256 PLANT noclamp_xa: source studies/debris-o/systems/part-srp-d8-noclamp_xa.cftl sha256 f06abbe15d03b8a9ff273729d097c373a976b186541f73970d7654582e61a6ba; image sha256 e4c5ea75e93040f822182d1ae14698aaf06f7b0e9a6085d78edfebd3ce300cfd; 12 lane params, 4 outputs
+C-O6: segments a978de3b76eaf3b2dcbff586bcb454ad2a6ddaa85f1f6239767d14b1f357e257; invalid raised on 864 of 864 sunlit and 340 of 340 umbra inputs at least 2^-24 A from every edge; nu changed on 0 lanes of 1370
+PASS C-O6 (control) x/A's clamp removed, srp fp256: the invalid-flag assertion FAILS on the sunlit inputs and on the umbra inputs, as it must
+# 32 checks, 0 failed; ended 2026-12-07 10:10:03 -0700 local

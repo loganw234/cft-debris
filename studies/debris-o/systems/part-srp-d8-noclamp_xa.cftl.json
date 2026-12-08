@@ -1,0 +1,45 @@
+{
+ "bands": 28,
+ "degree": 8,
+ "dm": 7,
+ "do": 3,
+ "inputs": [
+  "x",
+  "y",
+  "z",
+  "is0",
+  "is1",
+  "is2",
+  "cram"
+ ],
+ "kind": "part",
+ "lanes": [
+  "x",
+  "y",
+  "z",
+  "is0",
+  "is1",
+  "is2",
+  "cram",
+  "rsun",
+  "rearth",
+  "pi",
+  "au",
+  "psun"
+ ],
+ "outputs": [
+  "srx",
+  "sry",
+  "srz",
+  "sp_nu"
+ ],
+ "params": [],
+ "part": "srp",
+ "plant": "noclamp_xa",
+ "state": [
+  "o0",
+  "o1",
+  "o2",
+  "o3"
+ ]
+}

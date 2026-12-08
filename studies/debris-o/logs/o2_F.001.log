@@ -1,0 +1,50 @@
+# o2_F.001.log, written by o_harness.py (SHA-256 cc9e01dcdb19c8e28445193bdd40aaa5daf9366f763652b1cce74b06614840d7)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with o_compile.py (SHA-256 310322c6175dcc0f2afc68566ceeea5358b07001ecc671fd025438529f1d58de)
+# started 2026-12-07 09:27:40 -0700 local (2026-12-07 16:27:40 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   O2 (DEBRIS-I's I1, for each program): the program against its definition (cftc's reference interpreter, lang.run, at
+#   cft-fp256 9e8ff270). Runs: 16 lanes (8 for a program deeper than sw:512), the test seed's indices 0.. at its T_s
+#   (2026-11-17 00:00 TDB), 160 steps of 15 s in two runs of 80, each run two segments of 40; each run's values (DE421's
+#   sub-interval at the run's start, the frame's fit over the run's own 161 stage times) filled by the driver; bc and cram
+#   each lane's own, from the seed; the state carried across the run boundary, every shared lane param rewritten.
+#   (a) after every segment, every unmarked lane's state equals lang.run's from the same boundary state with the same
+#       values, bit for bit (the NaN rule: NaN results agree as NaNs), and its lane byte has [7:5] clear and [4:0] equal to
+#       lang.run's five flags for that lane and segment; a marked lane (bit 7) is replayed by lang.run, its guess counted and
+#       compared, never required, and the replay's state carried on;
+#   (b) t at every boundary equals the run's start + 600 s x the segment, exactly;
+#   (c) every mark is counted, by run and segment.
+#   C3 (control): lang.run on lanes 0 and 1 for the first segment with GM's encoding one up (as the run's value) must differ
+#       from the executor's unplanted state in at least one value; identical = control FAILED.
+#   C4 (control, binary64 only): the executor's run 1, segment 1 given the Moon's coefficients of the following sub-interval
+#       must change every lane's state; any lane unchanged = control FAILED.
+#   S at binary32, binary64, binary128 and binary256; F at binary64, binary128 and binary256 (the plan's section 11).
+test seed testseed1.txt sha256 cba8a10af3a6702a2318a3f464794c705886d4b4fb1a1810986c7459cceb0034: 64 objects, T_s 2764800.0
+
+== O2 F at fp64: degree 12, layout LF, sw:2048, 8 lanes ==
+image o0b-d12-LF-fp64-sw2048: reused (manifest names source c3694ed55782da4dadedeb36e7dcd092af5647bba65e57bfcd8d3969d19cdb1c); image c5a35f4524a793474778affcfeb06aa2974eabfcd901fa8aa424cf2c21095b15
+source studies/debris-o/systems/program-d12-LF.cftl sha256 c3694ed55782da4dadedeb36e7dcd092af5647bba65e57bfcd8d3969d19cdb1c; image o0b-d12-LF-fp64-sw2048.cftp sha256 c5a35f4524a793474778affcfeb06aa2974eabfcd901fa8aa424cf2c21095b15; depth 2048
+run at t = 2764800 s: DE421 mo rec 1449 sub 0 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 161 stage times, tc 2765400
+run at t = 2766000 s: DE421 mo rec 1449 sub 0 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 161 stage times, tc 2766600
+driver: runs 2f82a3666a07d31e1798bb4a914b89e0126d1ad44e1e6e430ccaaebdfc52dc92 init 856f6194d55b1775508c41c41d402e8de13f53724fa961f3b8bdb40b6f4786af segments 9a389ed3a940f4720de2840e714c039ca79c0b29de6ef537a8c208b3117cb51b
+  seg 0 1 flags 0x10 bus 0x0 marked 0
+  seg 0 2 flags 0x10 bus 0x0 marked 0
+  seg 1 1 flags 0x10 bus 0x0 marked 0
+  seg 1 2 flags 0x10 bus 0x0 marked 0
+  REPORT segments 4
+  REPORT marks 0
+  REPORT flags 0x10
+  REPORT final_states_sha256 a62b56c4a7561fcd7ac3a4817c14734b4eafdb70a31c62f163fcfa3c8e65bf00
+lang.run: 32 lane-segments of 40 steps in 172.3 CPU-s (process time)
+PASS O2 F fp64 (a) every lane equals lang.run bit for bit, states and lane flags, 4 segments x 8 lanes
+PASS O2 F fp64 (b) t exact at every boundary
+O2 F fp64 (c) marks: 0 in 32 lane-segments (driver's file: 0); wrong guesses 0
+PASS O2 F fp64 (c) every mark the lane bytes show is in the driver's marks file
+C3: GM's encoding 0x42f6a8665b911600 -> 0x42f6a8665b911601; 7 of 14 values differ from the executor's
+PASS O2 F fp64 C3 (control) the planted interpreter differs from the executor
+C4: the Moon's coefficients of the sub-interval from 3024000 s; 8 of 8 lanes changed
+PASS O2 F fp64 C4 (control) every lane's state changed
+# 5 checks, 0 failed; ended 2026-12-07 09:32:01 -0700 local

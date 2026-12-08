@@ -1,0 +1,61 @@
+; cft-debris DEBRIS-O (MIT licence), written by tests/o_gen.py: part srp of the program (degree 8, 28 bands, frame degrees 7 and 3), a map
+; every data value is a param or a lane param, default 0, filled per run; no data is in this file
+system opart_srp
+format fp64
+round  rne
+state  o0, o1, o2, o3
+lane param x = 0, y = 0, z = 0, is0 = 0, is1 = 0, is2 = 0, cram = 0, rsun = 0
+lane param rearth = 0, pi = 0, au = 0, psun = 0
+let r2 = x * x + y * y + z * z
+let rn = sqrt(r2)
+let sp_d0 = x - is0
+let sp_d1 = y - is1
+let sp_d2 = z - is2
+let sp_dd = sp_d0 * sp_d0 + sp_d1 * sp_d1 + sp_d2 * sp_d2
+let sp_dn = sqrt(sp_dd)
+let sp_sa = rsun / sp_dn
+let sp_sb = rearth / rn
+let sp_rd = x * sp_d0 + y * sp_d1 + z * sp_d2
+let sp_t0 = rn * sp_dn
+let sp_c0 = sp_rd / sp_t0
+let sp_ccl = select(sp_c0 < -1, -1, sp_c0)
+let sp_cch = select(1 < sp_ccl, 1, sp_ccl)
+let sp_a = asin(sp_sa)
+let sp_b = asin(sp_sb)
+let sp_c = acos(sp_cch)
+let sp_full = sp_a + sp_b <= sp_c
+let sp_umb = sp_c <= sp_b - sp_a
+let sp_ann = sp_c <= sp_a - sp_b
+let sp_a2 = sp_a * sp_a
+let sp_b2 = sp_b * sp_b
+let sp_nua = 1 - sp_b2 / sp_a2
+let sp_x = (sp_c * sp_c + sp_a2 - sp_b2) / (sp_c + sp_c)
+let sp_y2 = sp_a2 - sp_x * sp_x
+let sp_y2c = select(sp_y2 < 0, 0, sp_y2)
+let sp_y = sqrt(sp_y2c)
+let sp_ca0 = sp_x / sp_a
+let sp_cal = select(sp_ca0 < -1, -1, sp_ca0)
+let sp_cah = select(1 < sp_cal, 1, sp_cal)
+let sp_cb0 = (sp_c - sp_x) / sp_b
+let sp_cbl = select(sp_cb0 < -1, -1, sp_cb0)
+let sp_cbh = select(1 < sp_cbl, 1, sp_cbl)
+let sp_ta = acos(sp_cah)
+let sp_tb = acos(sp_cbh)
+let sp_ov = sp_a2 * sp_ta + sp_b2 * sp_tb - sp_c * sp_y
+let sp_nup = 1 - sp_ov / (pi * sp_a2)
+let sp_nu1 = select(sp_ann, sp_nua, sp_nup)
+let sp_nu2 = select(sp_umb, 0, sp_nu1)
+let sp_nu = select(sp_full, 1, sp_nu2)
+let sp_au = au / sp_dn
+let sp_k0 = psun * cram
+let sp_k1 = sp_k0 * (sp_au * sp_au)
+let sp_k2 = sp_k1 * sp_nu
+let sp_k = sp_k2 / sp_dn
+let srx = sp_k * sp_d0
+let sry = sp_k * sp_d1
+let srz = sp_k * sp_d2
+next o0 = srx
+next o1 = sry
+next o2 = srz
+next o3 = sp_nu
+step   map

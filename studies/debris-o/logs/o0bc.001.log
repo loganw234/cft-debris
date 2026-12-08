@@ -1,0 +1,71 @@
+# o0bc.001.log, written by o_probe.py (SHA-256 e27337702f15d8cd5aa5ff9982b2536710a8cee5082900c323ec51ddb6218755)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with o_compile.py (SHA-256 970102824f9a6ef8c4a55cdce12d981d2ac603e74056e77302988c3b80bc675a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-12-07 07:00:31 -0700 local (2026-12-07 14:00:31 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   O0 (b) and (c), a measurement with no pass condition (the plan's "The design" section 3, draft 6). Every
+#   program carries radiation pressure with the conical shadow and M1's 28 bands; the frame as polynomials of degrees 7
+#   and 3; 40 steps a segment. Each compile is one process (tests/o_compile.py), capped in CPU-s by cycles; its outcome is
+#   compiled (with its manifest's counts), refused (by cftc's name) or not determined at its cap, one row in
+#   studies/debris-o/compiles.tsv. Layouts: LF = bank:bands,scal,srpc;lane:grav,de,frame; L1 = bank:grav,bands,scal,srpc;lane:de,frame; L2 = bank:grav,scal,srpc;lane:bands,de,frame.
+#   (b) sw:2048, binary64, layout LF (the field as lane params, the bands in the bank, as (a)):
+#       the anchor, degree 8, capped at 600 CPU-s; if it is refused or not determined, (b) stops there;
+#       then a bisection between L = 8 and U = 20, each compile capped at 1,800 CPU-s: the degree (L + U) // 2;
+#       compiled raises L to it, refused or not determined lowers U to it; it stops when U = L + 1, after 4 compiles,
+#       or when (a) has compiled (its row in compiles.tsv says compiled) before the next compile starts.
+#   (c) sw:512, the field in the bank, binary256 first, each compile capped at 600 CPU-s:
+#       degrees 7 and 8 in L1, then in L2;
+#       if degree 8 compiles in a layout, degree 9 in it, then 10, while each compiles: at most 2 compiles more in all.
+#       Where both layouts compile degree 8, the 2 go to degree 9 in L1 and in L2, L1 first (DEBRIS-O's reading of
+#       "at most 2 compiles more", the plan's cost table counting 6 at binary256 in all);
+#       then the highest degree compiled at binary256, at binary64, binary128 and binary32, in its layout; if L1 and L2
+#       reach the same degree, L1 (the plan's section 4: S takes L1).
+#   Recorded per compile: source and image SHA-256, cftc's command, CPU-s by cycles and by GetProcessTimes, wall time,
+#   instructions (per step: alu, loads, stores; routine calls), bank (params + consts + routine words), scratch (state +
+#   lane params + spills), depth and features.
+07:00:31 start o0b-d8-LF-fp64-sw2048: degree 8, layout LF, fp64, sw:2048, cap 600 CPU-s; source program-d8-LF.cftl (94 params, 486 lane params), sha256 cd7c1d4aea8498b1f16c81b6a5864a73df94de2a20307d600532486bbb1345ef
+07:00:31 start o0c-d7-L1-fp256-sw512: degree 7, layout L1, fp256, sw:512, cap 600 CPU-s; source program-d7-L1.cftl (316 params, 204 lane params), sha256 7b45caba9cdf3837f61d4adf9fac0a7d883a96c39c9488e520ecad47c65b9d47
+07:01:33 end o0c-d7-L1-fp256-sw512 (exit 0): o0c-d7-L1-fp256-sw512: compiled; image 75f67938fd5df0bc7ea67be706376996f8bf0869cc473e4ea1e74a84eb4ae2f8; 31675 instructions, bank 497 (316 params + 8 consts + 173 words), scratch 372 (7 state + 204 lane + 161 spills), depth 512; 51.2 CPU-s by cycles, 60.8 s wall
+(c) degree 7 L1 at binary256: compiled
+07:01:33 start o0c-d8-L1-fp256-sw512: degree 8, layout L1, fp256, sw:512, cap 600 CPU-s; source program-d8-L1.cftl (376 params, 204 lane params), sha256 d0629af199ceab4707cd1eca36f755ea2bc23b8682aa8d0632ab507dbed4bb41
+07:01:35 end o0c-d8-L1-fp256-sw512 (exit 3): o0c-d8-L1-fp256-sw512: refused bank-capacity: cftc: refused bank-capacity: <repo>/studies/debris-o/systems/program-d8-L1.cftl: 376 params, 8 constants and 172 words of the routines the compiler inlines for div, sqrt, exp, asin and acos come to 556: the bank holds 512 on every device; image -; - instructions, bank - (- params + - consts + - words), scratch - (- state + - lane + - spills), depth -; 1.8 CPU-s by cycles, 2.2 s wall
+(c) degree 8 L1 at binary256: refused
+07:01:35 start o0c-d7-L2-fp256-sw512: degree 7, layout L2, fp256, sw:512, cap 600 CPU-s; source program-d7-L2.cftl (232 params, 288 lane params), sha256 7886516a9b21ad19197bb77772c1ae32e615f5b5943692d36662eb2258e0fe5f
+07:02:22 end o0b-d8-LF-fp64-sw2048 (exit 0): o0b-d8-LF-fp64-sw2048: compiled; image ae7bd29731944449490bad386c98f223ea1af6234c593d657467112ecf4d65eb; 31987 instructions, bank 231 (94 params + 8 consts + 129 words), scratch 677 (7 state + 486 lane + 184 spills), depth 2048; 92.8 CPU-s by cycles, 109.6 s wall
+(b) anchor, degree 8: compiled
+07:02:22 start o0b-d14-LF-fp64-sw2048: degree 14, layout LF, fp64, sw:2048, cap 1800 CPU-s; source program-d14-LF.cftl (94 params, 993 lane params), sha256 35847f1e3e1b907c4e24a3533ad6e9705716b5bb6508f9fde11ea5933c68dcf6
+07:02:39 end o0c-d7-L2-fp256-sw512 (exit 0): o0c-d7-L2-fp256-sw512: compiled; image f147189a563db98976d597136335b191fbc079ca730b5155045d9b21a58aa797; 32126 instructions, bank 413 (232 params + 8 consts + 173 words), scratch 456 (7 state + 288 lane + 161 spills), depth 512; 51.8 CPU-s by cycles, 62.8 s wall
+(c) degree 7 L2 at binary256: compiled
+07:02:39 start o0c-d8-L2-fp256-sw512: degree 8, layout L2, fp256, sw:512, cap 600 CPU-s; source program-d8-L2.cftl (292 params, 288 lane params), sha256 c0afd70f4e401f5e7211e846d3cf9198437cd5b34e5118844727b6ccfe31f0ab
+07:04:24 end o0c-d8-L2-fp256-sw512 (exit 0): o0c-d8-L2-fp256-sw512: compiled; image 98576670c1f7a05c8796480a2c95fe6b722c6475a87d4985007688b39edf8178; 31808 instructions, bank 474 (292 params + 8 consts + 174 words), scratch 478 (7 state + 288 lane + 183 spills), depth 512; 86.8 CPU-s by cycles, 104.7 s wall
+(c) degree 8 L2 at binary256: compiled
+07:04:24 start o0c-d9-L2-fp256-sw512: degree 9, layout L2, fp256, sw:512, cap 600 CPU-s; source program-d9-L2.cftl (359 params, 288 lane params), sha256 4e3872ff662cde3ed5c9f9c1f6631ac4c86f2bb74aeff52b2c0571be707857f3
+07:04:26 end o0c-d9-L2-fp256-sw512 (exit 3): o0c-d9-L2-fp256-sw512: refused bank-capacity: cftc: refused bank-capacity: studies/debris-o/systems/program-d9-L2.cftl: 359 params, 8 constants and 172 words of the routines the compiler inlines for div, sqrt, exp, asin and acos come to 539: the bank holds 512 on every device; image -; - instructions, bank - (- params + - consts + - words), scratch - (- state + - lane + - spills), depth -; 1.8 CPU-s by cycles, 1.9 s wall
+(c) degree 9 L2 at binary256: refused
+(c) highest at binary256: L1 7, L2 8 (1 compiles past degree 8)
+(c) S: degree 8, layout L2
+07:04:26 start o0c-d8-L2-fp64-sw512: degree 8, layout L2, fp64, sw:512, cap 600 CPU-s; source program-d8-L2.cftl (292 params, 288 lane params), sha256 c0afd70f4e401f5e7211e846d3cf9198437cd5b34e5118844727b6ccfe31f0ab
+07:05:29 end o0c-d8-L2-fp64-sw512 (exit 0): o0c-d8-L2-fp64-sw512: compiled; image 8bdf98454a9b58811d7b6e82b254615b38c48b6c281b58c170e132ac403128b3; 32258 instructions, bank 428 (292 params + 8 consts + 128 words), scratch 478 (7 state + 288 lane + 183 spills), depth 512; 56.2 CPU-s by cycles, 62.9 s wall
+(c) S at fp64: compiled
+07:05:29 start o0c-d8-L2-fp128-sw512: degree 8, layout L2, fp128, sw:512, cap 600 CPU-s; source program-d8-L2.cftl (292 params, 288 lane params), sha256 c0afd70f4e401f5e7211e846d3cf9198437cd5b34e5118844727b6ccfe31f0ab
+07:07:15 end o0c-d8-L2-fp128-sw512 (exit 0): o0c-d8-L2-fp128-sw512: compiled; image 324f6d7f785eb868f7289ff5b2fa3a3cc5c34571af814decded691666d97e0ea; 31126 instructions, bank 446 (292 params + 8 consts + 146 words), scratch 478 (7 state + 288 lane + 183 spills), depth 512; 85.4 CPU-s by cycles, 105.2 s wall
+(c) S at fp128: compiled
+07:07:15 start o0c-d8-L2-fp32-sw512: degree 8, layout L2, fp32, sw:512, cap 600 CPU-s; source program-d8-L2.cftl (292 params, 288 lane params), sha256 c0afd70f4e401f5e7211e846d3cf9198437cd5b34e5118844727b6ccfe31f0ab
+07:12:05 end o0c-d8-L2-fp32-sw512 (exit 0): o0c-d8-L2-fp32-sw512: compiled; image 3e835dfa09e86d10b7c4043949c39fd7074103fee037166eff830159111c2873; 32130 instructions, bank 447 (292 params + 8 consts + 147 words), scratch 493 (7 state + 288 lane + 198 spills), depth 512; 229.3 CPU-s by cycles, 289.6 s wall
+(c) S at fp32: compiled
+07:36:44 end o0b-d14-LF-fp64-sw2048 (exit 9): NOT DETERMINED: o0b-d14-LF-fp64-sw2048 at 1800.4 CPU-s by cycles, 2061.6 s wall
+(b) bisection 1: degree 14 not determined; L = 8, U = 14
+07:36:44 start o0b-d11-LF-fp64-sw2048: degree 11, layout LF, fp64, sw:2048, cap 1800 CPU-s; source program-d11-LF.cftl (94 params, 708 lane params), sha256 0cbaad16551ac8612d1840948678eb9c1a92455d32479892f7fd40533c067c5a
+07:45:59 end o0b-d11-LF-fp64-sw2048 (exit 0): o0b-d11-LF-fp64-sw2048: compiled; image 9a73bd3f4ba9ffae04c85fd96ad2dbc0cca20e10aac8b88ed309100c72e9c09c; 32228 instructions, bank 236 (94 params + 8 consts + 134 words), scratch 962 (7 state + 708 lane + 247 spills), depth 2048; 451.3 CPU-s by cycles, 554.6 s wall
+(b) bisection 2: degree 11 compiled; L = 11, U = 14
+07:45:59 start o0b-d12-LF-fp64-sw2048: degree 12, layout LF, fp64, sw:2048, cap 1800 CPU-s; source program-d12-LF.cftl (94 params, 796 lane params), sha256 c3694ed55782da4dadedeb36e7dcd092af5647bba65e57bfcd8d3969d19cdb1c
+08:08:53 end o0b-d12-LF-fp64-sw2048 (exit 0): o0b-d12-LF-fp64-sw2048: compiled; image c5a35f4524a793474778affcfeb06aa2974eabfcd901fa8aa424cf2c21095b15; 32255 instructions, bank 239 (94 params + 8 consts + 137 words), scratch 1075 (7 state + 796 lane + 272 spills), depth 2048; 879.3 CPU-s by cycles, 1373.2 s wall
+(b) bisection 3: degree 12 compiled; L = 12, U = 14
+08:08:53 start o0b-d13-LF-fp64-sw2048: degree 13, layout LF, fp64, sw:2048, cap 1800 CPU-s; source program-d13-LF.cftl (94 params, 891 lane params), sha256 d441600f625936b06d566568a060f6d5a2f6bdb71d6464be4364c235374681a8
+08:57:54 end o0b-d13-LF-fp64-sw2048 (exit 9): NOT DETERMINED: o0b-d13-LF-fp64-sw2048 at 1800.7 CPU-s by cycles, 2939.7 s wall
+(b) bisection 4: degree 13 not determined; L = 12, U = 13
+(b) result: the highest degree compiled at sw:2048 is 12 (U = 13, after 4 bisection compiles)
+O0 (b), (c): {'c': (8, 'L2'), 'b': 12}
+# 0 checks, 0 failed; ended 2026-12-07 08:57:54 -0700 local

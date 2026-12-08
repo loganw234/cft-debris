@@ -1,0 +1,145 @@
+# o3.001.log, written by o_harness.py (SHA-256 ddbf7024d4e9bcd1843ffb99b1dd99655b1dc8c848c0587f7aa1ad3972518ebb)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with o_compile.py (SHA-256 310322c6175dcc0f2afc68566ceeea5358b07001ecc671fd025438529f1d58de)
+# started 2026-12-07 09:59:02 -0700 local (2026-12-07 16:59:02 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   O3 (a) to (f): DEBRIS-I's I2, part by part against M1's kernels (src/ at commit 1646c96, tests/o_m1i.c kern; M1's
+#   model switches: central, degrees 2..N, the Sun, the Moon, drag through 28 bands, frame = 1 with DEBRIS-H's table), with
+#   grav (b) at each program's degree N and the other parts once; M1's native64 with --cr (libcft's transcendentals, the
+#   plan's section 7).
+#   Inputs (I2's, fixed in this script, PRNG seed I2_SEED): 936 lanes by DEBRIS-E's E1 recipes and the test seed's 64, for
+#   (a), (b), (c) and (f); (d) 1,000 stage times: 500 in [B - 2 d, B), 499 in (B, B + 2 d], and B = 2026-11-20 00:00 TDB
+#   itself, where the Moon's sub-interval changes and M1 takes the later one; (e) every stage time of the desktop's O4 runs
+#   (2 one-hour blocks from DEBRIS-H's T_s) and 100 one-hour blocks drawn across the frame table's window, 10 stage times
+#   each, each block its own run's fit. Each part by its part system on the executor (one segment) at binary64, binary128
+#   and binary256, and by M1's kernel at cft64, cft128 and cft256, with native64 --cr beside.
+#   Criteria, (a) to (d) and (f): at binary256, |program - M1| <= 2^-200 x the component's largest |M1| over the inputs; at
+#   binary128 the same with 2^-80. At binary64: a measurement in ulps of M1's value (median and largest), against cft64 and
+#   against native64 --cr.
+#   Criterion (e) at binary256: every element of M within 1e-12 of M1's frame_at, and Omega within 1e-14 rad/s, at every
+#   stage time listed. (At binary64 and binary128 the same differences are reported.)
+#   Controls, each at binary256 unless named, each on the stated lanes, each of which must FAIL the criterion of its part:
+#    C5 c2_2 (C22) scaled by (1 + 2^-100) fails (b) (first 100 lanes), at each program's degree;
+#    C6 gm scaled by (1 + 2^-100) fails (a) (first 100 lanes);
+#    C7 gmm (the Moon's GM) scaled by (1 + 2^-100) fails (c) (first 100 lanes);
+#    C8 each lane's largest Moon coefficient scaled by (1 + 2^-100) fails (d) (first 100 lanes);
+#    C9 rho0 of the band holding the most (f) inputs (at least 10, asserted) scaled by (1 + 2^-100) fails (f) on that
+#       band's inputs;
+#    C10 every C and S taken through binary64 (and P1, PZ0 from them) fails (b) at binary256 and at binary128 (first 100),
+#       at each program's degree;
+#    C11 the frame's block of the hour after fails (e) (the lanes of the first 10 of the 100 drawn blocks, in the order
+#       drawn).
+#    Before the data, each plant's movement is estimated from the inputs' ranges and the constants, and the script asserts
+#    that it exceeds its tolerance by at least 2^20 (I2's i2_margins, as corrected after DEBRIS-I's i2.001.log).
+inputs: SHA-256 0dc5d7094fd7d361966a1e916cab374ed61fd5f5dac7241ad8ea6d8a5567082d (all parts' lanes, as text); Omega for (f) M1's at T_s 2764800 (binary64), its three encodings' SHA-256 cf7b9b0ee1b04182dd9c696f5bbc7f23777639d9ad5c83f92ab29e8075d2bfa7 (an Earth-orientation value: never in a repository log)
+C10's basis: C20's relative binary64 rounding error 3.386e-17 (exact, from the .gfc's string); C20's term at 8,000 km 6.429e-03 m/s^2
+PASS margin C10b128: estimated movement 2.177e-19 against tolerance 1.229e-26 (ratio 1.77e+07)
+PASS margin C10b256: estimated movement 2.177e-19 against tolerance 9.247e-63 (ratio 2.35e+43)
+PASS margin C11: estimated movement 1.000e-03 against tolerance 1.000e-12 (ratio 1.00e+09)
+PASS margin C5: estimated movement 2.249e-35 against tolerance 9.247e-63 (ratio 2.43e+27)
+PASS margin C6: estimated movement 4.913e-30 against tolerance 5.694e-60 (ratio 8.63e+29)
+PASS margin C7: estimated movement 3.786e-37 against tolerance 1.082e-66 (ratio 3.50e+29)
+PASS margin C8: estimated movement 7.889e-24 against tolerance 9.459e-50 (ratio 8.34e+25)
+PASS margin C9: estimated movement 2.319e-40 against tolerance 3.276e-54 (ratio 7.08e+13)
+image part-central-d8-fp64: reused (manifest names source 7a4b607a6526f28fa34b49136703e21658819e34685ca05b58c48ad5d296507a); image fc0375f91d7eade7a22336ef1fb6833fb1d019955a24c9b7cf6003367cc8f0a6
+part central fp64: source studies/debris-o/systems/part-central-d8.cftl sha256 7a4b607a6526f28fa34b49136703e21658819e34685ca05b58c48ad5d296507a; image sha256 fc0375f91d7eade7a22336ef1fb6833fb1d019955a24c9b7cf6003367cc8f0a6; 4 lane params, 3 outputs
+(a) central d8: program fp64 image fc0375f91d7eade7a22336ef1fb6833fb1d019955a24c9b7cf6003367cc8f0a6 depth 512, 1000 lanes, marks 0; M1 cft64 (model central 1 nmin 2 nmax 8 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs a12d49358602561f83db1a9052d12a6dda8a0fca3515f728c3437e44b7e6d465, outputs 5878c2048a12c4faad48b88f447556203bbb4b921bffbfd08788d6654aff290c
+  (a) central d8 binary64: against cft64, ulps median 0 largest 0 (0 of 3000 differ); against native64 --cr, median 0 largest 0 (0 differ)
+image part-central-d8-fp128: reused (manifest names source 7a4b607a6526f28fa34b49136703e21658819e34685ca05b58c48ad5d296507a); image 8a067690118a770ec6a4734ba08ca83dfc5cb52974150b1de08e64ebd2eb8528
+part central fp128: source studies/debris-o/systems/part-central-d8.cftl sha256 7a4b607a6526f28fa34b49136703e21658819e34685ca05b58c48ad5d296507a; image sha256 8a067690118a770ec6a4734ba08ca83dfc5cb52974150b1de08e64ebd2eb8528; 4 lane params, 3 outputs
+(a) central d8: program fp128 image 8a067690118a770ec6a4734ba08ca83dfc5cb52974150b1de08e64ebd2eb8528 depth 512, 1000 lanes, marks 0; M1 cft128 (model central 1 nmin 2 nmax 8 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs a12d49358602561f83db1a9052d12a6dda8a0fca3515f728c3437e44b7e6d465, outputs 6f394c8398160aabbab3e6ad303755b7e6d0c303be54663f392d30889113af51
+PASS O3 (a) central d8 fp128: |program - M1| <= 2^-80 of each component's largest |M1|; largest share 0, values differing 0 of 3000
+image part-central-d8-fp256: reused (manifest names source 7a4b607a6526f28fa34b49136703e21658819e34685ca05b58c48ad5d296507a); image a7aca97e112f4d3f3a7dcbfac0ee6f3bca0ba275dce1e96276ce8c6a4010d52b
+part central fp256: source studies/debris-o/systems/part-central-d8.cftl sha256 7a4b607a6526f28fa34b49136703e21658819e34685ca05b58c48ad5d296507a; image sha256 a7aca97e112f4d3f3a7dcbfac0ee6f3bca0ba275dce1e96276ce8c6a4010d52b; 4 lane params, 3 outputs
+(a) central d8: program fp256 image a7aca97e112f4d3f3a7dcbfac0ee6f3bca0ba275dce1e96276ce8c6a4010d52b depth 512, 1000 lanes, marks 0; M1 cft256 (model central 1 nmin 2 nmax 8 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs a12d49358602561f83db1a9052d12a6dda8a0fca3515f728c3437e44b7e6d465, outputs 4e38848908d33b0b650689431a69769ee5dcff8ecb99de100e45c82058faf608
+PASS O3 (a) central d8 fp256: |program - M1| <= 2^-200 of each component's largest |M1|; largest share 0, values differing 0 of 3000
+image part-grav-d8-fp64: reused (manifest names source c0f1f3c3779d0f2fa66cb68fcb993c830eb2084dfaee7816b952b0699eca4581); image 9d35296a727cc5302437ef1a6dfd92bd8790d33f9a7192c6f641bd7ab039bd1c
+part grav fp64: source studies/debris-o/systems/part-grav-d8.cftl sha256 c0f1f3c3779d0f2fa66cb68fcb993c830eb2084dfaee7816b952b0699eca4581; image sha256 9d35296a727cc5302437ef1a6dfd92bd8790d33f9a7192c6f641bd7ab039bd1c; 285 lane params, 3 outputs
+(b) grav d8: program fp64 image 9d35296a727cc5302437ef1a6dfd92bd8790d33f9a7192c6f641bd7ab039bd1c depth 512, 1000 lanes, marks 0; M1 cft64 (model central 1 nmin 2 nmax 8 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs 4d73fb015f9a1028da86b3c140e8d9ad7fc3570496caa746814c951f90f9bf74, outputs a8f3a05e0edf898dc011897bcc45862ee9f994bb8ce0f9d9769d4afb9b18201a
+  (b) grav d8 binary64: against cft64, ulps median 0 largest 0 (0 of 3000 differ); against native64 --cr, median 0 largest 0 (0 differ)
+image part-grav-d8-fp128: reused (manifest names source c0f1f3c3779d0f2fa66cb68fcb993c830eb2084dfaee7816b952b0699eca4581); image 98d7c96154e0e116b4ed6fcc05e03e9a580ef8797c50ddefb3bd15e1733125f4
+part grav fp128: source studies/debris-o/systems/part-grav-d8.cftl sha256 c0f1f3c3779d0f2fa66cb68fcb993c830eb2084dfaee7816b952b0699eca4581; image sha256 98d7c96154e0e116b4ed6fcc05e03e9a580ef8797c50ddefb3bd15e1733125f4; 285 lane params, 3 outputs
+(b) grav d8: program fp128 image 98d7c96154e0e116b4ed6fcc05e03e9a580ef8797c50ddefb3bd15e1733125f4 depth 512, 1000 lanes, marks 0; M1 cft128 (model central 1 nmin 2 nmax 8 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs 4d73fb015f9a1028da86b3c140e8d9ad7fc3570496caa746814c951f90f9bf74, outputs c86e69b3b169460111adae217f51158c9e543f72121902981421b375f3115d7f
+PASS O3 (b) grav d8 fp128: |program - M1| <= 2^-80 of each component's largest |M1|; largest share 0, values differing 0 of 3000
+image part-grav-d8-fp256: reused (manifest names source c0f1f3c3779d0f2fa66cb68fcb993c830eb2084dfaee7816b952b0699eca4581); image 6f7314baa2e789a4d5b3a7b03baaa99ace19aa9454b75bd4526e6f598ad96b2f
+part grav fp256: source studies/debris-o/systems/part-grav-d8.cftl sha256 c0f1f3c3779d0f2fa66cb68fcb993c830eb2084dfaee7816b952b0699eca4581; image sha256 6f7314baa2e789a4d5b3a7b03baaa99ace19aa9454b75bd4526e6f598ad96b2f; 285 lane params, 3 outputs
+(b) grav d8: program fp256 image 6f7314baa2e789a4d5b3a7b03baaa99ace19aa9454b75bd4526e6f598ad96b2f depth 512, 1000 lanes, marks 0; M1 cft256 (model central 1 nmin 2 nmax 8 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs 4d73fb015f9a1028da86b3c140e8d9ad7fc3570496caa746814c951f90f9bf74, outputs 199e1c4cfa0f8e3ad1dd3faa20cb2247a9d52ec20775973cffcf7b460f10bbd4
+PASS O3 (b) grav d8 fp256: |program - M1| <= 2^-200 of each component's largest |M1|; largest share 0, values differing 0 of 3000
+image part-grav-d12-fp64: reused (manifest names source 084f4210543f0362bd00944516adece56747417cfda352653f052df12f1fd101); image 8378f21bccce0caecb8036f14fad39aa5bfa8df5095a4fd14d142c13bd1a3e8c
+part grav fp64: source studies/debris-o/systems/part-grav-d12.cftl sha256 084f4210543f0362bd00944516adece56747417cfda352653f052df12f1fd101; image sha256 8378f21bccce0caecb8036f14fad39aa5bfa8df5095a4fd14d142c13bd1a3e8c; 595 lane params, 3 outputs
+(b) grav d12: program fp64 image 8378f21bccce0caecb8036f14fad39aa5bfa8df5095a4fd14d142c13bd1a3e8c depth 2048, 1000 lanes, marks 0; M1 cft64 (model central 1 nmin 2 nmax 12 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs 4d73fb015f9a1028da86b3c140e8d9ad7fc3570496caa746814c951f90f9bf74, outputs e4e3aee80df91818367c40d93e26cb85c2bcf14fd2de53313d9b8fae1e60e877
+  (b) grav d12 binary64: against cft64, ulps median 0 largest 0 (0 of 3000 differ); against native64 --cr, median 0 largest 0 (0 differ)
+image part-grav-d12-fp128: reused (manifest names source 084f4210543f0362bd00944516adece56747417cfda352653f052df12f1fd101); image 3c8d3df72be44f9380974015e51db9c8abc590f75c9442e02dd7532ba5b938d7
+part grav fp128: source studies/debris-o/systems/part-grav-d12.cftl sha256 084f4210543f0362bd00944516adece56747417cfda352653f052df12f1fd101; image sha256 3c8d3df72be44f9380974015e51db9c8abc590f75c9442e02dd7532ba5b938d7; 595 lane params, 3 outputs
+(b) grav d12: program fp128 image 3c8d3df72be44f9380974015e51db9c8abc590f75c9442e02dd7532ba5b938d7 depth 2048, 1000 lanes, marks 0; M1 cft128 (model central 1 nmin 2 nmax 12 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs 4d73fb015f9a1028da86b3c140e8d9ad7fc3570496caa746814c951f90f9bf74, outputs 17df8955174324e74284258419d7d1be3aeacf8bc8bed620a8c1cced2751f713
+PASS O3 (b) grav d12 fp128: |program - M1| <= 2^-80 of each component's largest |M1|; largest share 0, values differing 0 of 3000
+image part-grav-d12-fp256: reused (manifest names source 084f4210543f0362bd00944516adece56747417cfda352653f052df12f1fd101); image c23526df46341c0136bd346b4b7054a5b2d020dde3054a6ff92fd3817380b17e
+part grav fp256: source studies/debris-o/systems/part-grav-d12.cftl sha256 084f4210543f0362bd00944516adece56747417cfda352653f052df12f1fd101; image sha256 c23526df46341c0136bd346b4b7054a5b2d020dde3054a6ff92fd3817380b17e; 595 lane params, 3 outputs
+(b) grav d12: program fp256 image c23526df46341c0136bd346b4b7054a5b2d020dde3054a6ff92fd3817380b17e depth 2048, 1000 lanes, marks 0; M1 cft256 (model central 1 nmin 2 nmax 12 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs 4d73fb015f9a1028da86b3c140e8d9ad7fc3570496caa746814c951f90f9bf74, outputs ac1c3a283b17687bcd955d17601bbfe2ddad72adc2f34f208be48c59a07b3fd6
+PASS O3 (b) grav d12 fp256: |program - M1| <= 2^-200 of each component's largest |M1|; largest share 0, values differing 0 of 3000
+image part-tides-d8-fp64: reused (manifest names source 182c21b82dc160c5f4373efa4693254324a3bdbd228b439ac729ebec425e5ae8); image 5dbbed8a52bee608d8b5b4c6fda1765cca58e1aa9cc7a7cd53abc02a0c72a0ba
+part tides fp64: source studies/debris-o/systems/part-tides-d8.cftl sha256 182c21b82dc160c5f4373efa4693254324a3bdbd228b439ac729ebec425e5ae8; image sha256 5dbbed8a52bee608d8b5b4c6fda1765cca58e1aa9cc7a7cd53abc02a0c72a0ba; 11 lane params, 6 outputs
+(c) tides d8: program fp64 image 5dbbed8a52bee608d8b5b4c6fda1765cca58e1aa9cc7a7cd53abc02a0c72a0ba depth 512, 1000 lanes, marks 0; M1 cft64 (model central 1 nmin 2 nmax 8 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs c444f104d1b2d36c9e9b808af94c23060c4284efc8bec18f565d3807e2af0e4e, outputs 2ab9319a89af9cb22f066a725d7b35d2d289b38ef03dbfb4893ed7567c146767
+  (c) tides d8 binary64: against cft64, ulps median 0 largest 0 (0 of 6000 differ); against native64 --cr, median 0 largest 0 (0 differ)
+image part-tides-d8-fp128: reused (manifest names source 182c21b82dc160c5f4373efa4693254324a3bdbd228b439ac729ebec425e5ae8); image 94b308134e306bc098030110a0086b0b52be37d4076c6fcde8aea6cb6bd075f8
+part tides fp128: source studies/debris-o/systems/part-tides-d8.cftl sha256 182c21b82dc160c5f4373efa4693254324a3bdbd228b439ac729ebec425e5ae8; image sha256 94b308134e306bc098030110a0086b0b52be37d4076c6fcde8aea6cb6bd075f8; 11 lane params, 6 outputs
+(c) tides d8: program fp128 image 94b308134e306bc098030110a0086b0b52be37d4076c6fcde8aea6cb6bd075f8 depth 512, 1000 lanes, marks 0; M1 cft128 (model central 1 nmin 2 nmax 8 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs c444f104d1b2d36c9e9b808af94c23060c4284efc8bec18f565d3807e2af0e4e, outputs a78b5dba933889558fd667740fbb92a8a03f1d433041c357bb7fd88e4b91f58e
+PASS O3 (c) tides d8 fp128: |program - M1| <= 2^-80 of each component's largest |M1|; largest share 0, values differing 0 of 6000
+image part-tides-d8-fp256: reused (manifest names source 182c21b82dc160c5f4373efa4693254324a3bdbd228b439ac729ebec425e5ae8); image a4ebbfb786d3cd418f1eb56dccd4e6ca92b30f4bf9cd9d0a8ddd5e40fc4c315c
+part tides fp256: source studies/debris-o/systems/part-tides-d8.cftl sha256 182c21b82dc160c5f4373efa4693254324a3bdbd228b439ac729ebec425e5ae8; image sha256 a4ebbfb786d3cd418f1eb56dccd4e6ca92b30f4bf9cd9d0a8ddd5e40fc4c315c; 11 lane params, 6 outputs
+(c) tides d8: program fp256 image a4ebbfb786d3cd418f1eb56dccd4e6ca92b30f4bf9cd9d0a8ddd5e40fc4c315c depth 512, 1000 lanes, marks 0; M1 cft256 (model central 1 nmin 2 nmax 8 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs c444f104d1b2d36c9e9b808af94c23060c4284efc8bec18f565d3807e2af0e4e, outputs 5774a6d916c05ab2b8809588cbb7493c24bf8dd7690ead5959fa50bb462d0e75
+PASS O3 (c) tides d8 fp256: |program - M1| <= 2^-200 of each component's largest |M1|; largest share 0, values differing 0 of 6000
+image part-bodies-d8-fp64: reused (manifest names source 2c68238cdeed596c740b1754c8a71ba01a198cc3233a16507af5713205dbed36); image 390d8a297f74f7172774bee3cc831c04dee70757a231ed9e5ea8e937a01984b0
+part bodies fp64: source studies/debris-o/systems/part-bodies-d8.cftl sha256 2c68238cdeed596c740b1754c8a71ba01a198cc3233a16507af5713205dbed36; image sha256 390d8a297f74f7172774bee3cc831c04dee70757a231ed9e5ea8e937a01984b0; 120 lane params, 6 outputs
+(d) bodies d8: program fp64 image 390d8a297f74f7172774bee3cc831c04dee70757a231ed9e5ea8e937a01984b0 depth 512, 1000 lanes, marks 0; M1 cft64 (model central 1 nmin 2 nmax 8 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs cdc49b887eeabc909e0dd9dc5729754d46b923c4b822414c21e435f9d45584f1, outputs 36202239e20b666fe42998cd179823be4cfff93de1fb3061f2e971339b054494
+  (d) bodies d8 binary64: against cft64, ulps median 0 largest 0 (0 of 6000 differ); against native64 --cr, median 0 largest 0 (0 differ)
+image part-bodies-d8-fp128: reused (manifest names source 2c68238cdeed596c740b1754c8a71ba01a198cc3233a16507af5713205dbed36); image 1383a17c1651734d76a29263eced3fe98da396bfb310d7ad7b4d09a2ab274dd7
+part bodies fp128: source studies/debris-o/systems/part-bodies-d8.cftl sha256 2c68238cdeed596c740b1754c8a71ba01a198cc3233a16507af5713205dbed36; image sha256 1383a17c1651734d76a29263eced3fe98da396bfb310d7ad7b4d09a2ab274dd7; 120 lane params, 6 outputs
+(d) bodies d8: program fp128 image 1383a17c1651734d76a29263eced3fe98da396bfb310d7ad7b4d09a2ab274dd7 depth 512, 1000 lanes, marks 0; M1 cft128 (model central 1 nmin 2 nmax 8 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs cdc49b887eeabc909e0dd9dc5729754d46b923c4b822414c21e435f9d45584f1, outputs a59ae5be6666dbd2b08f111e8607294f7254ab0c54c6078763ef6319edcbb657
+PASS O3 (d) bodies d8 fp128: |program - M1| <= 2^-80 of each component's largest |M1|; largest share 0, values differing 0 of 6000
+image part-bodies-d8-fp256: reused (manifest names source 2c68238cdeed596c740b1754c8a71ba01a198cc3233a16507af5713205dbed36); image b717fd239faecf1822ef5b99071614b99e0e8dd52d4bc99b33f922ccd661251c
+part bodies fp256: source studies/debris-o/systems/part-bodies-d8.cftl sha256 2c68238cdeed596c740b1754c8a71ba01a198cc3233a16507af5713205dbed36; image sha256 b717fd239faecf1822ef5b99071614b99e0e8dd52d4bc99b33f922ccd661251c; 120 lane params, 6 outputs
+(d) bodies d8: program fp256 image b717fd239faecf1822ef5b99071614b99e0e8dd52d4bc99b33f922ccd661251c depth 512, 1000 lanes, marks 0; M1 cft256 (model central 1 nmin 2 nmax 8 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs cdc49b887eeabc909e0dd9dc5729754d46b923c4b822414c21e435f9d45584f1, outputs 1d9414cc2f89c8dce134e13d59ba7c0ca796d886ff79456f25d0bd6aaee50c49
+PASS O3 (d) bodies d8 fp256: |program - M1| <= 2^-200 of each component's largest |M1|; largest share 0, values differing 0 of 6000
+image part-frame-d8-fp64: reused (manifest names source 5075a64dcdc6935d0f4e3e820762eefdfe892a097b0d9165fa4bbe7d0ba5bd8e); image 64c1db1207e365e70f6725eb72f4a96fff86a3b2d18e564b9dea3213fd56b7ff
+part frame fp64: source studies/debris-o/systems/part-frame-d8.cftl sha256 5075a64dcdc6935d0f4e3e820762eefdfe892a097b0d9165fa4bbe7d0ba5bd8e; image sha256 64c1db1207e365e70f6725eb72f4a96fff86a3b2d18e564b9dea3213fd56b7ff; 86 lane params, 12 outputs
+(e) frame d8: program fp64 image 64c1db1207e365e70f6725eb72f4a96fff86a3b2d18e564b9dea3213fd56b7ff depth 512, 1962 lanes, marks 0; M1 cft64 (model central 1 nmin 2 nmax 8 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs c2b3fc82d31178c1a01e17c136150a79418dcc05a32e00c6e93cd554cdbf0ffb, outputs 0ae46b3bbe18c0227b8c258b00bde827b0964cea14f040ee96b5bcf887fd398f
+  (e) fp64: largest |M - M1| 2.490e-13, |Omega - M1| 3.220e-15 rad/s; share of the bound 0.322; over 0
+image part-frame-d8-fp128: reused (manifest names source 5075a64dcdc6935d0f4e3e820762eefdfe892a097b0d9165fa4bbe7d0ba5bd8e); image c4cb5a587ee4e7ec66afefd00c592fb08c2ed328876fec903e92a8501c938e30
+part frame fp128: source studies/debris-o/systems/part-frame-d8.cftl sha256 5075a64dcdc6935d0f4e3e820762eefdfe892a097b0d9165fa4bbe7d0ba5bd8e; image sha256 c4cb5a587ee4e7ec66afefd00c592fb08c2ed328876fec903e92a8501c938e30; 86 lane params, 12 outputs
+(e) frame d8: program fp128 image c4cb5a587ee4e7ec66afefd00c592fb08c2ed328876fec903e92a8501c938e30 depth 512, 1962 lanes, marks 0; M1 cft128 (model central 1 nmin 2 nmax 8 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs c2b3fc82d31178c1a01e17c136150a79418dcc05a32e00c6e93cd554cdbf0ffb, outputs 1917797d67be650cdf18d25a04912696f7bc08cc0a99c29d493b383a4ca192ab
+  (e) fp128: largest |M - M1| 2.490e-13, |Omega - M1| 3.220e-15 rad/s; share of the bound 0.322; over 0
+image part-frame-d8-fp256: reused (manifest names source 5075a64dcdc6935d0f4e3e820762eefdfe892a097b0d9165fa4bbe7d0ba5bd8e); image f9492691f92e264db2bcc48e67a6eb31eff732acb341964d28a1c97d58f952bc
+part frame fp256: source studies/debris-o/systems/part-frame-d8.cftl sha256 5075a64dcdc6935d0f4e3e820762eefdfe892a097b0d9165fa4bbe7d0ba5bd8e; image sha256 f9492691f92e264db2bcc48e67a6eb31eff732acb341964d28a1c97d58f952bc; 86 lane params, 12 outputs
+(e) frame d8: program fp256 image f9492691f92e264db2bcc48e67a6eb31eff732acb341964d28a1c97d58f952bc depth 512, 1962 lanes, marks 0; M1 cft256 (model central 1 nmin 2 nmax 8 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs c2b3fc82d31178c1a01e17c136150a79418dcc05a32e00c6e93cd554cdbf0ffb, outputs b11998fa301a61abc2e553506a55daf8737bb3a037515872788874c8af83aa46
+  (e) fp256: largest |M - M1| 2.490e-13, |Omega - M1| 3.220e-15 rad/s; share of the bound 0.322; over 0
+PASS O3 (e) binary256: M within 1e-12 and Omega within 1e-14 rad/s of M1's frame_at at all 1962 stage times
+image part-drag-d8-fp64: reused (manifest names source 52a9dfd6652a6fe4dda1b3c3d658a61b976a94e49f8e6c7ce1418d9e0ce21657); image f435feeb86dc7157b8c959b2bfce9771dbf684895329998f2319b1685f7673b2
+part drag fp64: source studies/debris-o/systems/part-drag-d8.cftl sha256 52a9dfd6652a6fe4dda1b3c3d658a61b976a94e49f8e6c7ce1418d9e0ce21657; image sha256 f435feeb86dc7157b8c959b2bfce9771dbf684895329998f2319b1685f7673b2; 95 lane params, 3 outputs
+(f) drag d8: program fp64 image f435feeb86dc7157b8c959b2bfce9771dbf684895329998f2319b1685f7673b2 depth 512, 1000 lanes, marks 0; M1 cft64 (model central 1 nmin 2 nmax 8 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs c3ff6bf3d2b02e9fb1dd19ec868ffcc6c47e9b718f9583d8277d685a55360527, outputs 7e2fc8d5c8976259509965a725b4a17a65dd9f3ef5edcf362f7875b7dba7f789
+  (f) drag d8 binary64: against cft64, ulps median 0 largest 0 (0 of 3000 differ); against native64 --cr, median 0 largest 0 (0 differ)
+image part-drag-d8-fp128: reused (manifest names source 52a9dfd6652a6fe4dda1b3c3d658a61b976a94e49f8e6c7ce1418d9e0ce21657); image 75a28d325d932c775145b137dfe310e780c6726ea81408514c04e1ac19a068d1
+part drag fp128: source studies/debris-o/systems/part-drag-d8.cftl sha256 52a9dfd6652a6fe4dda1b3c3d658a61b976a94e49f8e6c7ce1418d9e0ce21657; image sha256 75a28d325d932c775145b137dfe310e780c6726ea81408514c04e1ac19a068d1; 95 lane params, 3 outputs
+(f) drag d8: program fp128 image 75a28d325d932c775145b137dfe310e780c6726ea81408514c04e1ac19a068d1 depth 512, 1000 lanes, marks 0; M1 cft128 (model central 1 nmin 2 nmax 8 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs c3ff6bf3d2b02e9fb1dd19ec868ffcc6c47e9b718f9583d8277d685a55360527, outputs 5a8f3cc58cfae1a61878fc060370f0ea1a0b90a662e63fbe375dfaffa1cffbe0
+PASS O3 (f) drag d8 fp128: |program - M1| <= 2^-80 of each component's largest |M1|; largest share 0, values differing 0 of 3000
+image part-drag-d8-fp256: reused (manifest names source 52a9dfd6652a6fe4dda1b3c3d658a61b976a94e49f8e6c7ce1418d9e0ce21657); image ed12b794dd68b8e4350d53eeabe4dc577482154a23f5971df91510394ebb9056
+part drag fp256: source studies/debris-o/systems/part-drag-d8.cftl sha256 52a9dfd6652a6fe4dda1b3c3d658a61b976a94e49f8e6c7ce1418d9e0ce21657; image sha256 ed12b794dd68b8e4350d53eeabe4dc577482154a23f5971df91510394ebb9056; 95 lane params, 3 outputs
+(f) drag d8: program fp256 image ed12b794dd68b8e4350d53eeabe4dc577482154a23f5971df91510394ebb9056 depth 512, 1000 lanes, marks 0; M1 cft256 (model central 1 nmin 2 nmax 8 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), inputs c3ff6bf3d2b02e9fb1dd19ec868ffcc6c47e9b718f9583d8277d685a55360527, outputs 2272dddf98a59abcc7c36ba35df785d30f7150c835e4fb0680035248d7d57fc5
+PASS O3 (f) drag d8 fp256: |program - M1| <= 2^-200 of each component's largest |M1|; largest share 0, values differing 0 of 3000
+PASS C5 (control) grav d8 fp256 on 100 lanes: the criterion FAILS, as it must
+PASS C5 (control) grav d12 fp256 on 100 lanes: the criterion FAILS, as it must
+PASS C6 (control) central d8 fp256 on 100 lanes: the criterion FAILS, as it must
+PASS C7 (control) tides d8 fp256 on 100 lanes: the criterion FAILS, as it must
+PASS C8 (control) bodies d8 fp256 on 100 lanes: the criterion FAILS, as it must
+C9: band 24 holds the most (f) inputs, 110 (by the inputs' heights above rearth)
+PASS C9's band holds at least 10 inputs
+PASS C9 (control) drag d8 fp256 on 110 lanes: the criterion FAILS, as it must
+PASS C10-fp256 (control) grav d8 fp256 on 100 lanes: the criterion FAILS, as it must
+PASS C10-fp128 (control) grav d8 fp128 on 100 lanes: the criterion FAILS, as it must
+PASS C10-fp256 (control) grav d12 fp256 on 100 lanes: the criterion FAILS, as it must
+PASS C10-fp128 (control) grav d12 fp128 on 100 lanes: the criterion FAILS, as it must
+PASS C11 (control) frame fp256 on 110 lanes, the next hour's block: the criterion FAILS, as it must
+# 33 checks, 0 failed; ended 2026-12-07 10:06:28 -0700 local

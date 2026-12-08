@@ -1,0 +1,167 @@
+# box_o6.001.log, written by o_harness.py (SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with o_compile.py (SHA-256 310322c6175dcc0f2afc68566ceeea5358b07001ecc671fd025438529f1d58de)
+# started 2026-12-08 10:29:04 -0700 local (2026-12-08 17:29:04 UTC)
+# python 3.12.3 on linux
+# CRITERIA (fixed before the data, asserted in code):
+#   box-o6: O6, the rates on the box (a measurement; in one sensitive window). Fixed here before the data
+#   (the plan's section 10, I5's form):
+#    configurations (in/o6/plan.json): each program (S, and F where built) at binary64, binary128 and binary256 (the
+#       staged images); M1 at each program's forces (o_m1i rate --model prog --nmax N --srp 1) at native64, cft64, cft128
+#       and cft256 (I5's kinds: native64 without --cr, so that its rates compare with I5's); and M1's full model
+#       (--model full) at cft256; W = 1, 18 and 36 workers, worker w on CPU w (as DEBRIS-G's G4), each carrying one 64-lane
+#       batch: DEBRIS-H's seed objects 64w .. 64w + 63; each worker at nice 19;
+#    durations: each configuration's runs or steps are in in/o6/plan.json, fixed from the desktop's functional rates
+#       (mode calib) before the box's data, each run with one worker aiming at 70 s at the desktop's rate; M1 runs from the
+#       initial states, as I5 did;
+#    validity (DEBRIS-G's V1 to V6): every worker exits 0; each read its release within 50 ms and began no earlier; under
+#       10 ms of CPU before its release; CPU for at least 95% of its timed wall time; on its own CPU from start to end; the
+#       foreign load from /proc/stat at most 2% over the run; the run's wall time at least 60 s. A run failing the foreign
+#       load alone is repeated once; failing again, it is void;
+#    check D: worker 0's final-state SHA-256 is equal across W = 1, 18 and 36, for each configuration;
+#    statistics: X = object-seconds summed over the workers / the wall time from the first start to the last end (a rate,
+#       object-seconds a second); for each configuration, X at each W; the ratios are rates against rates.
+#    order: every W=1 run first (each program's beside M1's at its forces, M1's full model last), then every W=18 run in
+#       that order, then every W=36 run; each run's aggregates are appended to logs/box_o6.runs.<time>.jsonl as it ends;
+#    If the window ends first, the runs left are reported not run (the lead books a second window: decision 5);
+#    --only names the configurations to run.
+PASS B0 the 486 staged files carry the SHA-256 of in/EXPECTED.sha256 (0 differ or are missing)
+RUN prog-F-fp128 W=1 (try 1): wall 92.68 s, object-seconds 230400, X 2486.0 obj-s/s, foreign load 0.048%, marks 0; validity VALID; worker 0 final states f4cb202289dcfab2c3b84b7ace99b64863258cc9e624d5cfff1152ebd6f0d869
+PASS D prog-F-fp128 W=1: worker 0's final-state SHA-256 equals W=1's (f4cb202289dcfab2c3b84b7ace99b64863258cc9e624d5cfff1152ebd6f0d869)
+RUN prog-F-fp256 W=1 (try 1): wall 81.73 s, object-seconds 153600, X 1879.3 obj-s/s, foreign load 0.062%, marks 0; validity VALID; worker 0 final states 11d8603b41b1c4efb54db343174d1e1c9a10135f3008e1c277121e9463da088b
+PASS D prog-F-fp256 W=1: worker 0's final-state SHA-256 equals W=1's (11d8603b41b1c4efb54db343174d1e1c9a10135f3008e1c277121e9463da088b)
+RUN prog-F-fp64 W=1 (try 1): wall 102.79 s, object-seconds 307200, X 2988.6 obj-s/s, foreign load 0.052%, marks 0; validity VALID; worker 0 final states 081e626351d6e052bec7716b447792ee338890704fe53986300edfdc1c1a4eff
+PASS D prog-F-fp64 W=1: worker 0's final-state SHA-256 equals W=1's (081e626351d6e052bec7716b447792ee338890704fe53986300edfdc1c1a4eff)
+RUN m1-F-native64 W=1 (try 1): wall 66.20 s, object-seconds 188881920, X 2853211.7 obj-s/s, foreign load 0.058%, marks 0; validity VALID; worker 0 final states 40c3ff60a30f0c6153d242d3a3faa9e4369f47fe602496ad54fd1290fadbf7ea
+PASS D m1-F-native64 W=1: worker 0's final-state SHA-256 equals W=1's (40c3ff60a30f0c6153d242d3a3faa9e4369f47fe602496ad54fd1290fadbf7ea)
+RUN m1-F-cft64 W=1 (try 1): wall 72.91 s, object-seconds 133440, X 1830.2 obj-s/s, foreign load 0.060%, marks 0; validity VALID; worker 0 final states e813102700a7a9c1af91ca9282b4973ef6d3c553afda643cd37e11015a4ac5f9
+PASS D m1-F-cft64 W=1: worker 0's final-state SHA-256 equals W=1's (e813102700a7a9c1af91ca9282b4973ef6d3c553afda643cd37e11015a4ac5f9)
+RUN m1-F-cft128 W=1 (try 1): wall 73.77 s, object-seconds 70080, X 949.9 obj-s/s, foreign load 0.054%, marks 0; validity VALID; worker 0 final states 035980d3bf9d81b0de9fa196baa2d49f403b721b9866361e9007996c28a3e487
+PASS D m1-F-cft128 W=1: worker 0's final-state SHA-256 equals W=1's (035980d3bf9d81b0de9fa196baa2d49f403b721b9866361e9007996c28a3e487)
+RUN m1-F-cft256 W=1 (try 1): wall 71.00 s, object-seconds 24960, X 351.5 obj-s/s, foreign load 0.052%, marks 0; validity VALID; worker 0 final states a4a61a88c7432cdf2a3f46e0345cd42759155d3a4dc3e3750b81639ce059708e
+PASS D m1-F-cft256 W=1: worker 0's final-state SHA-256 equals W=1's (a4a61a88c7432cdf2a3f46e0345cd42759155d3a4dc3e3750b81639ce059708e)
+RUN prog-S-fp128 W=1 (try 1): wall 64.45 s, object-seconds 230400, X 3574.8 obj-s/s, foreign load 0.042%, marks 0; validity VALID; worker 0 final states da496db6ae569b43189e7787b6aad57dc06331858cc954544fb2db1533eb98b7
+PASS D prog-S-fp128 W=1: worker 0's final-state SHA-256 equals W=1's (da496db6ae569b43189e7787b6aad57dc06331858cc954544fb2db1533eb98b7)
+RUN prog-S-fp256 W=1 (try 1): wall 72.65 s, object-seconds 192000, X 2642.9 obj-s/s, foreign load 0.064%, marks 0; validity VALID; worker 0 final states 5e811cc5b16c3b45e97fd059fe45a516d9f69e4d3630c9882eb3b47da2dbdfec
+PASS D prog-S-fp256 W=1: worker 0's final-state SHA-256 equals W=1's (5e811cc5b16c3b45e97fd059fe45a516d9f69e4d3630c9882eb3b47da2dbdfec)
+RUN prog-S-fp64 W=1 (try 1): wall 70.60 s, object-seconds 307200, X 4351.2 obj-s/s, foreign load 0.054%, marks 0; validity VALID; worker 0 final states 748a708bc9e6458168e726ce5329001296e3aac9d14ed39516083515b02c6f58
+PASS D prog-S-fp64 W=1: worker 0's final-state SHA-256 equals W=1's (748a708bc9e6458168e726ce5329001296e3aac9d14ed39516083515b02c6f58)
+RUN m1-S-native64 W=1 (try 1): wall 68.77 s, object-seconds 328464000, X 4776233.6 obj-s/s, foreign load 0.043%, marks 0; validity VALID; worker 0 final states dc0824d17ba7b506a67ad053ddb9fc063c53371e205d4b9d383ddb690f7175a9
+PASS D m1-S-native64 W=1: worker 0's final-state SHA-256 equals W=1's (dc0824d17ba7b506a67ad053ddb9fc063c53371e205d4b9d383ddb690f7175a9)
+RUN m1-S-cft64 W=1 (try 1): wall 72.52 s, object-seconds 166080, X 2290.0 obj-s/s, foreign load 0.053%, marks 0; validity VALID; worker 0 final states e694743c116945a5d4702362b035f8d382ce62dde2b878d301cab75538f102c3
+PASS D m1-S-cft64 W=1: worker 0's final-state SHA-256 equals W=1's (e694743c116945a5d4702362b035f8d382ce62dde2b878d301cab75538f102c3)
+RUN m1-S-cft128 W=1 (try 1): wall 72.07 s, object-seconds 78720, X 1092.2 obj-s/s, foreign load 0.053%, marks 0; validity VALID; worker 0 final states 15f469e5fc8202b2e882c74e795313a5d3683cba717e851aabd5419422dbbab1
+PASS D m1-S-cft128 W=1: worker 0's final-state SHA-256 equals W=1's (15f469e5fc8202b2e882c74e795313a5d3683cba717e851aabd5419422dbbab1)
+RUN m1-S-cft256 W=1 (try 1): wall 68.82 s, object-seconds 25920, X 376.6 obj-s/s, foreign load 0.063%, marks 0; validity VALID; worker 0 final states 00fe7139a7fb349631ae67fab92f8b05cfa2f2fbc60cb1d5d75b66ff6459cc71
+PASS D m1-S-cft256 W=1: worker 0's final-state SHA-256 equals W=1's (00fe7139a7fb349631ae67fab92f8b05cfa2f2fbc60cb1d5d75b66ff6459cc71)
+RUN m1-full-cft256 W=1 (try 1): wall 72.71 s, object-seconds 21120, X 290.5 obj-s/s, foreign load 0.054%, marks 0; validity VALID; worker 0 final states d02ab7dbca28d743997a64070522b85c6e6de25be8d42a5f35c84d226017015f
+PASS D m1-full-cft256 W=1: worker 0's final-state SHA-256 equals W=1's (d02ab7dbca28d743997a64070522b85c6e6de25be8d42a5f35c84d226017015f)
+RUN prog-F-fp128 W=18 (try 1): wall 124.81 s, object-seconds 4147200, X 33227.2 obj-s/s, foreign load 0.061%, marks 0; validity VALID; worker 0 final states f4cb202289dcfab2c3b84b7ace99b64863258cc9e624d5cfff1152ebd6f0d869
+PASS D prog-F-fp128 W=18: worker 0's final-state SHA-256 equals W=1's (f4cb202289dcfab2c3b84b7ace99b64863258cc9e624d5cfff1152ebd6f0d869)
+RUN prog-F-fp256 W=18 (try 1): wall 110.41 s, object-seconds 2764800, X 25040.5 obj-s/s, foreign load 0.062%, marks 0; validity VALID; worker 0 final states 11d8603b41b1c4efb54db343174d1e1c9a10135f3008e1c277121e9463da088b
+PASS D prog-F-fp256 W=18: worker 0's final-state SHA-256 equals W=1's (11d8603b41b1c4efb54db343174d1e1c9a10135f3008e1c277121e9463da088b)
+RUN prog-F-fp64 W=18 (try 1): wall 134.22 s, object-seconds 5529600, X 41198.0 obj-s/s, foreign load 0.063%, marks 0; validity VALID; worker 0 final states 081e626351d6e052bec7716b447792ee338890704fe53986300edfdc1c1a4eff
+PASS D prog-F-fp64 W=18: worker 0's final-state SHA-256 equals W=1's (081e626351d6e052bec7716b447792ee338890704fe53986300edfdc1c1a4eff)
+RUN m1-F-native64 W=18 (try 1): wall 85.04 s, object-seconds 3399874560, X 39979159.5 obj-s/s, foreign load 0.054%, marks 0; validity VALID; worker 0 final states 40c3ff60a30f0c6153d242d3a3faa9e4369f47fe602496ad54fd1290fadbf7ea
+PASS D m1-F-native64 W=18: worker 0's final-state SHA-256 equals W=1's (40c3ff60a30f0c6153d242d3a3faa9e4369f47fe602496ad54fd1290fadbf7ea)
+RUN m1-F-cft64 W=18 (try 1): wall 93.47 s, object-seconds 2401920, X 25698.5 obj-s/s, foreign load 0.046%, marks 0; validity VALID; worker 0 final states e813102700a7a9c1af91ca9282b4973ef6d3c553afda643cd37e11015a4ac5f9
+PASS D m1-F-cft64 W=18: worker 0's final-state SHA-256 equals W=1's (e813102700a7a9c1af91ca9282b4973ef6d3c553afda643cd37e11015a4ac5f9)
+RUN m1-F-cft128 W=18 (try 1): wall 94.80 s, object-seconds 1261440, X 13306.5 obj-s/s, foreign load 0.062%, marks 0; validity VALID; worker 0 final states 035980d3bf9d81b0de9fa196baa2d49f403b721b9866361e9007996c28a3e487
+PASS D m1-F-cft128 W=18: worker 0's final-state SHA-256 equals W=1's (035980d3bf9d81b0de9fa196baa2d49f403b721b9866361e9007996c28a3e487)
+RUN m1-F-cft256 W=18 (try 1): wall 91.91 s, object-seconds 449280, X 4888.0 obj-s/s, foreign load 0.058%, marks 0; validity VALID; worker 0 final states a4a61a88c7432cdf2a3f46e0345cd42759155d3a4dc3e3750b81639ce059708e
+PASS D m1-F-cft256 W=18: worker 0's final-state SHA-256 equals W=1's (a4a61a88c7432cdf2a3f46e0345cd42759155d3a4dc3e3750b81639ce059708e)
+RUN prog-S-fp128 W=18 (try 1): wall 82.96 s, object-seconds 4147200, X 49990.6 obj-s/s, foreign load 0.061%, marks 0; validity VALID; worker 0 final states da496db6ae569b43189e7787b6aad57dc06331858cc954544fb2db1533eb98b7
+PASS D prog-S-fp128 W=18: worker 0's final-state SHA-256 equals W=1's (da496db6ae569b43189e7787b6aad57dc06331858cc954544fb2db1533eb98b7)
+RUN prog-S-fp256 W=18 (try 1): wall 92.14 s, object-seconds 3456000, X 37508.0 obj-s/s, foreign load 0.055%, marks 0; validity VALID; worker 0 final states 5e811cc5b16c3b45e97fd059fe45a516d9f69e4d3630c9882eb3b47da2dbdfec
+PASS D prog-S-fp256 W=18: worker 0's final-state SHA-256 equals W=1's (5e811cc5b16c3b45e97fd059fe45a516d9f69e4d3630c9882eb3b47da2dbdfec)
+RUN prog-S-fp64 W=18 (try 1): wall 92.21 s, object-seconds 5529600, X 59967.5 obj-s/s, foreign load 0.069%, marks 0; validity VALID; worker 0 final states 748a708bc9e6458168e726ce5329001296e3aac9d14ed39516083515b02c6f58
+PASS D prog-S-fp64 W=18: worker 0's final-state SHA-256 equals W=1's (748a708bc9e6458168e726ce5329001296e3aac9d14ed39516083515b02c6f58)
+RUN m1-S-native64 W=18 (try 1): wall 88.49 s, object-seconds 5912352000, X 66817519.1 obj-s/s, foreign load 0.056%, marks 0; validity VALID; worker 0 final states dc0824d17ba7b506a67ad053ddb9fc063c53371e205d4b9d383ddb690f7175a9
+PASS D m1-S-native64 W=18: worker 0's final-state SHA-256 equals W=1's (dc0824d17ba7b506a67ad053ddb9fc063c53371e205d4b9d383ddb690f7175a9)
+RUN m1-S-cft64 W=18 (try 1): wall 93.21 s, object-seconds 2989440, X 32073.1 obj-s/s, foreign load 0.053%, marks 0; validity VALID; worker 0 final states e694743c116945a5d4702362b035f8d382ce62dde2b878d301cab75538f102c3
+PASS D m1-S-cft64 W=18: worker 0's final-state SHA-256 equals W=1's (e694743c116945a5d4702362b035f8d382ce62dde2b878d301cab75538f102c3)
+RUN m1-S-cft128 W=18 (try 1): wall 92.42 s, object-seconds 1416960, X 15331.7 obj-s/s, foreign load 0.060%, marks 0; validity VALID; worker 0 final states 15f469e5fc8202b2e882c74e795313a5d3683cba717e851aabd5419422dbbab1
+PASS D m1-S-cft128 W=18: worker 0's final-state SHA-256 equals W=1's (15f469e5fc8202b2e882c74e795313a5d3683cba717e851aabd5419422dbbab1)
+RUN m1-S-cft256 W=18 (try 1): wall 88.80 s, object-seconds 466560, X 5253.8 obj-s/s, foreign load 0.049%, marks 0; validity VALID; worker 0 final states 00fe7139a7fb349631ae67fab92f8b05cfa2f2fbc60cb1d5d75b66ff6459cc71
+PASS D m1-S-cft256 W=18: worker 0's final-state SHA-256 equals W=1's (00fe7139a7fb349631ae67fab92f8b05cfa2f2fbc60cb1d5d75b66ff6459cc71)
+RUN m1-full-cft256 W=18 (try 1): wall 94.26 s, object-seconds 380160, X 4033.2 obj-s/s, foreign load 0.064%, marks 0; validity VALID; worker 0 final states d02ab7dbca28d743997a64070522b85c6e6de25be8d42a5f35c84d226017015f
+PASS D m1-full-cft256 W=18: worker 0's final-state SHA-256 equals W=1's (d02ab7dbca28d743997a64070522b85c6e6de25be8d42a5f35c84d226017015f)
+RUN prog-F-fp128 W=36 (try 1): wall 261.15 s, object-seconds 8294400, X 31760.5 obj-s/s, foreign load 0.069%, marks 0; validity VALID; worker 0 final states f4cb202289dcfab2c3b84b7ace99b64863258cc9e624d5cfff1152ebd6f0d869
+PASS D prog-F-fp128 W=36: worker 0's final-state SHA-256 equals W=1's (f4cb202289dcfab2c3b84b7ace99b64863258cc9e624d5cfff1152ebd6f0d869)
+RUN prog-F-fp256 W=36 (try 1): wall 226.73 s, object-seconds 5529600, X 24388.0 obj-s/s, foreign load 0.070%, marks 0; validity VALID; worker 0 final states 11d8603b41b1c4efb54db343174d1e1c9a10135f3008e1c277121e9463da088b
+PASS D prog-F-fp256 W=36: worker 0's final-state SHA-256 equals W=1's (11d8603b41b1c4efb54db343174d1e1c9a10135f3008e1c277121e9463da088b)
+RUN prog-F-fp64 W=36 (try 1): wall 287.46 s, object-seconds 11059200, X 38471.7 obj-s/s, foreign load 0.071%, marks 0; validity VALID; worker 0 final states 081e626351d6e052bec7716b447792ee338890704fe53986300edfdc1c1a4eff
+PASS D prog-F-fp64 W=36: worker 0's final-state SHA-256 equals W=1's (081e626351d6e052bec7716b447792ee338890704fe53986300edfdc1c1a4eff)
+RUN m1-F-native64 W=36 (try 1): wall 164.24 s, object-seconds 6799749120, X 41401835.0 obj-s/s, foreign load 0.064%, marks 0; validity VALID; worker 0 final states 40c3ff60a30f0c6153d242d3a3faa9e4369f47fe602496ad54fd1290fadbf7ea
+PASS D m1-F-native64 W=36: worker 0's final-state SHA-256 equals W=1's (40c3ff60a30f0c6153d242d3a3faa9e4369f47fe602496ad54fd1290fadbf7ea)
+RUN m1-F-cft64 W=36 (try 1): wall 187.27 s, object-seconds 4803840, X 25651.3 obj-s/s, foreign load 0.068%, marks 0; validity VALID; worker 0 final states e813102700a7a9c1af91ca9282b4973ef6d3c553afda643cd37e11015a4ac5f9
+PASS D m1-F-cft64 W=36: worker 0's final-state SHA-256 equals W=1's (e813102700a7a9c1af91ca9282b4973ef6d3c553afda643cd37e11015a4ac5f9)
+RUN m1-F-cft128 W=36 (try 1): wall 183.04 s, object-seconds 2522880, X 13783.5 obj-s/s, foreign load 0.066%, marks 0; validity VALID; worker 0 final states 035980d3bf9d81b0de9fa196baa2d49f403b721b9866361e9007996c28a3e487
+PASS D m1-F-cft128 W=36: worker 0's final-state SHA-256 equals W=1's (035980d3bf9d81b0de9fa196baa2d49f403b721b9866361e9007996c28a3e487)
+RUN m1-F-cft256 W=36 (try 1): wall 171.51 s, object-seconds 898560, X 5239.2 obj-s/s, foreign load 0.070%, marks 0; validity VALID; worker 0 final states a4a61a88c7432cdf2a3f46e0345cd42759155d3a4dc3e3750b81639ce059708e
+PASS D m1-F-cft256 W=36: worker 0's final-state SHA-256 equals W=1's (a4a61a88c7432cdf2a3f46e0345cd42759155d3a4dc3e3750b81639ce059708e)
+RUN prog-S-fp128 W=36 (try 1): wall 180.48 s, object-seconds 8294400, X 45956.8 obj-s/s, foreign load 0.067%, marks 0; validity VALID; worker 0 final states da496db6ae569b43189e7787b6aad57dc06331858cc954544fb2db1533eb98b7
+PASS D prog-S-fp128 W=36: worker 0's final-state SHA-256 equals W=1's (da496db6ae569b43189e7787b6aad57dc06331858cc954544fb2db1533eb98b7)
+RUN prog-S-fp256 W=36 (try 1): wall 200.81 s, object-seconds 6912000, X 34420.7 obj-s/s, foreign load 0.070%, marks 0; validity VALID; worker 0 final states 5e811cc5b16c3b45e97fd059fe45a516d9f69e4d3630c9882eb3b47da2dbdfec
+PASS D prog-S-fp256 W=36: worker 0's final-state SHA-256 equals W=1's (5e811cc5b16c3b45e97fd059fe45a516d9f69e4d3630c9882eb3b47da2dbdfec)
+RUN prog-S-fp64 W=36 (try 1): wall 197.84 s, object-seconds 11059200, X 55898.7 obj-s/s, foreign load 0.063%, marks 0; validity VALID; worker 0 final states 748a708bc9e6458168e726ce5329001296e3aac9d14ed39516083515b02c6f58
+PASS D prog-S-fp64 W=36: worker 0's final-state SHA-256 equals W=1's (748a708bc9e6458168e726ce5329001296e3aac9d14ed39516083515b02c6f58)
+RUN m1-S-native64 W=36 (try 1): wall 168.34 s, object-seconds 11824704000, X 70241760.1 obj-s/s, foreign load 0.064%, marks 0; validity VALID; worker 0 final states dc0824d17ba7b506a67ad053ddb9fc063c53371e205d4b9d383ddb690f7175a9
+PASS D m1-S-native64 W=36: worker 0's final-state SHA-256 equals W=1's (dc0824d17ba7b506a67ad053ddb9fc063c53371e205d4b9d383ddb690f7175a9)
+RUN m1-S-cft64 W=36 (try 1): wall 180.47 s, object-seconds 5978880, X 33128.6 obj-s/s, foreign load 0.069%, marks 0; validity VALID; worker 0 final states e694743c116945a5d4702362b035f8d382ce62dde2b878d301cab75538f102c3
+PASS D m1-S-cft64 W=36: worker 0's final-state SHA-256 equals W=1's (e694743c116945a5d4702362b035f8d382ce62dde2b878d301cab75538f102c3)
+RUN m1-S-cft128 W=36 (try 1): wall 175.12 s, object-seconds 2833920, X 16182.9 obj-s/s, foreign load 0.069%, marks 0; validity VALID; worker 0 final states 15f469e5fc8202b2e882c74e795313a5d3683cba717e851aabd5419422dbbab1
+PASS D m1-S-cft128 W=36: worker 0's final-state SHA-256 equals W=1's (15f469e5fc8202b2e882c74e795313a5d3683cba717e851aabd5419422dbbab1)
+RUN m1-S-cft256 W=36 (try 1): wall 164.23 s, object-seconds 933120, X 5681.8 obj-s/s, foreign load 0.064%, marks 0; validity VALID; worker 0 final states 00fe7139a7fb349631ae67fab92f8b05cfa2f2fbc60cb1d5d75b66ff6459cc71
+PASS D m1-S-cft256 W=36: worker 0's final-state SHA-256 equals W=1's (00fe7139a7fb349631ae67fab92f8b05cfa2f2fbc60cb1d5d75b66ff6459cc71)
+RUN m1-full-cft256 W=36 (try 1): wall 179.37 s, object-seconds 760320, X 4238.8 obj-s/s, foreign load 0.068%, marks 0; validity VALID; worker 0 final states d02ab7dbca28d743997a64070522b85c6e6de25be8d42a5f35c84d226017015f
+PASS D m1-full-cft256 W=36: worker 0's final-state SHA-256 equals W=1's (d02ab7dbca28d743997a64070522b85c6e6de25be8d42a5f35c84d226017015f)
+per-run aggregates: box_o6.runs.20261208-102905.jsonl SHA-256 48b76f47c35badc078463a95602cee73c357eaae578f57a5ddc81d77d2ff731c
+FIG prog-F-fp128 W=1: X 2486.0 obj-s/s (valid)
+FIG prog-F-fp256 W=1: X 1879.3 obj-s/s (valid)
+FIG prog-F-fp64 W=1: X 2988.6 obj-s/s (valid)
+FIG m1-F-native64 W=1: X 2853211.7 obj-s/s (valid)
+FIG m1-F-cft64 W=1: X 1830.2 obj-s/s (valid)
+FIG m1-F-cft128 W=1: X 949.9 obj-s/s (valid)
+FIG m1-F-cft256 W=1: X 351.5 obj-s/s (valid)
+FIG prog-S-fp128 W=1: X 3574.8 obj-s/s (valid)
+FIG prog-S-fp256 W=1: X 2642.9 obj-s/s (valid)
+FIG prog-S-fp64 W=1: X 4351.2 obj-s/s (valid)
+FIG m1-S-native64 W=1: X 4776233.6 obj-s/s (valid)
+FIG m1-S-cft64 W=1: X 2290.0 obj-s/s (valid)
+FIG m1-S-cft128 W=1: X 1092.2 obj-s/s (valid)
+FIG m1-S-cft256 W=1: X 376.6 obj-s/s (valid)
+FIG m1-full-cft256 W=1: X 290.5 obj-s/s (valid)
+FIG prog-F-fp128 W=18: X 33227.2 obj-s/s (valid)
+FIG prog-F-fp256 W=18: X 25040.5 obj-s/s (valid)
+FIG prog-F-fp64 W=18: X 41198.0 obj-s/s (valid)
+FIG m1-F-native64 W=18: X 39979159.5 obj-s/s (valid)
+FIG m1-F-cft64 W=18: X 25698.5 obj-s/s (valid)
+FIG m1-F-cft128 W=18: X 13306.5 obj-s/s (valid)
+FIG m1-F-cft256 W=18: X 4888.0 obj-s/s (valid)
+FIG prog-S-fp128 W=18: X 49990.6 obj-s/s (valid)
+FIG prog-S-fp256 W=18: X 37508.0 obj-s/s (valid)
+FIG prog-S-fp64 W=18: X 59967.5 obj-s/s (valid)
+FIG m1-S-native64 W=18: X 66817519.1 obj-s/s (valid)
+FIG m1-S-cft64 W=18: X 32073.1 obj-s/s (valid)
+FIG m1-S-cft128 W=18: X 15331.7 obj-s/s (valid)
+FIG m1-S-cft256 W=18: X 5253.8 obj-s/s (valid)
+FIG m1-full-cft256 W=18: X 4033.2 obj-s/s (valid)
+FIG prog-F-fp128 W=36: X 31760.5 obj-s/s (valid)
+FIG prog-F-fp256 W=36: X 24388.0 obj-s/s (valid)
+FIG prog-F-fp64 W=36: X 38471.7 obj-s/s (valid)
+FIG m1-F-native64 W=36: X 41401835.0 obj-s/s (valid)
+FIG m1-F-cft64 W=36: X 25651.3 obj-s/s (valid)
+FIG m1-F-cft128 W=36: X 13783.5 obj-s/s (valid)
+FIG m1-F-cft256 W=36: X 5239.2 obj-s/s (valid)
+FIG prog-S-fp128 W=36: X 45956.8 obj-s/s (valid)
+FIG prog-S-fp256 W=36: X 34420.7 obj-s/s (valid)
+FIG prog-S-fp64 W=36: X 55898.7 obj-s/s (valid)
+FIG m1-S-native64 W=36: X 70241760.1 obj-s/s (valid)
+FIG m1-S-cft64 W=36: X 33128.6 obj-s/s (valid)
+FIG m1-S-cft128 W=36: X 16182.9 obj-s/s (valid)
+FIG m1-S-cft256 W=36: X 5681.8 obj-s/s (valid)
+FIG m1-full-cft256 W=36: X 4238.8 obj-s/s (valid)
+# 46 checks, 0 failed; ended 2026-12-08 12:01:09 -0700 local

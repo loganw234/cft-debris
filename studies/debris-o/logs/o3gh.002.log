@@ -1,0 +1,114 @@
+# o3gh.002.log, written by o_gh2.py (SHA-256 771dda36b2380804f97d9f37318fc74dc1ddde85180baf5bbbeae1188339e510)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with o_compile.py (SHA-256 310322c6175dcc0f2afc68566ceeea5358b07001ecc671fd025438529f1d58de)
+# with o_harness.py (SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059)
+# started 2026-12-08 12:38:36 -0700 local (2026-12-08 19:38:36 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   O3 (g) and (h) on penumbra inputs outside the band (the fix of 2026-12-08), written here before the data.
+#    The finding of o3gh.001.log (its criteria: "no penumbra input is both outside the band and 2^-24 A from an edge") rests
+#    on x/A alone. With x = (C^2 + A^2 - B^2) / (2C), to first order in the distance d from an edge (COMPUTED here by
+#    differentiating x/A and (C - x)/B in C):
+#      inside C = A + B, C = A + B - d:  1 - x/A = d B / (A (A + B)),   1 - (C - x)/B = d A / (B (A + B));
+#      inside C = B - A, C = B - A + d:  1 + x/A = d B / (A (B - A)),   1 - (C - x)/B = d A / (B (B - A)).
+#    The second argument's distance from 1 is (A/B)^2 times the first's, so when B >> A (every Earth orbit below about
+#    170,000 km) a penumbra input is outside the band, by (C - x)/B, for every d < 2^-30 B (B +- A) / A, which exceeds
+#    2^-24 A: such inputs exist, and o3gh.001's finding is false.
+#    Inputs (per-object data, the ledger's debris-o/o3gh_inputs.002.tsv; o3gh_inputs.001.tsv unchanged): N_EDGE built inside
+#    each penumbra edge by o_harness.gh_build (the Sun drawn 1.47e11 to 1.52e11 m away; the object between R_EARTH + 150 km
+#    and R_EARTH + 20,000 km; the angle placing C where named by mpmath's findroot at 100 digits; rounded to binary64; cram
+#    0.002 to 0.05 m^2/kg), with d = A 2^-23 (hi / (A 2^-23))^q, q uniform, hi = min(2^-15 A, 2^-31 B (B +- A) / A): half
+#    the band's limit, so rounding to binary64 cannot bring an input into the band.
+#    Asserted before the data, each input placed at 100 digits from its rounded values: every input at least 100 km above
+#    R_EARTH; every one in the penumbra, outside the band, and at least 2^-24 A from every edge; at least 10 such (the plan's
+#    "at least 10 of each region"); and for every input, the two first-order distances above equal the 100-digit
+#    1 - |x/A| and 1 - |(C - x)/B| to within a relative 10^-3 (the analysis checked on each input).
+#    Criteria, component by component, at binary64, binary128 and binary256, as o3gh.001's for these places:
+#      (g) every input: |program - M1| <= 2^-200 x the component's largest |M1| over the inputs at binary256, 2^-80 at
+#          binary128; at binary64 measured in ulps against cft64 and native64 --cr;
+#      (h) outside the band and at least 2^-24 A from every edge: every output of every side (program, M1 at the matching
+#          kind, and at binary64 M1 native64 --cr) finite; |nu - nu_mp| <= 2^-4 on every side (the penumbra is "elsewhere");
+#          each input where the program and M1 differ reported, no criterion;
+#      the invalid flag (bit 0 of the program's lane byte) clear on every input of (g) and (h) at every format.
+#    Control at binary256 (the plan's C-O3, on these inputs): rearth x (1 + 2^-100) must FAIL (g)'s criterion; its
+#    movement in sin B, at 100 digits, asserted first to exceed (g)'s tolerance by at least 2^20.
+PASS inputs: every one at least 100 km above R_EARTH (lowest 437.4 km); 24 inputs
+  input pen-out-AB: altitude 12753.0 km, B/A 73.0, d/A 6.1152e-07 (2^-20.64), 1 - |x/A| 6.0326e-07, 1 - |(C - x)/B| 1.1328e-10 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 6.1152e-07 A
+  input pen-out-BA: altitude 9218.3 km, B/A 89.1, d/A 1.0710e-06 (2^-19.83), 1 - |x/A| 1.0832e-06, 1 - |(C - x)/B| 1.3630e-10 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 1.0710e-06 A
+  input pen-out-AB: altitude 437.4 km, B/A 259.4, d/A 1.0256e-05 (2^-16.57), 1 - |x/A| 1.0216e-05, 1 - |(C - x)/B| 1.5181e-10 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 1.0256e-05 A
+  input pen-out-BA: altitude 3498.2 km, B/A 150.1, d/A 5.2257e-07 (2^-20.87), 1 - |x/A| 5.2608e-07, 1 - |(C - x)/B| 2.3336e-11 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 5.2257e-07 A
+  input pen-out-AB: altitude 6284.2 km, B/A 114.2, d/A 4.1225e-06 (2^-17.89), 1 - |x/A| 4.0867e-06, 1 - |(C - x)/B| 3.1340e-10 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 4.1225e-06 A
+  input pen-out-BA: altitude 4581.3 km, B/A 131.5, d/A 3.4313e-06 (2^-18.15), 1 - |x/A| 3.4576e-06, 1 - |(C - x)/B| 1.9983e-10 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 3.4313e-06 A
+  input pen-out-AB: altitude 1332.7 km, B/A 209.8, d/A 1.0233e-06 (2^-19.90), 1 - |x/A| 1.0184e-06, 1 - |(C - x)/B| 2.3131e-11 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 1.0233e-06 A
+  input pen-out-BA: altitude 19632.1 km, B/A 53.1, d/A 1.5950e-07 (2^-22.58), 1 - |x/A| 1.6257e-07, 1 - |(C - x)/B| 5.7756e-11 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 1.5950e-07 A
+  input pen-out-AB: altitude 15333.7 km, B/A 64.4, d/A 3.2618e-07 (2^-21.55), 1 - |x/A| 3.2119e-07, 1 - |(C - x)/B| 7.7536e-11 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 3.2618e-07 A
+  input pen-out-BA: altitude 8755.2 km, B/A 93.1, d/A 4.8201e-07 (2^-20.98), 1 - |x/A| 4.8724e-07, 1 - |(C - x)/B| 5.6222e-11 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 4.8201e-07 A
+  input pen-out-AB: altitude 3394.5 km, B/A 150.5, d/A 3.2847e-06 (2^-18.22), 1 - |x/A| 3.2630e-06, 1 - |(C - x)/B| 1.4408e-10 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 3.2847e-06 A
+  input pen-out-BA: altitude 5813.0 km, B/A 116.3, d/A 2.6120e-06 (2^-18.55), 1 - |x/A| 2.6346e-06, 1 - |(C - x)/B| 1.9466e-10 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 2.6120e-06 A
+  input pen-out-AB: altitude 1401.4 km, B/A 207.6, d/A 1.5354e-05 (2^-15.99), 1 - |x/A| 1.5280e-05, 1 - |(C - x)/B| 3.5454e-10 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 1.5354e-05 A
+  input pen-out-BA: altitude 13244.6 km, B/A 71.0, d/A 1.9869e-07 (2^-22.26), 1 - |x/A| 2.0153e-07, 1 - |(C - x)/B| 4.0030e-11 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 1.9869e-07 A
+  input pen-out-AB: altitude 3920.5 km, B/A 141.5, d/A 2.1669e-07 (2^-22.14), 1 - |x/A| 2.1516e-07, 1 - |(C - x)/B| 1.0754e-11 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 2.1669e-07 A
+  input pen-out-BA: altitude 2279.3 km, B/A 177.1, d/A 1.2512e-07 (2^-22.93), 1 - |x/A| 1.2583e-07, 1 - |(C - x)/B| 4.0102e-12 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 1.2512e-07 A
+  input pen-out-AB: altitude 12890.8 km, B/A 73.6, d/A 3.3141e-07 (2^-21.52), 1 - |x/A| 3.2697e-07, 1 - |(C - x)/B| 6.0362e-11 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 3.3141e-07 A
+  input pen-out-BA: altitude 13078.5 km, B/A 72.2, d/A 1.4996e-06 (2^-19.35), 1 - |x/A| 1.5206e-06, 1 - |(C - x)/B| 2.9154e-10 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 1.4996e-06 A
+  input pen-out-AB: altitude 13090.0 km, B/A 70.9, d/A 2.8307e-07 (2^-21.75), 1 - |x/A| 2.7913e-07, 1 - |(C - x)/B| 5.5472e-11 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 2.8307e-07 A
+  input pen-out-BA: altitude 19816.3 km, B/A 53.2, d/A 9.4494e-07 (2^-20.01), 1 - |x/A| 9.6306e-07, 1 - |(C - x)/B| 3.4091e-10 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 9.4494e-07 A
+  input pen-out-AB: altitude 9595.2 km, B/A 87.5, d/A 7.1786e-07 (2^-20.41), 1 - |x/A| 7.0975e-07, 1 - |(C - x)/B| 9.2673e-11 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 7.1786e-07 A
+  input pen-out-BA: altitude 19750.4 km, B/A 52.8, d/A 5.5878e-07 (2^-20.77), 1 - |x/A| 5.6956e-07, 1 - |(C - x)/B| 2.0419e-10 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 5.5878e-07 A
+  input pen-out-AB: altitude 4639.3 km, B/A 131.1, d/A 1.9882e-07 (2^-22.26), 1 - |x/A| 1.9731e-07, 1 - |(C - x)/B| 1.1481e-11 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 1.9882e-07 A
+  input pen-out-BA: altitude 17318.2 km, B/A 57.7, d/A 4.0436e-07 (2^-21.24), 1 - |x/A| 4.1149e-07, 1 - |(C - x)/B| 1.2372e-10 (band 2^-30 = 9.3132e-10), penumbra, outside the band, nearest edge 4.0436e-07 A
+PASS inputs: every one in the penumbra, outside the band and at least 2^-24 A from every edge (24 of 24)
+PASS inputs: 24 penumbra inputs outside the band and at least 2^-24 A from every edge (at least 10, the plan's count for each region)
+PASS the analysis on every input: the first-order distances of x/A and (C - x)/B from +-1 equal the 100-digit values within a relative 7.603e-06 (at most 1e-3)
+  pen-out-AB: 12 inputs, d/A from 1.988e-07 to 1.535e-05; 1 - |(C - x)/B| from 1.075e-11 to 3.545e-10; 1 - |x/A| from 1.973e-07 to 1.528e-05
+  pen-out-BA: 12 inputs, d/A from 1.251e-07 to 3.431e-06; 1 - |(C - x)/B| from 4.010e-12 to 3.409e-10; 1 - |x/A| from 1.258e-07 to 3.458e-06
+PASS margin C-O3: rearth x (1 + 2^-100) moves sin B by 1.268e+30 of (g)'s tolerance (at least 2^20)
+(g)(h) inputs written to the ledger as debris-o/o3gh_inputs.002.tsv, SHA-256 99c12b6ef0f9df920fca35484ad68ab4ad63d74395ccaeae0263c9ebd495546e (24 lanes)
+
+== (g) and (h) at fp64, M1 cft64 ==
+image part-shadow-d8-fp64: reused (manifest names source 2bffa5ceb8f0ec91044ccbeff44a61b4b10f5e896e7ee5e66af21c749f077964); image cce51f742f8896ac2424da52a72153a6f32498b76ed6e603092abc44d6a82a3c
+part shadow fp64: source studies/debris-o/systems/part-shadow-d8.cftl sha256 2bffa5ceb8f0ec91044ccbeff44a61b4b10f5e896e7ee5e66af21c749f077964; image sha256 cce51f742f8896ac2424da52a72153a6f32498b76ed6e603092abc44d6a82a3c; 8 lane params, 3 outputs
+image part-srp-d8-fp64: reused (manifest names source 784efe664962f87f15b7e9263b77dcf8568c7268e3f6220570f6b4937eca6881); image f51310b32810808576aeaacc55b5069b2011f2bd1d684cd58795ca76833b465a
+part srp fp64: source studies/debris-o/systems/part-srp-d8.cftl sha256 784efe664962f87f15b7e9263b77dcf8568c7268e3f6220570f6b4937eca6881; image sha256 f51310b32810808576aeaacc55b5069b2011f2bd1d684cd58795ca76833b465a; 12 lane params, 4 outputs
+M1 shadow cft64: inputs 2aa830d86200dd2424ad98e576a557c71a08b1ea9816c2dea5e2c8531a74f7ed outputs 8443f96e594e8810c9abe274c903c0b1ffa9e5eec3d06b04d07c6c6eeb964dd0; flags word 0x10
+M1 srp cft64: inputs 53960b7011083d5c86e8c01d57f963df0650c144b158d1d9d829b668312e0a77 outputs 4d3b5d35d43476876628d62f52471f4e0b8de5f009f9fc9e1eca21c6b648a883; flags word 0x10
+M1 shadow native64 --cr: inputs 2aa830d86200dd2424ad98e576a557c71a08b1ea9816c2dea5e2c8531a74f7ed outputs 6af9a9fb456a4abb466297f2d0035732e8a0b24deb97a76612adee9aadf016bc; flags word 0x0
+M1 srp native64 --cr: inputs 53960b7011083d5c86e8c01d57f963df0650c144b158d1d9d829b668312e0a77 outputs a24aa946a0118e94594a6bbaa70b0222b1812906a7a6b733c75a8a10ba4725ff; flags word 0x10
+program: shadow segments f6c6e1b57e5427110406a3c5dd5832967b736d6ddfc79b8da30516cbe6666116, srp segments 2f010280bcad3d5b64a106cca972d24c5d3a801edc2eb1910d98b974110dce19; marks 0 and 0
+  (g) binary64 against cft64: ulps median 0 largest 0 (0 of 72 differ)
+  (g) binary64 against native64 --cr: ulps median 0 largest 0 (0 of 72 differ)
+PASS O3 (h) fp64 outside the band, 24 penumbra inputs at least 2^-24 A from every edge: finite on every side, nu within 2^-4 of mpmath's (largest |nu - nu_mp| 9.838e-08; sides program, M1 cft64, M1 native64)
+  (h) fp64: program and M1 cft64 differ on 0 of 24 inputs (no criterion)
+  (h) binary64 outside the band against cft64: ulps median 0 largest 0 (0 of 96 differ; no criterion)
+  (h) binary64 outside the band against native64 --cr: ulps median 0 largest 0 (0 of 96 differ; no criterion)
+PASS O3 (g)(h) fp64 the invalid flag (lane byte bit 0) clear on every input: (g) 0 raised, (h) 0 raised, of 24
+
+== (g) and (h) at fp128, M1 cft128 ==
+image part-shadow-d8-fp128: reused (manifest names source 2bffa5ceb8f0ec91044ccbeff44a61b4b10f5e896e7ee5e66af21c749f077964); image 3bd5c959a401014977705ca6c925c659abd8ce81c404048441cd7080baae9e61
+part shadow fp128: source studies/debris-o/systems/part-shadow-d8.cftl sha256 2bffa5ceb8f0ec91044ccbeff44a61b4b10f5e896e7ee5e66af21c749f077964; image sha256 3bd5c959a401014977705ca6c925c659abd8ce81c404048441cd7080baae9e61; 8 lane params, 3 outputs
+image part-srp-d8-fp128: reused (manifest names source 784efe664962f87f15b7e9263b77dcf8568c7268e3f6220570f6b4937eca6881); image c8eed146c52571f6c2625e296c7aed670cfee4763b6dfbc9683766090e1d99a3
+part srp fp128: source studies/debris-o/systems/part-srp-d8.cftl sha256 784efe664962f87f15b7e9263b77dcf8568c7268e3f6220570f6b4937eca6881; image sha256 c8eed146c52571f6c2625e296c7aed670cfee4763b6dfbc9683766090e1d99a3; 12 lane params, 4 outputs
+M1 shadow cft128: inputs 2aa830d86200dd2424ad98e576a557c71a08b1ea9816c2dea5e2c8531a74f7ed outputs 73beafc664f4289a41da454236bdafa57c0ad16be867805914ec0522b7ba2c1d; flags word 0x10
+M1 srp cft128: inputs 53960b7011083d5c86e8c01d57f963df0650c144b158d1d9d829b668312e0a77 outputs 30a00dd8b405bdf5e11c1131f127be91a6064ced586c0a67d8c0015ccbf7d760; flags word 0x10
+program: shadow segments 99cb961f4ca3a26858fdef93c83bc0257e34fd17b619212c8f963f8ee8c2d2e7, srp segments 72682f4f211521aa40bd4bf91493aa2ab95d0532e84f63c5d41188a7df019d41; marks 0 and 0
+PASS O3 (g) fp128: |program - M1| <= 2^-80 of each component's largest |M1| on all 24 inputs; largest share 0; values differing 0 of 72
+PASS O3 (h) fp128 outside the band, 24 penumbra inputs at least 2^-24 A from every edge: finite on every side, nu within 2^-4 of mpmath's (largest |nu - nu_mp| 3.170e-25; sides program, M1 cft128)
+  (h) fp128: program and M1 cft128 differ on 0 of 24 inputs (no criterion)
+PASS O3 (g)(h) fp128 the invalid flag (lane byte bit 0) clear on every input: (g) 0 raised, (h) 0 raised, of 24
+
+== (g) and (h) at fp256, M1 cft256 ==
+image part-shadow-d8-fp256: reused (manifest names source 2bffa5ceb8f0ec91044ccbeff44a61b4b10f5e896e7ee5e66af21c749f077964); image 99b8bb2368ecb67d1e24045a663a6f00b41724c603e1f0e41197075a29eafd98
+part shadow fp256: source studies/debris-o/systems/part-shadow-d8.cftl sha256 2bffa5ceb8f0ec91044ccbeff44a61b4b10f5e896e7ee5e66af21c749f077964; image sha256 99b8bb2368ecb67d1e24045a663a6f00b41724c603e1f0e41197075a29eafd98; 8 lane params, 3 outputs
+image part-srp-d8-fp256: reused (manifest names source 784efe664962f87f15b7e9263b77dcf8568c7268e3f6220570f6b4937eca6881); image 61d804c63972b1cd9fe37efcaeca8cc09e2e500639be95189ad040871f3214e6
+part srp fp256: source studies/debris-o/systems/part-srp-d8.cftl sha256 784efe664962f87f15b7e9263b77dcf8568c7268e3f6220570f6b4937eca6881; image sha256 61d804c63972b1cd9fe37efcaeca8cc09e2e500639be95189ad040871f3214e6; 12 lane params, 4 outputs
+M1 shadow cft256: inputs 2aa830d86200dd2424ad98e576a557c71a08b1ea9816c2dea5e2c8531a74f7ed outputs 4891c5ae1436394abf7fc1097414fb91feb63e924faff84573fc593bbf91175b; flags word 0x10
+M1 srp cft256: inputs 53960b7011083d5c86e8c01d57f963df0650c144b158d1d9d829b668312e0a77 outputs 77ae54610aab47809ae5ae8a601315caa5761d1ef92a4f2ca017a69e5b1436a2; flags word 0x10
+program: shadow segments 49c92d7a49614364f807d5eaa48b59858142f025ddafe8ed8cc5e6ebe30a47d6, srp segments 3bc637c3f912a7950ec68a66767a89a88321bc690fe67235977eb6a67933f0fb; marks 0 and 0
+PASS O3 (g) fp256: |program - M1| <= 2^-200 of each component's largest |M1| on all 24 inputs; largest share 0; values differing 0 of 72
+PASS O3 (h) fp256 outside the band, 24 penumbra inputs at least 2^-24 A from every edge: finite on every side, nu within 2^-4 of mpmath's (largest |nu - nu_mp| 1.771e-62; sides program, M1 cft256)
+  (h) fp256: program and M1 cft256 differ on 0 of 24 inputs (no criterion)
+PASS O3 (g)(h) fp256 the invalid flag (lane byte bit 0) clear on every input: (g) 0 raised, (h) 0 raised, of 24
+PASS C-O3 (control) rearth x (1 + 2^-100), shadow fp256 on 24 lanes: the criterion FAILS, as it must
+# 14 checks, 0 failed; ended 2026-12-08 12:38:40 -0700 local

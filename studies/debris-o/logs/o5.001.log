@@ -1,0 +1,54 @@
+# o5.001.log, written by o_harness.py (SHA-256 ddbf7024d4e9bcd1843ffb99b1dd99655b1dc8c848c0587f7aa1ad3972518ebb)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with o_compile.py (SHA-256 310322c6175dcc0f2afc68566ceeea5358b07001ecc671fd025438529f1d58de)
+# started 2026-12-07 10:10:13 -0700 local (2026-12-07 17:10:13 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   O5 (DEBRIS-I's I4): the authorities, through the programs' own route (O's part systems, O2's images).
+#   (a) testpo.421: every point whose pair the ephemeris part computes - (target, centre) = (10, 3), (3, 10), (11, 3) and
+#       (3, 11), coordinates 1 to 3, inside DE421's coverage - by part (d) at binary64 and at binary256, at the point's
+#       epoch (t = (JED - 2461329.5) x 86400 s; the sub-interval M1's floor rule takes), the value in AU being the part's
+#       metres divided exactly by 1,000 x DE421's AU (km): |value - testpo's| <= 1e-13 AU at every point (E5's tolerance).
+#       Control (E5's P2b): the Moon's coefficient c_0 of the coordinate the first Moon point tests, in that point's lane,
+#       raised by 1e-3 km: that point must FAIL.
+#   (b) Lasser et al.'s direct tides of the Sun and the Moon, at every tenth of the 2,880 epochs (288): the epoch's time as
+#       M1's lasser3 forms it (TT = GPS + 51.184 s, TDB - TT two-term, binary64), part (d) at that time, then part (c) at
+#       the CRF position (the file's decimal strings, rounded once) with part (d)'s Sun and Moon, at binary64 and binary256:
+#       max over the epochs of |a - a_Lasser| (the norm) < 1e-11 m/s^2 for the Sun and for the Moon (E4's tolerance).
+#       Control: the Moon's GM scaled by (1 + 1e-3) must FAIL the Moon's tide.
+#   (c) reported, no criterion: the program's central term plus degrees 2..N at each program's degree N (parts (a), (b)) at Lasser et al.'s TRF
+#       positions, against their degree-180 field (02gravityfield_itrf.txt: degrees 2..180, the central term added here by
+#       part (a), as E4's T1 compared degrees 2..180): the difference is truncation.
+inputs: testpo.421 aed0bc7f41d5b279dfe39eb264dbb83f702b570237a84ee5c93440ee14619d18; 00orbit_icrf.txt 57bf1735f584ba9c40d0e3854caf3be30c42fde05177af15463a71546156b2e5; 03directTideSun_icrf.txt 8fa2218f7f52b9ef53e9c53be57960ae022e88dab2599aabc411c72125ad5521; 03directTideMoon_icrf.txt 20ba052a965cd5666774455743d9fef78834af65865195358207ae9af415e0cc; 00orbit_itrf.txt ff7d151c16fdfe325d1d3a50ca59d260be73d122711ef2297b6fe98994b1b783; 02gravityfield_itrf.txt dc74fcdefcd8818cde4213938f9bd312e18ffe63e7fbf8471aa0acbf723bb38c
+image part-bodies-d8-fp64: reused (manifest names source 2c68238cdeed596c740b1754c8a71ba01a198cc3233a16507af5713205dbed36); image 390d8a297f74f7172774bee3cc831c04dee70757a231ed9e5ea8e937a01984b0
+part bodies fp64: source studies/debris-o/systems/part-bodies-d8.cftl sha256 2c68238cdeed596c740b1754c8a71ba01a198cc3233a16507af5713205dbed36; image sha256 390d8a297f74f7172774bee3cc831c04dee70757a231ed9e5ea8e937a01984b0; 120 lane params, 6 outputs
+PASS O5 (a) fp64: 16 testpo points (16 epochs), largest |value - testpo| 3.164e-16 AU <= 1e-13
+PASS O5 (a) fp64 control P2b: the Moon's c_0 of coordinate 3 raised 1e-3 km at JED 4835031/2: |value - testpo| 6.685e-12 AU FAILS 1e-13
+image part-bodies-d8-fp256: reused (manifest names source 2c68238cdeed596c740b1754c8a71ba01a198cc3233a16507af5713205dbed36); image b717fd239faecf1822ef5b99071614b99e0e8dd52d4bc99b33f922ccd661251c
+part bodies fp256: source studies/debris-o/systems/part-bodies-d8.cftl sha256 2c68238cdeed596c740b1754c8a71ba01a198cc3233a16507af5713205dbed36; image sha256 b717fd239faecf1822ef5b99071614b99e0e8dd52d4bc99b33f922ccd661251c; 120 lane params, 6 outputs
+PASS O5 (a) fp256: 16 testpo points (16 epochs), largest |value - testpo| 2.173e-16 AU <= 1e-13
+PASS O5 (a) fp256 control P2b: the Moon's c_0 of coordinate 3 raised 1e-3 km at JED 4835031/2: |value - testpo| 6.685e-12 AU FAILS 1e-13
+PASS the benchmark files hold 2,880 epochs each
+image part-bodies-d8-fp64: reused (manifest names source 2c68238cdeed596c740b1754c8a71ba01a198cc3233a16507af5713205dbed36); image 390d8a297f74f7172774bee3cc831c04dee70757a231ed9e5ea8e937a01984b0
+part bodies fp64: source studies/debris-o/systems/part-bodies-d8.cftl sha256 2c68238cdeed596c740b1754c8a71ba01a198cc3233a16507af5713205dbed36; image sha256 390d8a297f74f7172774bee3cc831c04dee70757a231ed9e5ea8e937a01984b0; 120 lane params, 6 outputs
+image part-tides-d8-fp64: reused (manifest names source 182c21b82dc160c5f4373efa4693254324a3bdbd228b439ac729ebec425e5ae8); image 5dbbed8a52bee608d8b5b4c6fda1765cca58e1aa9cc7a7cd53abc02a0c72a0ba
+part tides fp64: source studies/debris-o/systems/part-tides-d8.cftl sha256 182c21b82dc160c5f4373efa4693254324a3bdbd228b439ac729ebec425e5ae8; image sha256 5dbbed8a52bee608d8b5b4c6fda1765cca58e1aa9cc7a7cd53abc02a0c72a0ba; 11 lane params, 6 outputs
+PASS O5 (b) fp64 Sun: max |da| 1.165e-17 m/s^2 < 1e-11 over 288 epochs
+PASS O5 (b) fp64 Moon: max |da| 3.913e-16 m/s^2 < 1e-11 over 288 epochs
+PASS O5 (b) fp64 control: the Moon's GM x (1 + 1e-3): max |da| 1.152e-09 m/s^2 FAILS 1e-11
+image part-bodies-d8-fp256: reused (manifest names source 2c68238cdeed596c740b1754c8a71ba01a198cc3233a16507af5713205dbed36); image b717fd239faecf1822ef5b99071614b99e0e8dd52d4bc99b33f922ccd661251c
+part bodies fp256: source studies/debris-o/systems/part-bodies-d8.cftl sha256 2c68238cdeed596c740b1754c8a71ba01a198cc3233a16507af5713205dbed36; image sha256 b717fd239faecf1822ef5b99071614b99e0e8dd52d4bc99b33f922ccd661251c; 120 lane params, 6 outputs
+image part-tides-d8-fp256: reused (manifest names source 182c21b82dc160c5f4373efa4693254324a3bdbd228b439ac729ebec425e5ae8); image a4ebbfb786d3cd418f1eb56dccd4e6ca92b30f4bf9cd9d0a8ddd5e40fc4c315c
+part tides fp256: source studies/debris-o/systems/part-tides-d8.cftl sha256 182c21b82dc160c5f4373efa4693254324a3bdbd228b439ac729ebec425e5ae8; image sha256 a4ebbfb786d3cd418f1eb56dccd4e6ca92b30f4bf9cd9d0a8ddd5e40fc4c315c; 11 lane params, 6 outputs
+PASS O5 (b) fp256 Sun: max |da| 1.044e-17 m/s^2 < 1e-11 over 288 epochs
+PASS O5 (b) fp256 Moon: max |da| 3.913e-16 m/s^2 < 1e-11 over 288 epochs
+PASS O5 (b) fp256 control: the Moon's GM x (1 + 1e-3): max |da| 1.152e-09 m/s^2 FAILS 1e-11
+image part-grav-d8-fp64: reused (manifest names source c0f1f3c3779d0f2fa66cb68fcb993c830eb2084dfaee7816b952b0699eca4581); image 9d35296a727cc5302437ef1a6dfd92bd8790d33f9a7192c6f641bd7ab039bd1c
+part grav fp64: source studies/debris-o/systems/part-grav-d8.cftl sha256 c0f1f3c3779d0f2fa66cb68fcb993c830eb2084dfaee7816b952b0699eca4581; image sha256 9d35296a727cc5302437ef1a6dfd92bd8790d33f9a7192c6f641bd7ab039bd1c; 285 lane params, 3 outputs
+O5 (c) reported, fp64: degrees 2..8 against Lasser et al.'s 2..180 at 288 TRF epochs: largest |da| 1.549e-04 m/s^2 (truncation, no criterion)
+image part-grav-d12-fp64: reused (manifest names source 084f4210543f0362bd00944516adece56747417cfda352653f052df12f1fd101); image 8378f21bccce0caecb8036f14fad39aa5bfa8df5095a4fd14d142c13bd1a3e8c
+part grav fp64: source studies/debris-o/systems/part-grav-d12.cftl sha256 084f4210543f0362bd00944516adece56747417cfda352653f052df12f1fd101; image sha256 8378f21bccce0caecb8036f14fad39aa5bfa8df5095a4fd14d142c13bd1a3e8c; 595 lane params, 3 outputs
+O5 (c) reported, fp64: degrees 2..12 against Lasser et al.'s 2..180 at 288 TRF epochs: largest |da| 1.145e-04 m/s^2 (truncation, no criterion)
+# 11 checks, 0 failed; ended 2026-12-07 10:10:44 -0700 local

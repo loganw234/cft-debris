@@ -1,0 +1,101 @@
+# o_c.001.log, written by o_clock.py (SHA-256 8f916240f567c5b79a53fba3a20e41b6cbb3b6efde6556e51ae8824b0e5cedb4)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-12-07 07:36:28 -0700 local (2026-12-07 14:36:28 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   O-C, the clock check (DEBRIS-O plan, section 9): a measurement with no pass condition, from the ledger's
+#   records only (paths below relative to the ledger). f = the wall-clock span / the CLOCK_MONOTONIC span of one span on
+#   both of cft-gpu's clocks; f > 1 means the monotonic clock ran slow. The wall clock is taken as the one that kept real
+#   time (DEBRIS-N's section 3, INFERRED for these earlier periods, not measured here).
+#    J-1 (the plan's form; J2's factor): for each J2 process that exited 0 (debris-j/gpu/r1/logs/gpu_j2.001.log; 15 processes), w = j_harness.py's
+#       wall time (its run line, time.time() around the process, printed to 0.1 s) and m = j_run's timed span (REPORT
+#       timed_end_ns - timed_start_ns in debris-j/gpu/r1/out/j2.001/<tag>.stdout.txt); the model w = a_g + f m, ordinary least squares,
+#       one intercept a_g a format (the set-up), one common slope f; f's 95% interval from the residuals (t at n - 4
+#       degrees of freedom). Each format's own fit (w = a + f m, n - 2 degrees of freedom) is reported beside.
+#    J-2 (a check, the J2 session's span): ordinary least squares of each J2 process's utc_start (j2.json, wall clock,
+#       whole seconds) on its timed_start_ns, over all 18 processes, and of utc_end on timed_end_ns; slope and 95% interval.
+#    J-3 (J3, beyond section 9's list, under its rule "wherever a record gives one span on both clocks"): for each J3
+#       process (debris-j/gpu/r1/logs/gpu_j3.001.log), the bound f <= w / m (set-up >= 0) and the estimate f = (w - a_g) / m with a_g J-1's
+#       intercept for the format; uncertainty (3 s + 1 s) / m plus a_g's 95% half-width / m.
+#    M-1 (DEBRIS-M's G tracks, debris-m/gpu/wk/wk): for each track, each piece's successful attempt (manifest.tsv, kind run):
+#       launch_unix (m_gsvc.py's time.time() at the launch) against the attempt's timed_start_ns, and end_unix against
+#       timed_end_ns; ordinary least squares slope over the whole run, with its 95% interval.
+#    M-2 (hour by hour): for each track and piece p with p + 6 also recorded, f = (launch[p+6] - launch[p]) /
+#       (ts[p+6] - ts[p]) on the successful attempts; its uncertainty u = (3 s, the wall clock's largest
+#       step, + 1 s, the set-up's variation) / the monotonic span. Reported: the range and median of f, and the
+#       windows with |f - 1| > u.
+#    Corrections (where a factor departs from 1 by more than its uncertainty):
+#       J2's X (object-seconds a second on the monotonic span) becomes X / f with J-1's f, if |f - 1| > its 95%
+#       half-width; J3's real-time factors likewise with J-3's estimate;
+#       DEBRIS-M's call times: every attempt's call_max (REPORT call_max_ns, and an ABORT line's time if larger) times
+#       the factor of the M-2 window of its track whose monotonic span contains its timed_start (the window whose middle
+#       is nearest; outside every window, the nearest window), where that window's |f - 1| > u; reported: DEBRIS-M's
+#       L1(c) figures recounted (attempts with a call of 1,000 ms or more, the longest call, the good pieces' largest
+#       call a track) before and after.
+#    Where no record carries a span on both clocks, the factor is "not determined", with that limit.
+input debris-j/gpu/r1/logs/gpu_j2.001.log SHA-256 723fc833c81423f59f8f3d68dcbe2c61190a641fc773e34107090a9c22f1f3fc
+input debris-j/gpu/r1/logs/gpu_j3.001.log SHA-256 0fbc2387d1503dd0b06ecbc08348950f0d2aa16e41ab84765e773e414855bc48
+input debris-m/gpu/wk/wk/manifest.tsv SHA-256 ebd5ed904a4a42e87389f85e50616088dbea01893735ca311e92711054c4455c
+J2: 18 run lines in the log, 18 rows in j2.json
+  J2 j2-fp64-B512-r1-a1: exit 0, wall 62.5 s, monotonic 61.481 s, w - m 1.02 s
+  J2 j2-fp64-B2048-r1-a1: exit 0, wall 64.4 s, monotonic 63.270 s, w - m 1.13 s
+  J2 j2-fp64-B8192-r1-a1: exit 0, wall 127.7 s, monotonic 126.443 s, w - m 1.26 s
+  J2 j2-fp64-B32768-r1-a1: exit 6, wall 3.2 s, monotonic 2.164 s, w - m 1.04 s
+  J2 j2-fp128-B512-r1-a1: exit 0, wall 75.3 s, monotonic 74.278 s, w - m 1.02 s
+  J2 j2-fp128-B2048-r1-a1: exit 0, wall 78.9 s, monotonic 77.663 s, w - m 1.24 s
+  J2 j2-fp128-B8192-r1-a1: exit 0, wall 156.0 s, monotonic 154.568 s, w - m 1.43 s
+  J2 j2-fp128-B32768-r1-a1: exit 6, wall 4.0 s, monotonic 2.555 s, w - m 1.45 s
+  J2 j2-fp256-B512-r1-a1: exit 0, wall 107.0 s, monotonic 105.852 s, w - m 1.15 s
+  J2 j2-fp256-B2048-r1-a1: exit 0, wall 111.3 s, monotonic 109.835 s, w - m 1.47 s
+  J2 j2-fp256-B8192-r1-a1: exit 0, wall 58.8 s, monotonic 57.666 s, w - m 1.13 s
+  J2 j2-fp256-B32768-r1-a1: exit 6, wall 5.6 s, monotonic 3.667 s, w - m 1.93 s
+  J2 j2-fp128-B8192-r2-a1: exit 0, wall 155.7 s, monotonic 154.218 s, w - m 1.48 s
+  J2 j2-fp128-B8192-r3-a1: exit 0, wall 155.6 s, monotonic 154.152 s, w - m 1.45 s
+  J2 j2-fp256-B2048-r2-a1: exit 0, wall 110.6 s, monotonic 109.718 s, w - m 0.88 s
+  J2 j2-fp256-B2048-r3-a1: exit 0, wall 110.9 s, monotonic 109.686 s, w - m 1.21 s
+  J2 j2-fp64-B8192-r2-a1: exit 0, wall 127.5 s, monotonic 126.190 s, w - m 1.31 s
+  J2 j2-fp64-B8192-r3-a1: exit 0, wall 127.7 s, monotonic 126.351 s, w - m 1.35 s
+FIG J-1 J2's factor (pooled, one intercept a format): f = 1.00351 +/- 0.00260 (95%, 11 dof, n 15); residual sd 0.142 s
+  J-1 intercept fp128: a = 0.892 +/- 0.349 s
+  J-1 intercept fp256: a = 0.822 +/- 0.292 s
+  J-1 intercept fp64: a = 0.859 +/- 0.297 s
+FIG J-1 fp128 alone: f = 1.00418 +/- 0.00314 (95%, 3 dof, n 5), a = 0.810 s
+FIG J-1 fp256 alone: f = 1.00091 +/- 0.01664 (95%, 3 dof, n 5), a = 1.079 s
+FIG J-1 fp64 alone: f = 1.00363 +/- 0.00260 (95%, 3 dof, n 5), a = 0.847 s
+FIG J-2 the J2 session (1551 s of monotonic time from the first timed start to the last): utc_start on timed_start: f = 1.00407 +/- 0.00041 (95%, 16 dof, n 18); utc_end on timed_end: f = 1.00380 +/- 0.00033 (95%, 16 dof, n 18)
+J-1: |f - 1| = 0.00351 > its 95% half-width 0.00260: J2's X corrected (X / f)
+  J2 X j2-fp64-B512-r1-a1: 59959.7 obj-s/s on the monotonic span, 59749.6 corrected
+  J2 X j2-fp64-B2048-r1-a1: 233058.6 obj-s/s on the monotonic span, 232242.3 corrected
+  J2 X j2-fp64-B8192-r1-a1: 233236.6 obj-s/s on the monotonic span, 232419.7 corrected
+  J2 X j2-fp128-B512-r1-a1: 49630.0 obj-s/s on the monotonic span, 49456.1 corrected
+  J2 X j2-fp128-B2048-r1-a1: 189867.4 obj-s/s on the monotonic span, 189202.3 corrected
+  J2 X j2-fp128-B8192-r1-a1: 190797.0 obj-s/s on the monotonic span, 190128.8 corrected
+  J2 X j2-fp256-B512-r1-a1: 34826.1 obj-s/s on the monotonic span, 34704.1 corrected
+  J2 X j2-fp256-B2048-r1-a1: 134252.7 obj-s/s on the monotonic span, 133782.5 corrected
+  J2 X j2-fp256-B8192-r1-a1: 134246.5 obj-s/s on the monotonic span, 133776.3 corrected
+  J2 X j2-fp128-B8192-r2-a1: 191230.8 obj-s/s on the monotonic span, 190561.0 corrected
+  J2 X j2-fp128-B8192-r3-a1: 191312.7 obj-s/s on the monotonic span, 190642.6 corrected
+  J2 X j2-fp256-B2048-r2-a1: 134394.9 obj-s/s on the monotonic span, 133924.2 corrected
+  J2 X j2-fp256-B2048-r3-a1: 134434.1 obj-s/s on the monotonic span, 133963.3 corrected
+  J2 X j2-fp64-B8192-r2-a1: 233704.4 obj-s/s on the monotonic span, 232885.9 corrected
+  J2 X j2-fp64-B8192-r3-a1: 233407.4 obj-s/s on the monotonic span, 232589.9 corrected
+FIG J-3 j3-fp256: exit 0, wall 2597.1 s, monotonic 2583.479 s; bound f <= 1.00527; estimate f = 1.00495 +/- 0.00166 (J-1's intercept 0.822 s)
+FIG J-3 j3-fp64: exit 0, wall 1507.2 s, monotonic 1499.754 s; bound f <= 1.00497; estimate f = 1.00439 +/- 0.00287 (J-1's intercept 0.859 s)
+  J3 fp256: 33.44 times real time on the monotonic span; 33.28 corrected (/ f)
+  J3 fp64: 57.61 times real time on the monotonic span; 57.36 corrected (/ f)
+FIG M-1 G256: 360 pieces over 208488 s of monotonic time; launch on timed_start: f = 1.03155 +/- 0.00042 (95%, 358 dof, n 360), residual sd 245.487 s; end on timed_end: f = 1.03155 +/- 0.00042 (95%, 358 dof, n 360)
+FIG M-2 G256: 354 hour windows; f from 0.99993 to 1.07101, median 1.03722; u 0.00068 to 0.00347; 335 windows with |f - 1| > u
+  M-2 G256 pieces 0 to 32 (window starts 11-27 17:58 to 11-27 23:18 local): f 1.00273 to 1.04411
+  M-2 G256 pieces 34 to 92 (window starts 11-27 23:50 to 11-28 09:18 local): f 1.00162 to 1.06611
+  M-2 G256 pieces 102 to 235 (window starts 11-28 10:58 to 11-29 09:08 local): f 1.00122 to 1.07101
+  M-2 G256 pieces 245 to 353 (window starts 11-29 10:48 to 11-30 04:48 local): f 1.00119 to 1.05627
+FIG M-1 G64: 360 pieces over 208489 s of monotonic time; launch on timed_start: f = 1.03155 +/- 0.00042 (95%, 358 dof, n 360), residual sd 245.529 s; end on timed_end: f = 1.03155 +/- 0.00042 (95%, 358 dof, n 360)
+FIG M-2 G64: 354 hour windows; f from 0.99992 to 1.07098, median 1.03734; u 0.00088 to 0.00160; 335 windows with |f - 1| > u
+  M-2 G64 pieces 0 to 32 (window starts 11-27 17:58 to 11-27 23:18 local): f 1.00274 to 1.04410
+  M-2 G64 pieces 34 to 92 (window starts 11-27 23:39 to 11-28 09:18 local): f 1.00160 to 1.06565
+  M-2 G64 pieces 102 to 235 (window starts 11-28 10:58 to 11-29 09:08 local): f 1.00122 to 1.07098
+  M-2 G64 pieces 245 to 353 (window starts 11-29 10:48 to 11-30 04:48 local): f 1.00116 to 1.05576
+DEBRIS-M's L1(c) recounted, before and after the correction:
+FIG M-calls G256: 405 attempts read, 385 corrected; calls of 1,000 ms or more: 45 before, 45 after; the longest call 53034.8 ms before, 54002.1 after; the good attempts' largest call 493.2 ms before, 494.1 after
+FIG M-calls G64: 389 attempts read, 369 corrected; calls of 1,000 ms or more: 29 before, 29 after; the longest call 3778.1 ms before, 3880.2 after; the good attempts' largest call 691.7 ms before, 713.5 after
+# 0 checks, 0 failed; ended 2026-12-07 07:36:34 -0700 local

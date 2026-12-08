@@ -1,0 +1,57 @@
+# o2_parts.001.log, written by o_harness.py (SHA-256 cc9e01dcdb19c8e28445193bdd40aaa5daf9366f763652b1cce74b06614840d7)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with o_compile.py (SHA-256 310322c6175dcc0f2afc68566ceeea5358b07001ecc671fd025438529f1d58de)
+# started 2026-12-07 09:37:19 -0700 local (2026-12-07 16:37:19 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   O2 (part systems; DEBRIS-I's I1 for its parts): each part system of the programs (central, grav at each
+#   program's degree, tides, bodies, frame, drag, and DEBRIS-O's shadow and srp; maps whose inputs and data are lane
+#   params) against lang.run, at binary32, binary64, binary128 and binary256: 16 lanes (the test seed's first 16 for
+#   central, grav, tides, drag, shadow and srp, the last three with M1's Sun at T_s and the seed's own cram; the first 16
+#   stage times for bodies and frame), two runs of two segments of 40 steps, every lane param rewritten by the driver at
+#   each run's start; criterion (a) of O2 (states bit for bit by the NaN rule, lane bytes [7:5] clear and [4:0] the
+#   definition's flags; a marked lane replayed, its guess counted).
+  compile part-central-d8-fp32 (O-part): source studies/debris-o/systems/part-central-d8.cftl sha256 7a4b607a6526f28fa34b49136703e21658819e34685ca05b58c48ad5d296507a, fp32 at sw:512, cap 600 CPU-s by cycles; pid 51644
+  part-central-d8-fp32: compiled; image e83fb0e24807a6936610f8b89e6c0c027bc21783ea62ba9ceb5d2caa9f3013b0; 378 instructions, bank 36 (0 params + 0 consts + 36 words), scratch 7 (3 state + 4 lane + 0 spills), depth 512; 0.9 CPU-s by cycles, 0.9 s wall
+part central fp32: source studies/debris-o/systems/part-central-d8.cftl sha256 7a4b607a6526f28fa34b49136703e21658819e34685ca05b58c48ad5d296507a; image sha256 e83fb0e24807a6936610f8b89e6c0c027bc21783ea62ba9ceb5d2caa9f3013b0; 4 lane params, 3 outputs
+driver: runs 8b6f37b77ad4bef67668d4ef0b5524a13fbbb5b860a2fb0213bd03ee2499ac10 init cc26fba121ac283e2611105357d81c75daee23d7c024489b9bf8a830bcf3a46f segments eb351fccb801d05d379ed52607c8c1911861cbf561be65cf7a3358f9befaf507
+PASS O2 part central d8 fp32 (a): 64 lane-segments equal lang.run, marks 0 (file 0), wrong guesses 0
+  compile part-central-d8-fp64 (O-part): source studies/debris-o/systems/part-central-d8.cftl sha256 7a4b607a6526f28fa34b49136703e21658819e34685ca05b58c48ad5d296507a, fp64 at sw:512, cap 600 CPU-s by cycles; pid 5484
+  part-central-d8-fp64: compiled; image fc0375f91d7eade7a22336ef1fb6833fb1d019955a24c9b7cf6003367cc8f0a6; 383 instructions, bank 38 (0 params + 0 consts + 38 words), scratch 7 (3 state + 4 lane + 0 spills), depth 512; 0.9 CPU-s by cycles, 1.0 s wall
+part central fp64: source studies/debris-o/systems/part-central-d8.cftl sha256 7a4b607a6526f28fa34b49136703e21658819e34685ca05b58c48ad5d296507a; image sha256 fc0375f91d7eade7a22336ef1fb6833fb1d019955a24c9b7cf6003367cc8f0a6; 4 lane params, 3 outputs
+driver: runs 5939d54e26cc43cf101d0b9051487e2e065e3924e30cbceaf8e3c23b965bf147 init 7fabe9ba3116f3d5991e5c679e2c9f4306604811cfa386165590ad0c75465483 segments a198ee68189cc45ebb77333869b1951a805bccd95c0fb739fa171171e251ea58
+PASS O2 part central d8 fp64 (a): 64 lane-segments equal lang.run, marks 0 (file 0), wrong guesses 0
+  compile part-central-d8-fp128 (O-part): source studies/debris-o/systems/part-central-d8.cftl sha256 7a4b607a6526f28fa34b49136703e21658819e34685ca05b58c48ad5d296507a, fp128 at sw:512, cap 600 CPU-s by cycles; pid 61820
+  part-central-d8-fp128: compiled; image 8a067690118a770ec6a4734ba08ca83dfc5cb52974150b1de08e64ebd2eb8528; 388 instructions, bank 38 (0 params + 0 consts + 38 words), scratch 7 (3 state + 4 lane + 0 spills), depth 512; 0.9 CPU-s by cycles, 0.9 s wall
+part central fp128: source studies/debris-o/systems/part-central-d8.cftl sha256 7a4b607a6526f28fa34b49136703e21658819e34685ca05b58c48ad5d296507a; image sha256 8a067690118a770ec6a4734ba08ca83dfc5cb52974150b1de08e64ebd2eb8528; 4 lane params, 3 outputs
+driver: runs baf1046421eda30c4b2bb7d31a684bc1483dddcc751da9b618eb3b6e395b9953 init c828c6c45eb76c80a7cb886385f921d709d997c1a42f1a499ab7dafb4b3db06b segments 6a18edc6358f975fc99c738fc5189981db6e66b4f2a20afa628e3bba3c262446
+PASS O2 part central d8 fp128 (a): 64 lane-segments equal lang.run, marks 0 (file 0), wrong guesses 0
+  compile part-central-d8-fp256 (O-part): source studies/debris-o/systems/part-central-d8.cftl sha256 7a4b607a6526f28fa34b49136703e21658819e34685ca05b58c48ad5d296507a, fp256 at sw:512, cap 600 CPU-s by cycles; pid 30088
+  part-central-d8-fp256: compiled; image a7aca97e112f4d3f3a7dcbfac0ee6f3bca0ba275dce1e96276ce8c6a4010d52b; 393 instructions, bank 38 (0 params + 0 consts + 38 words), scratch 7 (3 state + 4 lane + 0 spills), depth 512; 1.7 CPU-s by cycles, 2.1 s wall
+part central fp256: source studies/debris-o/systems/part-central-d8.cftl sha256 7a4b607a6526f28fa34b49136703e21658819e34685ca05b58c48ad5d296507a; image sha256 a7aca97e112f4d3f3a7dcbfac0ee6f3bca0ba275dce1e96276ce8c6a4010d52b; 4 lane params, 3 outputs
+driver: runs 19f6182d929bf32c7e52da1c9e2f693958b13f8623619ecc2f19f9a98a75e7cb init ec570e178128f6c98e6b4d9eb40d95b830a7b3416cae5f084f8cc8e23b610061 segments f0abdcaf7228e728d9900b06301be2b8ad0a92e42f9809449a4d3dad802793a8
+PASS O2 part central d8 fp256 (a): 64 lane-segments equal lang.run, marks 0 (file 0), wrong guesses 0
+  compile part-grav-d8-fp32 (O-part): source studies/debris-o/systems/part-grav-d8.cftl sha256 c0f1f3c3779d0f2fa66cb68fcb993c830eb2084dfaee7816b952b0699eca4581, fp32 at sw:512, cap 600 CPU-s by cycles; pid 30568
+  part-grav-d8-fp32: compiled; image 17ca0c76e522af8c04e64fc8c1727219a4e611803c7d0f6fe48af087bb25061a; 2450 instructions, bank 37 (0 params + 1 consts + 36 words), scratch 370 (3 state + 285 lane + 82 spills), depth 512; 3.6 CPU-s by cycles, 4.5 s wall
+part grav fp32: source studies/debris-o/systems/part-grav-d8.cftl sha256 c0f1f3c3779d0f2fa66cb68fcb993c830eb2084dfaee7816b952b0699eca4581; image sha256 17ca0c76e522af8c04e64fc8c1727219a4e611803c7d0f6fe48af087bb25061a; 285 lane params, 3 outputs
+driver: runs 85730a94c31e437a79c78577e66a6a66a1f148f6fbd258cbc5c676f9f4606838 init 905afd8b583c13b5c06d43743d973541c0c455d95cb80c5e4eb2c0392bb96dc4 segments 61c6974b12eaa4082ee55be06118a73978eb3ff6af852afdc5281ccc5683607d
+PASS O2 part grav d8 fp32 (a): 64 lane-segments equal lang.run, marks 0 (file 0), wrong guesses 0
+  compile part-grav-d8-fp64 (O-part): source studies/debris-o/systems/part-grav-d8.cftl sha256 c0f1f3c3779d0f2fa66cb68fcb993c830eb2084dfaee7816b952b0699eca4581, fp64 at sw:512, cap 600 CPU-s by cycles; pid 36056
+  part-grav-d8-fp64: compiled; image 9d35296a727cc5302437ef1a6dfd92bd8790d33f9a7192c6f641bd7ab039bd1c; 2463 instructions, bank 39 (0 params + 1 consts + 38 words), scratch 370 (3 state + 285 lane + 82 spills), depth 512; 3.7 CPU-s by cycles, 4.3 s wall
+part grav fp64: source studies/debris-o/systems/part-grav-d8.cftl sha256 c0f1f3c3779d0f2fa66cb68fcb993c830eb2084dfaee7816b952b0699eca4581; image sha256 9d35296a727cc5302437ef1a6dfd92bd8790d33f9a7192c6f641bd7ab039bd1c; 285 lane params, 3 outputs
+driver: runs 2a1281874731f7e0c789162fa566e7713420ec3bb01d427090211833b300a2b0 init ca5ef9dd0755b6aee9144d587103362a4e2683fd499d37dbc9b39ed1f7696607 segments a5db0f4ae86d1a418d7567e0ca85d05facd97dd37dfff3f316f65deebd2549cc
+PASS O2 part grav d8 fp64 (a): 64 lane-segments equal lang.run, marks 0 (file 0), wrong guesses 0
+  compile part-grav-d8-fp128 (O-part): source studies/debris-o/systems/part-grav-d8.cftl sha256 c0f1f3c3779d0f2fa66cb68fcb993c830eb2084dfaee7816b952b0699eca4581, fp128 at sw:512, cap 600 CPU-s by cycles; pid 35700
+  part-grav-d8-fp128: compiled; image 98d7c96154e0e116b4ed6fcc05e03e9a580ef8797c50ddefb3bd15e1733125f4; 2470 instructions, bank 39 (0 params + 1 consts + 38 words), scratch 370 (3 state + 285 lane + 82 spills), depth 512; 3.7 CPU-s by cycles, 4.5 s wall
+part grav fp128: source studies/debris-o/systems/part-grav-d8.cftl sha256 c0f1f3c3779d0f2fa66cb68fcb993c830eb2084dfaee7816b952b0699eca4581; image sha256 98d7c96154e0e116b4ed6fcc05e03e9a580ef8797c50ddefb3bd15e1733125f4; 285 lane params, 3 outputs
+driver: runs 265c9b77d34b5a71bd77e8deb02c3f09a1bcc177f9b7446f2d3eeb4d336d8aa4 init 01352521806f6229bc7e9167a10a3c46fa5f1b9b8a434c5410956d84d3a83df0 segments 97e97eb029b176e9ed508da1d6e7e04a152e953fc8230a00b21a35beea31c0ba
+PASS O2 part grav d8 fp128 (a): 64 lane-segments equal lang.run, marks 0 (file 0), wrong guesses 0
+  compile part-grav-d8-fp256 (O-part): source studies/debris-o/systems/part-grav-d8.cftl sha256 c0f1f3c3779d0f2fa66cb68fcb993c830eb2084dfaee7816b952b0699eca4581, fp256 at sw:512, cap 600 CPU-s by cycles; pid 20836
+  part-grav-d8-fp256: compiled; image 6f7314baa2e789a4d5b3a7b03baaa99ace19aa9454b75bd4526e6f598ad96b2f; 2477 instructions, bank 39 (0 params + 1 consts + 38 words), scratch 370 (3 state + 285 lane + 82 spills), depth 512; 4.5 CPU-s by cycles, 5.6 s wall
+part grav fp256: source studies/debris-o/systems/part-grav-d8.cftl sha256 c0f1f3c3779d0f2fa66cb68fcb993c830eb2084dfaee7816b952b0699eca4581; image sha256 6f7314baa2e789a4d5b3a7b03baaa99ace19aa9454b75bd4526e6f598ad96b2f; 285 lane params, 3 outputs
+driver: runs 856039df46290d6b04c4ecfd1eb902e1e146b84d11fe3f799de096f348ae7dd9 init 611fb091bae4be73e83425e2d9dd3ad0956baff7a052295b4a8127f5dd96bae5 segments 912241ee9d3b08ae41496099fe77fb3834f5b4db2929d37409e6c2bb4caaf1bd
+PASS O2 part grav d8 fp256 (a): 64 lane-segments equal lang.run, marks 0 (file 0), wrong guesses 0
+  compile part-grav-d12-fp32 (O-part): source studies/debris-o/systems/part-grav-d12.cftl sha256 084f4210543f0362bd00944516adece56747417cfda352653f052df12f1fd101, fp32 at sw:512, cap 600 CPU-s by cycles; pid 57800
+  part-grav-d12-fp32: refused scratch-capacity: cftc: refused scratch-capacity: studies/debris-o/systems/part-grav-d12.cftl: this program needs 782 scratch slots a lane (3 state, 595 lane params, 184 spills) and sw:512 has 512; image -; - instructions, bank - (- params + - consts + - words), scratch - (- state + - lane + - spills), depth -; 10.9 CPU-s by cycles, 14.6 s wall

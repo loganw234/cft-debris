@@ -1,0 +1,249 @@
+# phase2.001.log, written by o_analyze.py (SHA-256 773f10c4b711eb9ab4ed8027ef0dfbe07eb525c318f2ab007b77de1209615cb6)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with o_compile.py (SHA-256 310322c6175dcc0f2afc68566ceeea5358b07001ecc671fd025438529f1d58de)
+# with i_analyze.py (SHA-256 71e72f51de5bce70dc0cd8d2bfb21370614b2018721bde9f4a33e67a34995df1)
+# with o_harness.py (SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059)
+# started 2026-12-08 12:04:58 -0700 local (2026-12-08 19:04:58 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   Phase 2 (DEBRIS-O, on the desktop, from the box's records as the lead copied them), fixed before the data
+#   (the plan's sections 7, 8 and 10; tests/i_analyze.py's I3 criterion unchanged):
+#   M  every marks file of the box's program runs (out/o4/prog-*.marks.bin, out/o6/*.marks.bin) is read; each record is
+#      replayed by lang.run (the archive's reference interpreter) from its boundary state with its run's bank values; a
+#      lane whose replay differs is void from that segment on, and redone on the desktop (more than 10 such lanes: the
+#      lead is asked first). A criterion is evaluated only on unmarked or replayed-equal states.
+#   O4 for each program (S, and F where built) at each format its image compiled: |program - M1 at the program's forces,
+#      the matching kind| <= 64 n 2^-p S + T_frame at each of the 144 boundaries (every 40 steps of 5,760) for each of the
+#      64 objects, component by component (positions S = 7e6 m, T_frame = 1e-3 m; velocities S = 8e3 m/s, T_frame =
+#      1e-6 m/s); binary64 / cft64, binary128 / cft128, binary256 / cft256; binary64 / native64 --cr beside; t exact.
+#      Measurements: the share of each tolerance used (median, largest); binary64 against binary256 at 1, 6 and 24 h.
+#   C  the controls at binary256, each margin asserted from M1 alone BEFORE the program's records are read: C-O4 (M1
+#      --srp 0 against --srp 1 at cft256) and C-O5 (M1 at degree N - 1 against N) must pass 10 times I3's criterion for
+#      at least one component of one object at one boundary; a control whose margin holds must then FAIL its criterion
+#      against the program at binary256 (at least one component over its tolerance) to be passed; a margin not met makes
+#      its control void, never passed; if C-O5 is void for a program above degree 8, C-O5b (M1 at degree 7) is judged in
+#      its place under the same rule.
+#   O7 the gap (M1 alone, no criterion; a difference between two models, never an error): M1 at each program's forces
+#      against M1's full model, native64 --cr and cft64, at 1, 6 and 24 h: the median and largest position difference, its
+#      radial, along-track and cross-track parts (in the program-forces run's frame), and by perigee band (the ledger's
+#      debris-o/o4_sample.tsv).
+#   O6 the rates (box_o6's runs files, logs/box_o6.runs.*.jsonl, one line a run; a second window's file read beside the
+#      first's): X per configuration and W, validity, foreign load; the ratios, each a rate against
+#      a rate: each program against M1 at its forces (binary64 / cft64, binary128 / cft128, binary256 / cft256; binary64 /
+#      native64 beside), each program at binary256 against M1's full model at cft256 (route A's like-for-like ratio when F
+#      is the full model), M1 at a program's forces against M1's full model at cft256; X(18) / (18 X(1)), X(36) / X(18).
+#   Per-object tables go to the ledger's debris-o/phase2/, never the repository.
+#   i_analyze.py - cft-debris DEBRIS-I: I3's criteria and measurements, the model gap and I5's statistics, from the
+#   records of the program's driver (tests/i_run.c) and of M1's side (tests/m1i.c), on the desktop or from the box.
+#   
+#   cft-debris, MIT licence (see LICENSE at the repository root). Written by DEBRIS-I, 2026-11-23.
+#   
+#   I3's criterion (the plan's, fixed before the data): at every segment boundary (every 40 steps), for every object,
+#       |program at p - M1 at the matching kind| <= T_round(p, n) + T_frame, component by component,
+#       T_round(p, n) = 64 n 2^-p S, n the steps so far, p = 53, 113 or 237;
+#       positions S = 7e6 m, T_frame = 1e-3 m; velocities S = 8e3 m/s, T_frame = 1e-6 m/s;
+#       pairs: binary64 / cft64, binary128 / cft128, binary256 / cft256; binary64 / native64 reported beside.
+#       t: at every boundary, the program's t equals M1's host stage time, exactly.
+#   The NaN rule: NaN results agree as NaNs; a NaN on one side alone fails.
+#   The measurements (fixed now): the share of each tolerance used (median and largest over objects and boundaries); the
+#   program's binary64 against its binary256 (median and largest position difference at 1, 6 and 24 hours). The model gap:
+#   M1 with the program's forces against M1's full model, position differences at 1, 6 and 24 hours, median and largest,
+#   their radial, along-track and cross-track parts, by perigee band, and one force at a time. No figure of the gap is an
+#   error of either model: it is a difference between two models.
+records: in/o4/plan.json SHA-256 3181116e82323cc6d4d58ac771001cf51eb5c41f442b9291f44049a8abd6bfd4; the sample 476aaffe35ad362426583c67cd71361e4aed7d99fdee1fe0d8da00e147e71660 (64 objects); programs ['F', 'S']
+image o0b-d12-LF-fp64-sw2048: reused (manifest names source c3694ed55782da4dadedeb36e7dcd092af5647bba65e57bfcd8d3969d19cdb1c); image c5a35f4524a793474778affcfeb06aa2974eabfcd901fa8aa424cf2c21095b15
+PASS image F fp64: the staged image equals the desktop's
+image fB-d12-LF-fp128-sw2048: reused (manifest names source c3694ed55782da4dadedeb36e7dcd092af5647bba65e57bfcd8d3969d19cdb1c); image eccb4a440bba0d4d8f7cb2289686075ea75650650cb120ab60cb0b8d91a82154
+PASS image F fp128: the staged image equals the desktop's
+image fB-d12-LF-fp256-sw2048: reused (manifest names source c3694ed55782da4dadedeb36e7dcd092af5647bba65e57bfcd8d3969d19cdb1c); image 4377ccb92ce85769fae8ae16515d0bb1954f52b54528652085758a81b85dad47
+PASS image F fp256: the staged image equals the desktop's
+image o0c-d8-L2-fp64-sw512: reused (manifest names source c0afd70f4e401f5e7211e846d3cf9198437cd5b34e5118844727b6ccfe31f0ab); image 8bdf98454a9b58811d7b6e82b254615b38c48b6c281b58c170e132ac403128b3
+PASS image S fp64: the staged image equals the desktop's
+image o0c-d8-L2-fp128-sw512: reused (manifest names source c0afd70f4e401f5e7211e846d3cf9198437cd5b34e5118844727b6ccfe31f0ab); image 324f6d7f785eb868f7289ff5b2fa3a3cc5c34571af814decded691666d97e0ea
+PASS image S fp128: the staged image equals the desktop's
+image o0c-d8-L2-fp256-sw512: reused (manifest names source c0afd70f4e401f5e7211e846d3cf9198437cd5b34e5118844727b6ccfe31f0ab); image 98576670c1f7a05c8796480a2c95fe6b722c6475a87d4985007688b39edf8178
+PASS image S fp256: the staged image equals the desktop's
+M: 0 marks replayed in O4's records; 0 lanes void; O6 marks files with marks: 0
+margin C-O4 for F (degree 12): M1's plant against M1 at the program's forces, cft256: largest share of I3's binary256 tolerance 2.023e+04 at (295, 5680, 2); met
+margin C-O5 for F (degree 12): M1's plant against M1 at the program's forces, cft256: largest share of I3's binary256 tolerance 4.784e+05 at (2686, 5640, 3); met
+margin C-O4 for S (degree 8): M1's plant against M1 at the program's forces, cft256: largest share of I3's binary256 tolerance 2.023e+04 at (295, 5680, 2); met
+margin C-O5 for S (degree 8): M1's plant against M1 at the program's forces, cft256: largest share of I3's binary256 tolerance 1.681e+06 at (2686, 5640, 3); met
+PASS O4 F fp128 against cft128: 55296 values at 144 boundaries x 64 objects; share of the tolerance median 4.53e-06, largest 0.000179; t mismatches 0; NaN pairs 0; over 0
+PASS O4 F fp256 against cft256: 55296 values at 144 boundaries x 64 objects; share of the tolerance median 4.53e-06, largest 0.000179; t mismatches 0; NaN pairs 0; over 0
+PASS C-O4 for F (control): the program at binary256 against M1's plant FAILS I3's criterion (55146 values over)
+PASS C-O5 for F (control): the program at binary256 against M1's plant FAILS I3's criterion (55291 values over)
+PASS O4 F fp64 against cft64: 55296 values at 144 boundaries x 64 objects; share of the tolerance median 0.000285, largest 0.0103; t mismatches 0; NaN pairs 0; over 0
+(beside) O4 F fp64 against native64 --cr: 55296 values at 144 boundaries x 64 objects; share of the tolerance median 0.000285, largest 0.0103; t mismatches 0; NaN pairs 0; over 0
+PASS O4 S fp128 against cft128: 55296 values at 144 boundaries x 64 objects; share of the tolerance median 4.5e-06, largest 0.000177; t mismatches 0; NaN pairs 0; over 0
+PASS O4 S fp256 against cft256: 55296 values at 144 boundaries x 64 objects; share of the tolerance median 4.5e-06, largest 0.000177; t mismatches 0; NaN pairs 0; over 0
+PASS C-O4 for S (control): the program at binary256 against M1's plant FAILS I3's criterion (55145 values over)
+PASS C-O5 for S (control): the program at binary256 against M1's plant FAILS I3's criterion (55295 values over)
+PASS O4 S fp64 against cft64: 55296 values at 144 boundaries x 64 objects; share of the tolerance median 0.000261, largest 0.0102; t mismatches 0; NaN pairs 0; over 0
+(beside) O4 S fp64 against native64 --cr: 55296 values at 144 boundaries x 64 objects; share of the tolerance median 0.000261, largest 0.0102; t mismatches 0; NaN pairs 0; over 0
+O4 measurement F: binary64 against binary256 at  1 h: position median 2.223e-08 m, largest 9.111e-08 m (64 objects)
+O4 measurement F: binary64 against binary256 at  6 h: position median 3.589e-07 m, largest 1.446e-06 m (64 objects)
+O4 measurement F: binary64 against binary256 at 24 h: position median 2.459e-06 m, largest 8.615e-06 m (64 objects)
+O4 measurement S: binary64 against binary256 at  1 h: position median 2.041e-08 m, largest 1.197e-07 m (64 objects)
+O4 measurement S: binary64 against binary256 at  6 h: position median 2.875e-07 m, largest 1.263e-06 m (64 objects)
+O4 measurement S: binary64 against binary256 at 24 h: position median 2.154e-06 m, largest 1.781e-05 m (64 objects)
+O7 F (degree 12) against the full model, native64 --cr, at  1 h: position median 14.52 m, largest 79.64 m (64 objects); radial median 2.92 largest 14.8; along-track median 11.9 largest 78.6; cross-track median 2.96 largest 17.4
+O7 F, native64, at  1 h, perigee band 0: median 28.7 m, largest 79.64 m (16 objects)
+O7 F, native64, at  1 h, perigee band 1: median 13.98 m, largest 40.74 m (16 objects)
+O7 F, native64, at  1 h, perigee band 2: median 13.54 m, largest 39.38 m (16 objects)
+O7 F, native64, at  1 h, perigee band 3: median 12.01 m, largest 35.72 m (16 objects)
+O7 F (degree 12) against the full model, native64 --cr, at  6 h: position median 60.76 m, largest 248.8 m (64 objects); radial median 9.85 largest 58.4; along-track median 56.3 largest 249; cross-track median 10.2 largest 45.8
+O7 F, native64, at  6 h, perigee band 0: median 117.7 m, largest 248.8 m (16 objects)
+O7 F, native64, at  6 h, perigee band 1: median 73.42 m, largest 151.9 m (16 objects)
+O7 F, native64, at  6 h, perigee band 2: median 54.94 m, largest 146.5 m (16 objects)
+O7 F, native64, at  6 h, perigee band 3: median 51.62 m, largest 112 m (16 objects)
+O7 F (degree 12) against the full model, native64 --cr, at 24 h: position median 253.2 m, largest 1540 m (64 objects); radial median 17.5 largest 74.3; along-track median 253 largest 1.54e+03; cross-track median 11.4 largest 98.1
+O7 F, native64, at 24 h, perigee band 0: median 335.4 m, largest 1540 m (16 objects)
+O7 F, native64, at 24 h, perigee band 1: median 184.2 m, largest 626.6 m (16 objects)
+O7 F, native64, at 24 h, perigee band 2: median 115.9 m, largest 590.8 m (16 objects)
+O7 F, native64, at 24 h, perigee band 3: median 269.3 m, largest 564.6 m (16 objects)
+O7 F (degree 12) against the full model, cft64, at  1 h: position median 14.52 m, largest 79.64 m (64 objects); radial median 2.92 largest 14.8; along-track median 11.9 largest 78.6; cross-track median 2.96 largest 17.4
+O7 F, cft64, at  1 h, perigee band 0: median 28.7 m, largest 79.64 m (16 objects)
+O7 F, cft64, at  1 h, perigee band 1: median 13.98 m, largest 40.74 m (16 objects)
+O7 F, cft64, at  1 h, perigee band 2: median 13.54 m, largest 39.38 m (16 objects)
+O7 F, cft64, at  1 h, perigee band 3: median 12.01 m, largest 35.72 m (16 objects)
+O7 F (degree 12) against the full model, cft64, at  6 h: position median 60.76 m, largest 248.8 m (64 objects); radial median 9.85 largest 58.4; along-track median 56.3 largest 249; cross-track median 10.2 largest 45.8
+O7 F, cft64, at  6 h, perigee band 0: median 117.7 m, largest 248.8 m (16 objects)
+O7 F, cft64, at  6 h, perigee band 1: median 73.42 m, largest 151.9 m (16 objects)
+O7 F, cft64, at  6 h, perigee band 2: median 54.94 m, largest 146.5 m (16 objects)
+O7 F, cft64, at  6 h, perigee band 3: median 51.62 m, largest 112 m (16 objects)
+O7 F (degree 12) against the full model, cft64, at 24 h: position median 253.2 m, largest 1540 m (64 objects); radial median 17.5 largest 74.3; along-track median 253 largest 1.54e+03; cross-track median 11.4 largest 98.1
+O7 F, cft64, at 24 h, perigee band 0: median 335.4 m, largest 1540 m (16 objects)
+O7 F, cft64, at 24 h, perigee band 1: median 184.2 m, largest 626.6 m (16 objects)
+O7 F, cft64, at 24 h, perigee band 2: median 115.9 m, largest 590.8 m (16 objects)
+O7 F, cft64, at 24 h, perigee band 3: median 269.3 m, largest 564.6 m (16 objects)
+O7 S (degree 8) against the full model, native64 --cr, at  1 h: position median 40.85 m, largest 178.6 m (64 objects); radial median 8.55 largest 32.7; along-track median 37.8 largest 176; cross-track median 9.04 largest 39
+O7 S, native64, at  1 h, perigee band 0: median 71.68 m, largest 178.6 m (16 objects)
+O7 S, native64, at  1 h, perigee band 1: median 41.09 m, largest 137.5 m (16 objects)
+O7 S, native64, at  1 h, perigee band 2: median 39.26 m, largest 86.28 m (16 objects)
+O7 S, native64, at  1 h, perigee band 3: median 27.91 m, largest 131.9 m (16 objects)
+O7 S (degree 8) against the full model, native64 --cr, at  6 h: position median 128.6 m, largest 1005 m (64 objects); radial median 14.8 largest 56.1; along-track median 124 largest 1e+03; cross-track median 18.3 largest 124
+O7 S, native64, at  6 h, perigee band 0: median 204.6 m, largest 1005 m (16 objects)
+O7 S, native64, at  6 h, perigee band 1: median 138.7 m, largest 393.7 m (16 objects)
+O7 S, native64, at  6 h, perigee band 2: median 79.6 m, largest 225.1 m (16 objects)
+O7 S, native64, at  6 h, perigee band 3: median 128.6 m, largest 356.6 m (16 objects)
+O7 S (degree 8) against the full model, native64 --cr, at 24 h: position median 371.6 m, largest 3379 m (64 objects); radial median 17.7 largest 85.7; along-track median 368 largest 3.38e+03; cross-track median 25.8 largest 107
+O7 S, native64, at 24 h, perigee band 0: median 446 m, largest 3379 m (16 objects)
+O7 S, native64, at 24 h, perigee band 1: median 361.6 m, largest 1199 m (16 objects)
+O7 S, native64, at 24 h, perigee band 2: median 168.4 m, largest 722.8 m (16 objects)
+O7 S, native64, at 24 h, perigee band 3: median 567.5 m, largest 1237 m (16 objects)
+O7 S (degree 8) against the full model, cft64, at  1 h: position median 40.85 m, largest 178.6 m (64 objects); radial median 8.55 largest 32.7; along-track median 37.8 largest 176; cross-track median 9.04 largest 39
+O7 S, cft64, at  1 h, perigee band 0: median 71.68 m, largest 178.6 m (16 objects)
+O7 S, cft64, at  1 h, perigee band 1: median 41.09 m, largest 137.5 m (16 objects)
+O7 S, cft64, at  1 h, perigee band 2: median 39.26 m, largest 86.28 m (16 objects)
+O7 S, cft64, at  1 h, perigee band 3: median 27.91 m, largest 131.9 m (16 objects)
+O7 S (degree 8) against the full model, cft64, at  6 h: position median 128.6 m, largest 1005 m (64 objects); radial median 14.8 largest 56.1; along-track median 124 largest 1e+03; cross-track median 18.3 largest 124
+O7 S, cft64, at  6 h, perigee band 0: median 204.6 m, largest 1005 m (16 objects)
+O7 S, cft64, at  6 h, perigee band 1: median 138.7 m, largest 393.7 m (16 objects)
+O7 S, cft64, at  6 h, perigee band 2: median 79.6 m, largest 225.1 m (16 objects)
+O7 S, cft64, at  6 h, perigee band 3: median 128.6 m, largest 356.6 m (16 objects)
+O7 S (degree 8) against the full model, cft64, at 24 h: position median 371.6 m, largest 3379 m (64 objects); radial median 17.7 largest 85.7; along-track median 368 largest 3.38e+03; cross-track median 25.8 largest 107
+O7 S, cft64, at 24 h, perigee band 0: median 446 m, largest 3379 m (16 objects)
+O7 S, cft64, at 24 h, perigee band 1: median 361.6 m, largest 1199 m (16 objects)
+O7 S, cft64, at 24 h, perigee band 2: median 168.4 m, largest 722.8 m (16 objects)
+O7 S, cft64, at 24 h, perigee band 3: median 567.5 m, largest 1237 m (16 objects)
+per-object tables in the ledger: o4_per_object.20261208-120528.tsv bef7a94bb67f033d981d204b5945d4ba6050fd91f4e936f3f10e6e229e04f5c4, o7_per_object.20261208-120528.tsv 4aa1cdd5f25f951cf40777f7bca7f5d1d6f76eef90d3f968e7788b90b87093b0
+O6: box_o6.runs.20261208-102905.jsonl SHA-256 48b76f47c35badc078463a95602cee73c357eaae578f57a5ddc81d77d2ff731c, 45 runs
+O6 X prog-F-fp128 W=1: 2486.0 obj-s/s (wall 92.680120309 s, foreign load 0.048%, valid)
+O6 X prog-F-fp256 W=1: 1879.3 obj-s/s (wall 81.732804292 s, foreign load 0.062%, valid)
+O6 X prog-F-fp64 W=1: 2988.6 obj-s/s (wall 102.789760591 s, foreign load 0.052%, valid)
+O6 X m1-F-native64 W=1: 2853211.7 obj-s/s (wall 66.19975585 s, foreign load 0.058%, valid)
+O6 X m1-F-cft64 W=1: 1830.2 obj-s/s (wall 72.910233755 s, foreign load 0.060%, valid)
+O6 X m1-F-cft128 W=1: 949.9 obj-s/s (wall 73.772747244 s, foreign load 0.054%, valid)
+O6 X m1-F-cft256 W=1: 351.5 obj-s/s (wall 71.004006879 s, foreign load 0.052%, valid)
+O6 X prog-S-fp128 W=1: 3574.8 obj-s/s (wall 64.450701126 s, foreign load 0.042%, valid)
+O6 X prog-S-fp256 W=1: 2642.9 obj-s/s (wall 72.648674585 s, foreign load 0.064%, valid)
+O6 X prog-S-fp64 W=1: 4351.2 obj-s/s (wall 70.600486211 s, foreign load 0.054%, valid)
+O6 X m1-S-native64 W=1: 4776233.6 obj-s/s (wall 68.770505255 s, foreign load 0.043%, valid)
+O6 X m1-S-cft64 W=1: 2290.0 obj-s/s (wall 72.524627473 s, foreign load 0.053%, valid)
+O6 X m1-S-cft128 W=1: 1092.2 obj-s/s (wall 72.072627836 s, foreign load 0.053%, valid)
+O6 X m1-S-cft256 W=1: 376.6 obj-s/s (wall 68.819697689 s, foreign load 0.063%, valid)
+O6 X m1-full-cft256 W=1: 290.5 obj-s/s (wall 72.712618294 s, foreign load 0.054%, valid)
+O6 X prog-F-fp128 W=18: 33227.2 obj-s/s (wall 124.813577552 s, foreign load 0.061%, valid)
+O6 X prog-F-fp256 W=18: 25040.5 obj-s/s (wall 110.413148542 s, foreign load 0.062%, valid)
+O6 X prog-F-fp64 W=18: 41198.0 obj-s/s (wall 134.220241572 s, foreign load 0.063%, valid)
+O6 X m1-F-native64 W=18: 39979159.5 obj-s/s (wall 85.041171539 s, foreign load 0.054%, valid)
+O6 X m1-F-cft64 W=18: 25698.5 obj-s/s (wall 93.465418475 s, foreign load 0.046%, valid)
+O6 X m1-F-cft128 W=18: 13306.5 obj-s/s (wall 94.79873335 s, foreign load 0.062%, valid)
+O6 X m1-F-cft256 W=18: 4888.0 obj-s/s (wall 91.914210449 s, foreign load 0.058%, valid)
+O6 X prog-S-fp128 W=18: 49990.6 obj-s/s (wall 82.959661006 s, foreign load 0.061%, valid)
+O6 X prog-S-fp256 W=18: 37508.0 obj-s/s (wall 92.140267185 s, foreign load 0.055%, valid)
+O6 X prog-S-fp64 W=18: 59967.5 obj-s/s (wall 92.209910893 s, foreign load 0.069%, valid)
+O6 X m1-S-native64 W=18: 66817519.1 obj-s/s (wall 88.485057231 s, foreign load 0.056%, valid)
+O6 X m1-S-cft64 W=18: 32073.1 obj-s/s (wall 93.207088316 s, foreign load 0.053%, valid)
+O6 X m1-S-cft128 W=18: 15331.7 obj-s/s (wall 92.420465823 s, foreign load 0.060%, valid)
+O6 X m1-S-cft256 W=18: 5253.8 obj-s/s (wall 88.803651173 s, foreign load 0.049%, valid)
+O6 X m1-full-cft256 W=18: 4033.2 obj-s/s (wall 94.25747666 s, foreign load 0.064%, valid)
+O6 X prog-F-fp128 W=36: 31760.5 obj-s/s (wall 261.154351234 s, foreign load 0.069%, valid)
+O6 X prog-F-fp256 W=36: 24388.0 obj-s/s (wall 226.734227472 s, foreign load 0.070%, valid)
+O6 X prog-F-fp64 W=36: 38471.7 obj-s/s (wall 287.463438791 s, foreign load 0.071%, valid)
+O6 X m1-F-native64 W=36: 41401835.0 obj-s/s (wall 164.237868152 s, foreign load 0.064%, valid)
+O6 X m1-F-cft64 W=36: 25651.3 obj-s/s (wall 187.274658681 s, foreign load 0.068%, valid)
+O6 X m1-F-cft128 W=36: 13783.5 obj-s/s (wall 183.036336383 s, foreign load 0.066%, valid)
+O6 X m1-F-cft256 W=36: 5239.2 obj-s/s (wall 171.505814266 s, foreign load 0.070%, valid)
+O6 X prog-S-fp128 W=36: 45956.8 obj-s/s (wall 180.482499298 s, foreign load 0.067%, valid)
+O6 X prog-S-fp256 W=36: 34420.7 obj-s/s (wall 200.80934673 s, foreign load 0.070%, valid)
+O6 X prog-S-fp64 W=36: 55898.7 obj-s/s (wall 197.84350788 s, foreign load 0.063%, valid)
+O6 X m1-S-native64 W=36: 70241760.1 obj-s/s (wall 168.342934274 s, foreign load 0.064%, valid)
+O6 X m1-S-cft64 W=36: 33128.6 obj-s/s (wall 180.47485648 s, foreign load 0.069%, valid)
+O6 X m1-S-cft128 W=36: 16182.9 obj-s/s (wall 175.118537847 s, foreign load 0.069%, valid)
+O6 X m1-S-cft256 W=36: 5681.8 obj-s/s (wall 164.22839786 s, foreign load 0.064%, valid)
+O6 X m1-full-cft256 W=36: 4238.8 obj-s/s (wall 179.373045655 s, foreign load 0.068%, valid)
+O6 ratio F W= 1: program fp64 / M1 cft64 at its forces 1.633
+O6 ratio F W=18: program fp64 / M1 cft64 at its forces 1.603
+O6 ratio F W=36: program fp64 / M1 cft64 at its forces 1.500
+O6 ratio F W= 1: program fp128 / M1 cft128 at its forces 2.617
+O6 ratio F W=18: program fp128 / M1 cft128 at its forces 2.497
+O6 ratio F W=36: program fp128 / M1 cft128 at its forces 2.304
+O6 ratio F W= 1: program fp256 / M1 cft256 at its forces 5.346
+O6 ratio F W=18: program fp256 / M1 cft256 at its forces 5.123
+O6 ratio F W=36: program fp256 / M1 cft256 at its forces 4.655
+O6 ratio F W= 1: program fp64 / M1 native64 at its forces 0.001
+O6 ratio F W=18: program fp64 / M1 native64 at its forces 0.001
+O6 ratio F W=36: program fp64 / M1 native64 at its forces 0.001
+O6 ratio F W= 1: program binary256 / M1's full model at cft256 6.470
+O6 ratio F W= 1: M1 at the program's forces / M1's full model, both cft256, 1.210
+O6 ratio F W=18: program binary256 / M1's full model at cft256 6.209
+O6 ratio F W=18: M1 at the program's forces / M1's full model, both cft256, 1.212
+O6 ratio F W=36: program binary256 / M1's full model at cft256 5.754
+O6 ratio F W=36: M1 at the program's forces / M1's full model, both cft256, 1.236
+O6 ratio S W= 1: program fp64 / M1 cft64 at its forces 1.900
+O6 ratio S W=18: program fp64 / M1 cft64 at its forces 1.870
+O6 ratio S W=36: program fp64 / M1 cft64 at its forces 1.687
+O6 ratio S W= 1: program fp128 / M1 cft128 at its forces 3.273
+O6 ratio S W=18: program fp128 / M1 cft128 at its forces 3.261
+O6 ratio S W=36: program fp128 / M1 cft128 at its forces 2.840
+O6 ratio S W= 1: program fp256 / M1 cft256 at its forces 7.017
+O6 ratio S W=18: program fp256 / M1 cft256 at its forces 7.139
+O6 ratio S W=36: program fp256 / M1 cft256 at its forces 6.058
+O6 ratio S W= 1: program fp64 / M1 native64 at its forces 0.001
+O6 ratio S W=18: program fp64 / M1 native64 at its forces 0.001
+O6 ratio S W=36: program fp64 / M1 native64 at its forces 0.001
+O6 ratio S W= 1: program binary256 / M1's full model at cft256 9.099
+O6 ratio S W= 1: M1 at the program's forces / M1's full model, both cft256, 1.297
+O6 ratio S W=18: program binary256 / M1's full model at cft256 9.300
+O6 ratio S W=18: M1 at the program's forces / M1's full model, both cft256, 1.303
+O6 ratio S W=36: program binary256 / M1's full model at cft256 8.120
+O6 ratio S W=36: M1 at the program's forces / M1's full model, both cft256, 1.340
+O6 m1-F-cft128: X(18)/(18 X(1)) 0.778, X(36)/X(18) 1.036
+O6 m1-F-cft256: X(18)/(18 X(1)) 0.773, X(36)/X(18) 1.072
+O6 m1-F-cft64: X(18)/(18 X(1)) 0.780, X(36)/X(18) 0.998
+O6 m1-F-native64: X(18)/(18 X(1)) 0.778, X(36)/X(18) 1.036
+O6 m1-S-cft128: X(18)/(18 X(1)) 0.780, X(36)/X(18) 1.056
+O6 m1-S-cft256: X(18)/(18 X(1)) 0.775, X(36)/X(18) 1.081
+O6 m1-S-cft64: X(18)/(18 X(1)) 0.778, X(36)/X(18) 1.033
+O6 m1-S-native64: X(18)/(18 X(1)) 0.777, X(36)/X(18) 1.051
+O6 m1-full-cft256: X(18)/(18 X(1)) 0.771, X(36)/X(18) 1.051
+O6 prog-F-fp128: X(18)/(18 X(1)) 0.743, X(36)/X(18) 0.956
+O6 prog-F-fp256: X(18)/(18 X(1)) 0.740, X(36)/X(18) 0.974
+O6 prog-F-fp64: X(18)/(18 X(1)) 0.766, X(36)/X(18) 0.934
+O6 prog-S-fp128: X(18)/(18 X(1)) 0.777, X(36)/X(18) 0.919
+O6 prog-S-fp256: X(18)/(18 X(1)) 0.788, X(36)/X(18) 0.918
+O6 prog-S-fp64: X(18)/(18 X(1)) 0.766, X(36)/X(18) 0.932
+# 16 checks, 0 failed; ended 2026-12-08 12:05:28 -0700 local

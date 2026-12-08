@@ -1,0 +1,45 @@
+{
+ "a": "(a): refused scratch-capacity: cftc: refused scratch-capacity: <repo>/studies/debris-o/systems/program-d20-LF.cftl: this program needs 2,313 scratch slots a lane (7 state, 1752 lane params, 554 spills) and",
+ "programs": {
+  "F": {
+   "cftp_sha256": {
+    "fp128": "eccb4a440bba0d4d8f7cb2289686075ea75650650cb120ab60cb0b8d91a82154",
+    "fp256": "4377ccb92ce85769fae8ae16515d0bb1954f52b54528652085758a81b85dad47",
+    "fp64": "c5a35f4524a793474778affcfeb06aa2974eabfcd901fa8aa424cf2c21095b15"
+   },
+   "degree": 12,
+   "depth": 2048,
+   "images": {
+    "fp128": "fB-d12-LF-fp128-sw2048",
+    "fp256": "fB-d12-LF-fp256-sw2048",
+    "fp64": "o0b-d12-LF-fp64-sw2048"
+   },
+   "layout": "LF",
+   "source": "studies/debris-o/systems/program-d12-LF.cftl",
+   "source_sha256": "c3694ed55782da4dadedeb36e7dcd092af5647bba65e57bfcd8d3969d19cdb1c",
+   "target": "sw:2048"
+  },
+  "S": {
+   "cftp_sha256": {
+    "fp128": "324f6d7f785eb868f7289ff5b2fa3a3cc5c34571af814decded691666d97e0ea",
+    "fp256": "98576670c1f7a05c8796480a2c95fe6b722c6475a87d4985007688b39edf8178",
+    "fp32": "3e835dfa09e86d10b7c4043949c39fd7074103fee037166eff830159111c2873",
+    "fp64": "8bdf98454a9b58811d7b6e82b254615b38c48b6c281b58c170e132ac403128b3"
+   },
+   "degree": 8,
+   "depth": 512,
+   "images": {
+    "fp128": "o0c-d8-L2-fp128-sw512",
+    "fp256": "o0c-d8-L2-fp256-sw512",
+    "fp32": "o0c-d8-L2-fp32-sw512",
+    "fp64": "o0c-d8-L2-fp64-sw512"
+   },
+   "layout": "L2",
+   "source": "studies/debris-o/systems/program-d8-L2.cftl",
+   "source_sha256": "c0afd70f4e401f5e7211e846d3cf9198437cd5b34e5118844727b6ccfe31f0ab",
+   "target": "sw:512"
+  }
+ },
+ "route": "B",
+ "written": "2026-12-07 11:46:23 -0700"
+}

@@ -1,0 +1,25 @@
+; cft-debris DEBRIS-O (MIT licence), written by tests/o_gen.py: part shadow of the program (degree 8, 28 bands, frame degrees 7 and 3), a map
+; every data value is a param or a lane param, default 0, filled per run; no data is in this file
+system opart_shadow
+format fp64
+round  rne
+state  o0, o1, o2
+lane param x = 0, y = 0, z = 0, is0 = 0, is1 = 0, is2 = 0, rsun = 0, rearth = 0
+let r2 = x * x + y * y + z * z
+let rn = sqrt(r2)
+let sp_d0 = x - is0
+let sp_d1 = y - is1
+let sp_d2 = z - is2
+let sp_dd = sp_d0 * sp_d0 + sp_d1 * sp_d1 + sp_d2 * sp_d2
+let sp_dn = sqrt(sp_dd)
+let sp_sa = rsun / sp_dn
+let sp_sb = rearth / rn
+let sp_rd = x * sp_d0 + y * sp_d1 + z * sp_d2
+let sp_t0 = rn * sp_dn
+let sp_c0 = sp_rd / sp_t0
+let sp_ccl = select(sp_c0 < -1, -1, sp_c0)
+let sp_cch = select(1 < sp_ccl, 1, sp_ccl)
+next o0 = sp_sa
+next o1 = sp_sb
+next o2 = sp_cch
+step   map

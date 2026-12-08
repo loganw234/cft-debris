@@ -1,0 +1,5 @@
+# box_args.001.log, written by box_args_check.py (SHA-256 a1118e0d0ef89dc25cf06aba746e09915b5d48d7c1a0ed452e3febc7957e5f80), kept as scripts/box_args_check.a1118e0d0ef8.py
+# 2026-12-07 11:57:40 -0700: run on <ledger>/debris-o/box-stage/r2 (EXPECTED.sha256 b159f6de5e590c512ee3bcce84b982c940f1eafa603379e157ecc1799da3351e), nothing run: every input file box-o1, box-o4 and box-o6 name exists under in/, every plan key they read is present, and in/ equals EXPECTED.sha256's list
+R1 cases 43; O4 jobs 160 (14 M1 runs x 8 batches + programs); O6 configs 15 (prog-F-fp128, prog-F-fp256, prog-F-fp64, prog-S-fp128, prog-S-fp256, prog-S-fp64, m1-F-native64, m1-F-cft64, m1-F-cft128, m1-F-cft256, m1-S-native64, m1-S-cft64, m1-S-cft128, m1-S-cft256, m1-full-cft256)
+input files named 516, absent 0 []; staged files not in EXPECTED 0 []; EXPECTED lines without a file 0 []
+exit 0

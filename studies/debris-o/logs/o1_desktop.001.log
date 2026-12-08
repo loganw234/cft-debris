@@ -1,0 +1,62 @@
+# o1_desktop.001.log, written by o_harness.py (SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with o_compile.py (SHA-256 310322c6175dcc0f2afc68566ceeea5358b07001ecc671fd025438529f1d58de)
+# started 2026-12-07 11:47:28 -0700 local (2026-12-07 18:47:28 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   O1: the pin and the builds (the desktop's half; the box's is the lead's, modes box-build and box-o1). M1's
+#   equality across libcft's two archives is not repeated (the plan's section 5): the archive and src/ are unchanged since
+#   DEBRIS-I's I0 showed it, and O1 checks both by hash.
+#    P1 the archive's SHA-256 equals lead.md's (9e8ff270 7814576d...);
+#    P2 every member of the archive equals its file in the extracted tree, byte for byte (so libcft, cftc and the
+#       interpreter come from the archive); files beyond the members are the build's outputs, counted;
+#    P3 src/ is byte-identical to commit 1646c96 (tests/build_o.sh check against studies/debris-i/src_1646c96.sha256, its
+#       S1), every source's SHA-256 printed; the build's log (tests/build_o.sh) is kept, and the binaries in use carry the
+#       SHA-256 their build printed;
+#    P4o o_m1i (src/ and tests/o_m1i.c on this libcft) reproduces DEBRIS-I's I0: for the test seed's objects 0..15, 240
+#       steps, M1's full model, at native32, native64, native32 --cr, native64 --cr, cft32, cft64, cft128 and cft256, the
+#       SHA-256 of its 112 state lines equals the one DEBRIS-I's I0 printed for that kind (I0_LINES, from
+#       studies/debris-i/logs/i0_desktop.001.log);
+#    C1 (control) a copy of src/ with one byte of m1_consts.h changed must FAIL P3's check, naming m1_consts.h;
+#    C2 (control) the cft64 run with object 3's x one binary64 ulp up must FAIL P4o's equality, in object 3's lines and in
+#       no other object's.
+PASS P1 archive 9e8ff270 SHA-256 7814576d5d4d23fa4c1797553a32cd19b4e1d4c8f2d67fb7faecc9cfecb1c4bb equals lead.md's
+PASS P2 tree 9e8ff270: 2660 archive members, each equal to its extracted file (0 differ or are missing); the tree holds 2678 files, the rest the build's outputs
+libcft.a from 9e8ff270: SHA-256 f0eec4f25f53521006526ba3376dd616997b90c7223145c66f6ddbc6aaca67a5
+  S1: 36b0ab5c5b55e817b87cb8d98e9b11208088f98d0ef664fff9ba39e2595fb87c de421.c (expected 36b0ab5c5b55e817b87cb8d98e9b11208088f98d0ef664fff9ba39e2595fb87c)
+  S1: d3192e915be6e040dee2fd359c1fa0afaf85336b68201c9a84bae638d346bd95 gfc.c (expected d3192e915be6e040dee2fd359c1fa0afaf85336b68201c9a84bae638d346bd95)
+  S1: 65a6f301dc112679effc32edf11ba078abcfd521dbb33464af20d8b2d6185bf4 kind_cft128.c (expected 65a6f301dc112679effc32edf11ba078abcfd521dbb33464af20d8b2d6185bf4)
+  S1: 1b806f0101832b6c8e681947cc7b910bb9c9051d6bfe63ce3c50028fea4df0da kind_cft256.c (expected 1b806f0101832b6c8e681947cc7b910bb9c9051d6bfe63ce3c50028fea4df0da)
+  S1: dc77c47aac8f8b624d7a7652c169d231d14bd54c86222723578d76b828fb7bcb kind_cft32.c (expected dc77c47aac8f8b624d7a7652c169d231d14bd54c86222723578d76b828fb7bcb)
+  S1: 6677f41632cb402be7835148fcbf6ba2ae8f2ccea19590c3942735cccfd74e32 kind_cft64.c (expected 6677f41632cb402be7835148fcbf6ba2ae8f2ccea19590c3942735cccfd74e32)
+  S1: f6f2ece4f64a74811e5de698cb3ac620817147c1027073da0968cb2d0b61bf14 kind_native32.c (expected f6f2ece4f64a74811e5de698cb3ac620817147c1027073da0968cb2d0b61bf14)
+  S1: 4b7aea3af06b15426c4fc6323aa7e1307ec925d344f302136994a0f180276a16 kind_native64.c (expected 4b7aea3af06b15426c4fc6323aa7e1307ec925d344f302136994a0f180276a16)
+  S1: 3475ef9f7422e0478fc2d6b7257e698c7609c1fba6cca813409bd61fce745590 m1.h (expected 3475ef9f7422e0478fc2d6b7257e698c7609c1fba6cca813409bd61fce745590)
+  S1: 88355dd78365f23e45d5d4853539ca17afd214f61e9f4f6d11926ae1f62ecbd6 m1_common.c (expected 88355dd78365f23e45d5d4853539ca17afd214f61e9f4f6d11926ae1f62ecbd6)
+  S1: 5de9502b33ea6822ec4507e0c4997c812b1027007219d2b875cf367ccd530e0a m1_consts.h (expected 5de9502b33ea6822ec4507e0c4997c812b1027007219d2b875cf367ccd530e0a)
+  S1: 4704b2d34a1bd3fefb4cae3e4cf18921eb5feeba3e62c96a1722160016d0daab m1_ftab.c (expected 4704b2d34a1bd3fefb4cae3e4cf18921eb5feeba3e62c96a1722160016d0daab)
+  S1: 091da3175594eda4f0a678877352ca578f32cc918a944ddd6e3a8c09cb156a3b m1_kind.h (expected 091da3175594eda4f0a678877352ca578f32cc918a944ddd6e3a8c09cb156a3b)
+  S1: 778ec8402611711a2bba28fa1faf9f47ce466a536dbbbf5d5706502f669d82ce m1_nodes.c (expected 778ec8402611711a2bba28fa1faf9f47ce466a536dbbbf5d5706502f669d82ce)
+  S1: 9aded1a0f98b904f3450df8c46c870ebd02b58fb4ccc195047ef7b3271205ec4 m1_nodes.h (expected 9aded1a0f98b904f3450df8c46c870ebd02b58fb4ccc195047ef7b3271205ec4)
+  S1: 4d20f2b9ee1d87c7582267798ada1d1fc001ac655d6a821e55ad155497a74c5c m1_ops_cft.h (expected 4d20f2b9ee1d87c7582267798ada1d1fc001ac655d6a821e55ad155497a74c5c)
+  S1: 5e2051705a645bd4383803a5154ae0fdb399ebefee42e7f34a1e0f1afcd654cf m1_ops_native.h (expected 5e2051705a645bd4383803a5154ae0fdb399ebefee42e7f34a1e0f1afcd654cf)
+  S1: 014878b37f82cfc0ee93d4727dea737e38057fcb1d7721f9c65cbe5f197d428f m1_physics.h (expected 014878b37f82cfc0ee93d4727dea737e38057fcb1d7721f9c65cbe5f197d428f)
+  CRITERION S1 PASS (18 files)
+PASS P3 src/ equals commit 1646c96 (build_o.sh check; build_o.sh SHA-256 6ed0683745b32021ecfefd23005f190a7666a7aec5f50c5ab4ecafb7b425aeb2)
+build log build.console.txt SHA-256 ddf9d1177fa489fecf40ce7946e8027ff16178746b58431c2a06eb957da166ab; its criteria: CRITERION S1 PASS (18 files), CRITERION B1 PASS, CRITERION B2 PASS (the hashes above), CRITERION B3 PASS, CRITERION B4 PASS (every compile and link), BUILD PASS, CRITERION S1 PASS (18 files)
+PASS P3 the build log ends in BUILD PASS
+PASS P3 o_m1i: SHA-256 62669056bcfcd0f21b17d51e43211d675b660900756ab93c0717011b42d375d3 is the one its build printed
+PASS P3 i_run: SHA-256 6fa4201dbec05f778dcaa54596a98f6236befedccd0b0d26b3c0813bfabbaebf is the one its build printed
+PASS C1 (control) one byte of m1_consts.h changed: the check FAILS, naming ['m1_consts.h']
+PASS P4o native32: 112 state lines, SHA-256 of the lines e323798725e0b97262d7585751f43a0cf379cf6ee208edf5f6ed8c6513209c45, DEBRIS-I's I0 e323798725e0b97262d7585751f43a0cf379cf6ee208edf5f6ed8c6513209c45
+PASS P4o native64: 112 state lines, SHA-256 of the lines 920aa6868114b2142fc3f591a7bdf8a6a1149b526c09fb6f234cf94acccff2ed, DEBRIS-I's I0 920aa6868114b2142fc3f591a7bdf8a6a1149b526c09fb6f234cf94acccff2ed
+PASS P4o native32-cr: 112 state lines, SHA-256 of the lines e323798725e0b97262d7585751f43a0cf379cf6ee208edf5f6ed8c6513209c45, DEBRIS-I's I0 e323798725e0b97262d7585751f43a0cf379cf6ee208edf5f6ed8c6513209c45
+PASS P4o native64-cr: 112 state lines, SHA-256 of the lines 920aa6868114b2142fc3f591a7bdf8a6a1149b526c09fb6f234cf94acccff2ed, DEBRIS-I's I0 920aa6868114b2142fc3f591a7bdf8a6a1149b526c09fb6f234cf94acccff2ed
+PASS P4o cft32: 112 state lines, SHA-256 of the lines e323798725e0b97262d7585751f43a0cf379cf6ee208edf5f6ed8c6513209c45, DEBRIS-I's I0 e323798725e0b97262d7585751f43a0cf379cf6ee208edf5f6ed8c6513209c45
+PASS P4o cft64: 112 state lines, SHA-256 of the lines 920aa6868114b2142fc3f591a7bdf8a6a1149b526c09fb6f234cf94acccff2ed, DEBRIS-I's I0 920aa6868114b2142fc3f591a7bdf8a6a1149b526c09fb6f234cf94acccff2ed
+PASS P4o cft128: 112 state lines, SHA-256 of the lines 57b3cd71ecd7f46e070d5585aaae6287ffd6fe8108f069a01af722bcb81ee8ea, DEBRIS-I's I0 57b3cd71ecd7f46e070d5585aaae6287ffd6fe8108f069a01af722bcb81ee8ea
+PASS P4o cft256: 112 state lines, SHA-256 of the lines 4a102ec432f5b970ed59e04f6fedcd4e414c10249bc28549564a81dbb0149811, DEBRIS-I's I0 4a102ec432f5b970ed59e04f6fedcd4e414c10249bc28549564a81dbb0149811
+PASS C2 (control) object 3's x one ulp up: P4o's equality FAILS in object 3 alone (objects differing: ['3'])
+# 16 checks, 0 failed; ended 2026-12-07 11:56:37 -0700 local
