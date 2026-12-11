@@ -1,0 +1,32 @@
+# o5c.002.log, written by p_o.py (SHA-256 de120449931ffa1195f07f1cc9731cbe0172303275d50ae0b41d3fbe63e150c7)
+# with o_harness.py (SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with p_compile.py (SHA-256 01fdcec60e338909e48d097170c79a14e0da8c68910bf9a0b9ec4fa170624f80)
+# started 2026-12-09 05:13:53 -0700 local (2026-12-09 12:13:53 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   o5c: O5 (c) for Z (DEBRIS-P's plan "The design" section 2, O5; DEBRIS-O's O5 (c); the lead's GO, 2026-12-09 05:2x,
+#   which asks for both readings below), reported, NO criterion; the gravity part as o3b's G0 (degree 20, binary256, the
+#   aibox image held to its row; nothing compiled here); Lasser et al.'s two files read from --lasser (the downloads
+#   folder; this desktop's cfg names the box stage's dl, which lacks them), held first to the SHA-256 DEBRIS-O's o5.001.log
+#   logged for them (00orbit_itrf.txt ff7d151c..., 02gravityfield_itrf.txt dc74fcde...):
+#    (i) DEBRIS-O's measure: at every tenth of the 2,880 epochs (288), the part at Lasser et al.'s TRF position
+#        (00orbit_itrf.txt, the decimal strings rounded once into binary256) against their degree 2..180 field
+#        (02gravityfield_itrf.txt): the largest |da| (the norm) over the epochs, m/s^2: the truncation past degree 20,
+#        reported beside DEBRIS-O's d8 1.549e-04 and d12 1.145e-04 m/s^2 (studies/debris-o/logs/o5.001.log, binary64);
+#    (ii) the plan's letter ("its truncation against degree 20 ... it should be 0 at degree 20"): the same 288 positions,
+#        rounded to binary64 for both sides, through the part against M1's kernel at degree 20 (o_m1i kern grav cft256
+#        --nmax 20): the largest |difference| per component and as a norm (m/s^2), the count of values differing, and
+#        the largest share of 2^-200 x the component's largest |M1| over the 288 (1 or less: at rounding; 0: equal).
+#    Both are reported; the hand-off says which the plan's line can have meant.
+PASS L0 Lasser et al.'s files: [('00orbit_itrf.txt', 'ff7d151c16fdfe325d1d3a50ca59d260be73d122711ef2297b6fe98994b1b783'), ('02gravityfield_itrf.txt', 'dc74fcdefcd8818cde4213938f9bd312e18ffe63e7fbf8471aa0acbf723bb38c')]; DEBRIS-O's o5.001.log: [('00orbit_itrf.txt', 'ff7d151c16fdfe325d1d3a50ca59d260be73d122711ef2297b6fe98994b1b783'), ('02gravityfield_itrf.txt', 'dc74fcdefcd8818cde4213938f9bd312e18ffe63e7fbf8471aa0acbf723bb38c')]
+PASS G0 the gravity part at degree 20: source studies/debris-p/systems/part-grav-d20.cftl (generated again: 0d708aab31b7f3d163ee4fdc0aaac48c8f7f04a1c9996272b94b8a44f7aa9c0c; want 0d708aab31b7f3d163ee4fdc0aaac48c8f7f04a1c9996272b94b8a44f7aa9c0c); the record's rows for z-grav-d20-fp256-sw4096: 1 (machine aibox); image 42ee1f619f50a7545dcefb240781ff713e3dd49567395b6b30337c3388374a36, bank 8731914f3c4678715bfe48bbc6935bcc729cabcec839aa356ab13e05ce2ba5aa, manifest d5a3a3984638b6dbc3c66b5485a1ab222c7ecf56f0d8de1f5151e18ec4984e94, each equal to its row's and to the lead's relay
+image z-grav-d20-fp256-sw4096: reused (manifest names source 0d708aab31b7f3d163ee4fdc0aaac48c8f7f04a1c9996272b94b8a44f7aa9c0c); image 42ee1f619f50a7545dcefb240781ff713e3dd49567395b6b30337c3388374a36
+part grav fp256: 1551 lane params, 3 outputs, depth 4096, steps 40
+PASS the files: 2880 orbit rows, 2880 field rows; the 288 epochs' labels agree
+O5 (c)(i) reported, fp256: degrees 2..20 against Lasser et al.'s 2..180 at 288 TRF epochs: largest |da| 6.906e-05 m/s^2 (truncation, no criterion); DEBRIS-O's, binary64: d8 1.549e-04, d12 1.145e-04 m/s^2; segments 13c8ffc905feea4479fc70ccbfe82b65fc9cdcc97559e953ceeb97363e66a0ca
+O5 (c)(ii) reported, fp256: degrees 2..20 against M1's kernel at degree 20 (model central 1 nmin 2 nmax 20 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0), 288 positions (binary64 for both): largest |difference| per component ['0.000e+00', '0.000e+00', '0.000e+00'] m/s^2, as a norm 0.000e+00 m/s^2; values differing 0 of 864; largest share of 2^-200 x the component's largest |M1| 0 (0 over); segments dec9fb4af3a7115cbd9f02021a2cd0e98fc40227436bec7a64ae3d092da18511; M1's output file 58a79d5928cf77fbe40c1cbe8bf0561123966ecdb3acc22bcc5567d9806ce571
+O5 (c)(ii) reads: 0: every value equal
+# 3 checks, 0 failed; ended 2026-12-09 05:14:46 -0700 local

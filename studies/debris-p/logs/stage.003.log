@@ -1,0 +1,110 @@
+# stage.003.log, written by p_harness.py (SHA-256 102c4eb141d6d5acfb68c9b0c23eb3adbe38bb9ed123af3381ef3a65cba7ac35)
+# with n_harness.py (SHA-256 ac97247aa59cb4211d8eaff648232b4d5131bc246b2c3c90ece38138509f138c)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with o_harness.py (SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with p_o.py (SHA-256 a522390b25f9ab1c4f7532706430100979e1940e8d6ce6427c328e40d3544d2c)
+# with p_p0.py (SHA-256 2a97ecb2b4f4c144729fd5baca961c0f9e41673d4ead51206065e4994f2cb16b)
+# started 2026-12-09 05:00:29 -0700 local (2026-12-09 12:00:29 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   stage: the card's run folder <root>/in for DEBRIS-P's card runs (written once: refused if it exists), every file
+#   listed in in/EXPECTED.sha256, fixed before the data:
+#    tests/ p_harness.py, n_harness.py, i_lib.py, n_run.c, build_p.sh, p_gpu.sh (no CR byte in any); the pin's archive is
+#       the lead's (lead.md), given to gpu-p0, not staged;
+#    img/<P>/ each program's s = 1 image at each format, written by tests/p_p0.py write_s1 from its 40-step parent (S and F
+#       DEBRIS-O's, Z DEBRIS-P's; each held to programs.json's SHA-256), with its record (.s1.json: the parent's SHA-256,
+#       the step loop's instruction and offset, 40 -> 1, the image's SHA-256, exactly one byte differing, the parent's bank
+#       untouched), the parent image and the parent's manifest beside them;
+#    base/<P>/ each program's base at each format: the seed's 2,687 objects (DEBRIS-M's seed1.txt, its SHA-256 534b8e45...,
+#       every T_s 3,718,800 s), laid out by o_harness.lanes_init at T_s (t, x .. vz, then bc and cram each object's own and
+#       every shared lane param 0); asserted: at binary64 and binary256 every lane's 7 state words equal DEBRIS-M's base's
+#       (gpu-base/wk1, DEBRIS-N's BASE_SHA), byte for byte; binary128 is the seed's binary64 values encoded exactly (M flew
+#       no binary128: DEBRIS-P's choice, stated);
+#    copies/ DEBRIS-N's copies file (copies.json's SHA-256);
+#    runs/<P>/<fmt>/ from DEBRIS-O's program_runs_spec for each hour h from T_s + 3,600 h (t, bank, shared values; the
+#       frame fitted over the hour): p3 (5 one-step segments), f40 (40), f240 (240), par1 (one 40-step segment, the parent's,
+#       for the desktop) from hour 0; for Z at binary64 and binary256 n3-p06 .. n3-p36 (P5's: hour h's run, 240 segments, the
+#       last the rest; hours 0 to 5); asserted: t at hour h is T_s + 3,600 h encoded, every run's bank and shared values are
+#       the spec's byte for byte, nseg as named;
+#    p2day/<P>/<fmt>/ (S and F from DEBRIS-O's box stage r2's o4/ and box records; Z from DEBRIS-P's box stage when given):
+#       I3's 64 objects, O4's 8 batches' INITs in order (lane 8b + j is batch b's lane j), O4's runs file's run 0 byte for
+#       byte with nseg 240 (its nseg in O4: 6), and where the box's records are given, ref.seg.bin: the first hour's six
+#       records (run 0, segments 1 .. 6) of the 8 batches merged into 64-lane records labelled (0, 40 k); O4's image at each
+#       format is the s = 1 image's parent (SHA-256); hour 0's marks in the box's records counted;
+#    plan.json: the constants, the programs (depth, n_scratch, the s = 1 images and parents), the runs (SHA-256 and nseg),
+#       p2day, and the INIT table: the SHA-256 of the INIT of every multiple of 8 lanes to 16,384 and every multiple of 256
+#       beyond, to 4 GiB of INIT or 262,144 lanes at P4's formats (16,384 at the others), from this harness's PopP; asserted:
+#       the INIT of 2,687 lanes is the base byte for byte.
+programs ['S', 'F', 'Z']; root <root> (the ledger's)
+PASS tests: p_harness.py 102c4eb141d6d5ac, n_harness.py ac97247aa59cb421, i_lib.py 98925848e733127a, n_run.c 36950f8535a6d3c9, build_p.sh b95798daddb831d3, p_gpu.sh 40515788574400b9 (no CR byte in any)
+PASS seed: DEBRIS-M's seed1.txt 534b8e45207aac55a080608375a2e69c5aa5233998be451a2a21e997fc88b862, 2687 objects, every T_s [3718800.0]
+PASS DEBRIS-M's base fp64: 95f6b5499a22bb4beff0fd2b2666394c9d443ffda5df66914e6a0f8bcd0dd63c (DEBRIS-N's BASE_SHA), 4514160 bytes
+PASS DEBRIS-M's base fp256: 97214e8b193eccdd3fe69e04f8252f6f26a5b29b0057e065ea578e4ffaa9d006 (DEBRIS-N's BASE_SHA), 18056640 bytes
+PASS copies: a099c2a92d20dec7e1766afbf83116d5785f5f049ce43684bf29dc152eb32bae, 12510672 bytes (copies.json's)
+PASS img S fp64: s = 1 image b629387a5acb989ddc4cfaf795de378cf0ae9492d165078c222f35f289eadf0a from its parent o0c-d8-L2-fp64-sw512 (8bdf98454a9b58811d7b6e82b254615b38c48b6c281b58c170e132ac403128b3): step loop instruction 0, offset 36, 40 -> 1, 1 byte differing
+PASS base S fp64: every lane's 7 state words equal DEBRIS-M's base's (0 differ)
+run at t = 3718800 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3720600
+PASS runs S fp64: f240, f40, p3, par1 written from hours [0]; f240 63c9960fc011e08c
+PASS p2day S fp64: O4's image is the parent: True; O4's run 0 (nseg 6) as one run of 240, its record byte for byte; 64 lanes from 8 batches; init 9fd82b6ab7ae288a, runs bba23ad2188d2943; ref 2b4481f5e4189566 (0 marks in hour 0 on the box)
+PASS INIT S fp64: 3008 sizes to 262144 lanes (0.58 GiB) in 0.7 s; the INIT of 2,687 lanes is the base: True
+PASS img S fp128: s = 1 image 9516ae44778b06d37a56907a63db78455e891a279384accc4a0dae08846eee8c from its parent o0c-d8-L2-fp128-sw512 (324f6d7f785eb868f7289ff5b2fa3a3cc5c34571af814decded691666d97e0ea): step loop instruction 0, offset 36, 40 -> 1, 1 byte differing
+base S fp128: the seed's binary64 values encoded exactly (DEBRIS-M flew no binary128)
+run at t = 3718800 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3720600
+PASS runs S fp128: f240, f40, p3, par1 written from hours [0]; f240 8b682b33fdaee1cd
+PASS p2day S fp128: O4's image is the parent: True; O4's run 0 (nseg 6) as one run of 240, its record byte for byte; 64 lanes from 8 batches; init 082305c38dc5a3d6, runs 8fcf810a09c3945d; ref 46d07dbce4280f23 (0 marks in hour 0 on the box)
+PASS INIT S fp128: 2048 sizes to 16384 lanes (0.07 GiB) in 0.2 s; the INIT of 2,687 lanes is the base: True
+PASS img S fp256: s = 1 image 8fbf559f1e30d5abf497b4738e61c6489286000a54342d9df3df987cf3304550 from its parent o0c-d8-L2-fp256-sw512 (98576670c1f7a05c8796480a2c95fe6b722c6475a87d4985007688b39edf8178): step loop instruction 0, offset 36, 40 -> 1, 1 byte differing
+PASS base S fp256: every lane's 7 state words equal DEBRIS-M's base's (0 differ)
+run at t = 3718800 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3720600
+PASS runs S fp256: f240, f40, p3, par1 written from hours [0]; f240 1e6a4bc2904bc767
+PASS p2day S fp256: O4's image is the parent: True; O4's run 0 (nseg 6) as one run of 240, its record byte for byte; 64 lanes from 8 batches; init d29fc31d83fe47c7, runs 5db9e54c0e5c24b1; ref c43562cdc2d9146d (0 marks in hour 0 on the box)
+PASS INIT S fp256: 3008 sizes to 262144 lanes (2.30 GiB) in 5.3 s; the INIT of 2,687 lanes is the base: True
+PASS img F fp64: s = 1 image 89934ff7de1825e2f3f5bd029af9817d1d5161af344fc514e08cda4b9767735a from its parent o0b-d12-LF-fp64-sw2048 (c5a35f4524a793474778affcfeb06aa2974eabfcd901fa8aa424cf2c21095b15): step loop instruction 7, offset 92, 40 -> 1, 1 byte differing
+PASS base F fp64: every lane's 7 state words equal DEBRIS-M's base's (0 differ)
+run at t = 3718800 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3720600
+PASS runs F fp64: f240, f40, p3, par1 written from hours [0]; f240 efeaa186086cf301
+PASS p2day F fp64: O4's image is the parent: True; O4's run 0 (nseg 6) as one run of 240, its record byte for byte; 64 lanes from 8 batches; init 9126e21a450cfa54, runs a5c6883be6f560f6; ref 061c17ece6a100d0 (0 marks in hour 0 on the box)
+PASS INIT F fp64: 3008 sizes to 262144 lanes (1.57 GiB) in 1.9 s; the INIT of 2,687 lanes is the base: True
+PASS img F fp128: s = 1 image 616c029e769357dc4927d9a826d90a0c72803892607302d1cb4d575273f1c571 from its parent fB-d12-LF-fp128-sw2048 (eccb4a440bba0d4d8f7cb2289686075ea75650650cb120ab60cb0b8d91a82154): step loop instruction 7, offset 92, 40 -> 1, 1 byte differing
+base F fp128: the seed's binary64 values encoded exactly (DEBRIS-M flew no binary128)
+run at t = 3718800 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3720600
+PASS runs F fp128: f240, f40, p3, par1 written from hours [0]; f240 eb5d0ea168817c6a
+PASS p2day F fp128: O4's image is the parent: True; O4's run 0 (nseg 6) as one run of 240, its record byte for byte; 64 lanes from 8 batches; init 155b6ab6b0d88ba7, runs ff69cc51fe679f74; ref 580afddea1f0e966 (0 marks in hour 0 on the box)
+PASS INIT F fp128: 2048 sizes to 16384 lanes (0.20 GiB) in 0.3 s; the INIT of 2,687 lanes is the base: True
+PASS img F fp256: s = 1 image 2cedae6b4d049d59413d7e25acf0be4a0c8a13c663f6630026183b51556cbba0 from its parent fB-d12-LF-fp256-sw2048 (4377ccb92ce85769fae8ae16515d0bb1954f52b54528652085758a81b85dad47): step loop instruction 7, offset 92, 40 -> 1, 1 byte differing
+PASS base F fp256: every lane's 7 state words equal DEBRIS-M's base's (0 differ)
+run at t = 3718800 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3720600
+PASS runs F fp256: f240, f40, p3, par1 written from hours [0]; f240 cdc65a3ba011cd61
+PASS p2day F fp256: O4's image is the parent: True; O4's run 0 (nseg 6) as one run of 240, its record byte for byte; 64 lanes from 8 batches; init f90a210d9f70d57c, runs 54501a8d40bb2cec; ref d64d7f17729e880b (0 marks in hour 0 on the box)
+PASS INIT F fp256: 2636 sizes to 166912 lanes (3.99 GiB) in 7.3 s; the INIT of 2,687 lanes is the base: True
+PASS img Z fp64: s = 1 image 9d701e5e87381f820a74402808464ccb5ae27dd9bb0ab43b81fc81b7a67d4f65 from its parent z-d20-LF-fp64-sw4096 (af96733f0672fe5ef36ae88c24441e2622a9001f0260e569d7bf767cc1c07445): step loop instruction 7, offset 92, 40 -> 1, 1 byte differing
+PASS base Z fp64: every lane's 7 state words equal DEBRIS-M's base's (0 differ)
+run at t = 3718800 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3720600
+run at t = 3722400 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3724200
+run at t = 3726000 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3727800
+run at t = 3729600 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3731400
+run at t = 3733200 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3735000
+run at t = 3736800 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3738600
+PASS runs Z fp64: f240, f40, n3-p06, n3-p07, n3-p08, n3-p09, n3-p10, n3-p11, n3-p12, n3-p13, n3-p14, n3-p15, n3-p16, n3-p17, n3-p18, n3-p19, n3-p20, n3-p21, n3-p22, n3-p23, n3-p24, n3-p25, n3-p26, n3-p27, n3-p28, n3-p29, n3-p30, n3-p31, n3-p32, n3-p33, n3-p34, n3-p35, n3-p36, p3, par1 written from hours [0, 1, 2, 3, 4, 5]; f240 a7cf8d6fbe08475c
+PASS p2day Z fp64: O4's image is the parent: True; O4's run 0 (nseg 6) as one run of 240, its record byte for byte; 64 lanes from 8 batches; init 7931ccc315a7a199, runs d26a1c1c3b129ff8
+PASS INIT Z fp64: 3008 sizes to 262144 lanes (3.44 GiB) in 4.1 s; the INIT of 2,687 lanes is the base: True
+PASS img Z fp128: s = 1 image 9aca786db37aec40d2fa4d3386f2b49bd65721911f2d42bb37f9de2c24b3b521 from its parent z-d20-LF-fp128-sw4096 (4a9f15c69472f594827e1af57a39e0c993c65a7b874fd076afdf1a44fb9f97a3): step loop instruction 7, offset 92, 40 -> 1, 1 byte differing
+base Z fp128: the seed's binary64 values encoded exactly (DEBRIS-M flew no binary128)
+run at t = 3718800 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3720600
+PASS runs Z fp128: f240, f40, p3, par1 written from hours [0]; f240 a6ea24b5eca2368f
+PASS p2day Z fp128: O4's image is the parent: True; O4's run 0 (nseg 6) as one run of 240, its record byte for byte; 64 lanes from 8 batches; init 3016f591044d3223, runs 54457372243afe07
+PASS INIT Z fp128: 2580 sizes to 152576 lanes (4.00 GiB) in 7.0 s; the INIT of 2,687 lanes is the base: True
+PASS img Z fp256: s = 1 image bd8c673d4b71db07f788a5a5c473210db63750a32a3862da556b44f0214fcd59 from its parent z-d20-LF-fp256-sw4096 (ac6404100cb0d2a7c85246ffe1a1fb93ea1c073cdc8097365c015744979bbd07): step loop instruction 7, offset 92, 40 -> 1, 1 byte differing
+PASS base Z fp256: every lane's 7 state words equal DEBRIS-M's base's (0 differ)
+run at t = 3718800 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3720600
+run at t = 3722400 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3724200
+run at t = 3726000 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3727800
+run at t = 3729600 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3731400
+run at t = 3733200 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3735000
+run at t = 3736800 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3738600
+PASS runs Z fp256: f240, f40, n3-p06, n3-p07, n3-p08, n3-p09, n3-p10, n3-p11, n3-p12, n3-p13, n3-p14, n3-p15, n3-p16, n3-p17, n3-p18, n3-p19, n3-p20, n3-p21, n3-p22, n3-p23, n3-p24, n3-p25, n3-p26, n3-p27, n3-p28, n3-p29, n3-p30, n3-p31, n3-p32, n3-p33, n3-p34, n3-p35, n3-p36, p3, par1 written from hours [0, 1, 2, 3, 4, 5]; f240 bcc35f1c80a97c48
+PASS p2day Z fp256: O4's image is the parent: True; O4's run 0 (nseg 6) as one run of 240, its record byte for byte; 64 lanes from 8 batches; init a55da0db93f6e5bf, runs 943efc3ce15caa89
+PASS INIT Z fp256: 2282 sizes to 76288 lanes (4.00 GiB) in 7.4 s; the INIT of 2,687 lanes is the base: True
+staged 175 files and EXPECTED.sha256 (3777a601f5907adb08597e26cee4f70a7f69d9398cd9087a9ad21163fb75c3e0), 475398570 bytes, in <root>/in; plan.json 564862996a9635e5b2d214027db0f7c55ce36979edc00dc28569687a29ec8bdb
+# 47 checks, 0 failed; ended 2026-12-09 05:01:18 -0700 local

@@ -1,0 +1,29 @@
+# stage_aibox.001.log, written by p_z.py (SHA-256 153fd244c07cc02b097bf924bfe9204a90fc22baca3dd9ea99625cefbfc59374)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with p_compile.py (SHA-256 01fdcec60e338909e48d097170c79a14e0da8c68910bf9a0b9ec4fa170624f80)
+# started 2026-12-09 04:55:05 -0700 local (2026-12-09 11:55:05 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   stage-aibox (desktop, 2026-12-09): the aibox stage, <root>/in, a new folder; fixed before the data.
+#    - in/ holds the repository's files that p_z.py launch --formats grav256 and its prep need, at the same relative
+#      paths: tests/p_z.py, p_compile.py, i_lib.py, o_gen.py (p_z.py imports it), LICENSE, the gravity part's source
+#      studies/debris-p/systems/part-grav-d20.cftl with its .json (written by p_z.py gen on 2026-12-08: new, held to
+#      nothing but its generator), and DEBRIS-O's gravity part at degree 8 (studies/debris-o/systems/part-grav-d8.cftl)
+#      for prep's host check; and check.json: DEBRIS-O's row for part-grav-d8-fp256 (its target, steps and the image's,
+#      bank's and manifest's SHA-256, compiled on the desktop by the same archive), the gravity part's SHA-256 and the
+#      archive's. The archive is not staged: the lead copies it beside the run folder.
+#    - S1 each staged file equals the repository's byte for byte; S2 in/EXPECTED.sha256 lists every file of in/ but itself
+#      and each line holds; S3 no staged file holds a CR byte.
+PASS S1/S3 LICENSE staged: SHA-256 1f6f8b760e9ac20c9041dcec32fab9ce46c320b383ccdb26aa483797825c2eff, the repository's; no CR
+PASS S1/S3 tests/p_z.py staged: SHA-256 153fd244c07cc02b097bf924bfe9204a90fc22baca3dd9ea99625cefbfc59374, the repository's; no CR
+PASS S1/S3 tests/p_compile.py staged: SHA-256 01fdcec60e338909e48d097170c79a14e0da8c68910bf9a0b9ec4fa170624f80, the repository's; no CR
+PASS S1/S3 tests/i_lib.py staged: SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87, the repository's; no CR
+PASS S1/S3 tests/o_gen.py staged: SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a, the repository's; no CR
+PASS S1/S3 studies/debris-p/systems/part-grav-d20.cftl staged: SHA-256 0d708aab31b7f3d163ee4fdc0aaac48c8f7f04a1c9996272b94b8a44f7aa9c0c, the repository's; no CR
+PASS S1/S3 studies/debris-p/systems/part-grav-d20.cftl.json staged: SHA-256 96a008f018763799f1038d92ed84c7c42a101294626564bf72dd1ad6e855c053, the repository's; no CR
+PASS S1/S3 studies/debris-o/systems/part-grav-d8.cftl staged: SHA-256 c0f1f3c3779d0f2fa66cb68fcb993c830eb2084dfaee7816b952b0699eca4581, the repository's; no CR
+check.json: {"archive": "cft-fp256-9e8ff270.tar", "archive_sha256": "7814576d5d4d23fa4c1797553a32cd19b4e1d4c8f2d67fb7faecc9cfecb1c4bb", "check_bank_sha256": "8731914f3c4678715bfe48bbc6935bcc729cabcec839aa356ab13e05ce2ba5aa", "check_cftp_sha256": "6f7314baa2e789a4d5b3a7b03baaa99ace19aa9454b75bd4526e6f598ad96b2f", "check_cpu_cycles_s_desktop": "4.5", "check_format": "fp256", "check_manifest_sha256": "0f7a048b0a2eadba30d41eae46471479340e918a763fe0ee784453e0c1005fd0", "check_source": "studies/debris-o/systems/part-grav-d8.cftl", "check_source_sha256": "c0f1f3c3779d0f2fa66cb68fcb993c830eb2084dfaee7816b952b0699eca4581", "check_stem": "part-grav-d8-fp256", "check_steps": 40, "check_target": "sw:512", "grav_source": "studies/debris-p/systems/part-grav-d20.cftl", "grav_source_sha256": "0d708aab31b7f3d163ee4fdc0aaac48c8f7f04a1c9996272b94b8a44f7aa9c0c", "grav_stem": "z-grav-d20-fp256-sw4096"}
+PASS S2 in/EXPECTED.sha256: 9 files listed, 0 differ or are missing, 0 unlisted
+staged 9 files and EXPECTED.sha256 (SHA-256 516d5e4ed6141a2ec2ad037a3d779057280355b1ae9fe587c05243c7df1e5afa) in <root>/in
+# 9 checks, 0 failed; ended 2026-12-09 04:55:05 -0700 local

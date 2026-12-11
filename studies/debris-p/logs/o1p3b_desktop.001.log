@@ -1,0 +1,24 @@
+# o1p3b_desktop.001.log, written by p_o.py (SHA-256 6763378b102e02782e2f5cb911ba2caf8c10aa156cbf9d9c56566d17a0c6f840)
+# with o_harness.py (SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with p_compile.py (SHA-256 2660f64057e51c4b5f1d277099c6d720798ea5e94a9c960717bf7557aae11108)
+# started 2026-12-08 18:21:43 -0700 local (2026-12-09 01:21:43 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   o1p3b: O1's P3b alone, after DEBRIS-P's slip in o1_desktop.001.log (its guard read more than 20 source lines,
+#   and both records hold 20): this desktop's build log (tests/build_o.sh, unchanged) holds BUILD PASS, and every
+#   source line it prints equals DEBRIS-O's build record's (studies/debris-o/logs/build_desktop.001.txt), line for
+#   line, at least one line; the binaries' SHA-256 are the ones this build printed, each reported beside DEBRIS-O's
+#   (equal or not, no criterion: a PE link stamp may differ, INFERRED).
+P3b this build log build_o.001.txt SHA-256 142d9ef5c8a5930cca1ae22d5779521c45aeaf417e95100657058fd3f301ac69: 20 source lines; DEBRIS-O's build_desktop.001.txt SHA-256 ddf9d1177fa489fecf40ce7946e8027ff16178746b58431c2a06eb957da166ab: 20
+PASS P3b the build's 20 source lines equal DEBRIS-O's, line for line (0 differ)
+libcft.a here: SHA-256 f0eec4f25f53521006526ba3376dd616997b90c7223145c66f6ddbc6aaca67a5
+PASS P3b o_m1i: SHA-256 9c5829eda8db7d5fbfd83e9267624c772dd7a811bbb37ed7090143c9dfa094a6 is the one this build printed
+P3b o_m1i beside DEBRIS-O's build: 62669056bcfcd0f21b17d51e43211d675b660900756ab93c0717011b42d375d3 (different)
+PASS P3b i_run: SHA-256 b24e9f2bf37a8e7df37ba95df9042bb3362b0659a1510d379a8a8119c6e1dc60 is the one this build printed
+P3b i_run beside DEBRIS-O's build: 6fa4201dbec05f778dcaa54596a98f6236befedccd0b0d26b3c0813bfabbaebf (different)
+n_run here (tests/n_run.c unchanged, SHA-256 36950f8535a6d3c90dab4e63284acf6c8ad736e5c667fef48e09670582c334d4): SHA-256 26698ee68a584e43e1cdfab719573184957df04002ae840c1c0e04310c5fa8ce
+j_run here (tests/j_run.c unchanged, SHA-256 7faef139022badee9e4fe9d03f7108e1d9978a06e903fca3182c613548953ac1): SHA-256 692d1671f7ad76183e57fa9e187d67df42c7197387a54f1c352ee0a5abae04d5
+# 3 checks, 0 failed; ended 2026-12-08 18:21:43 -0700 local

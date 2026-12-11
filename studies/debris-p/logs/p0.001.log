@@ -1,0 +1,61 @@
+# p0.001.log, written by p_p0.py (SHA-256 2a97ecb2b4f4c144729fd5baca961c0f9e41673d4ead51206065e4994f2cb16b)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with p_compile.py (SHA-256 2660f64057e51c4b5f1d277099c6d720798ea5e94a9c960717bf7557aae11108)
+# started 2026-12-08 18:21:49 -0700 local (2026-12-09 01:21:49 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   P0's image check (the plan's "The design" section 3), fixed before any compile:
+#    (1) the archive named carries the SHA-256 given (the lead's, from lead.md), and the extracted tree equals it member by
+#        member;
+#    (2) for each of S at binary32, binary64, binary128 and binary256 (studies/debris-o/systems/program-d8-L2.cftl, sw:512,
+#        --steps 40) and F at binary64 (program-d12-LF.cftl, sw:2048, --steps 40): the archive's cftc compiles DEBRIS-O's
+#        source (its SHA-256 DEBRIS-O's row's) through tests/p_compile.py, one compile at a time, at below-normal priority,
+#        each capped at twice DEBRIS-O's compile CPU time and at least 600 CPU-s, recorded in studies/debris-p/compiles.tsv;
+#        the image's and the bank's SHA-256 equal DEBRIS-O's row's (cftp_sha256, bank_sha256): compiled and equal = PASS;
+#        compiled and different, refused, or not determined = FAIL (a compile not determined is reported so, never as
+#        refused);
+#    (3) reported, no criterion: each manifest's lines that differ from DEBRIS-O's;
+#    C-P0 (control, on the first image compiled, before any comparison is reported): a copy of it with its middle byte
+#        changed must FAIL (2)'s comparison; equal = control FAILED.
+#    Z is not compiled again (decision 2 and section 3): its equality at the pin is INFERRED from this check.
+pin 9e8ff270: archive cft-fp256-9e8ff270.tar
+PASS the archive's SHA-256 7814576d5d4d23fa4c1797553a32cd19b4e1d4c8f2d67fb7faecc9cfecb1c4bb equals the one given (7814576d5d4d23fa4c1797553a32cd19b4e1d4c8f2d67fb7faecc9cfecb1c4bb)
+extracted into <scratch>/pin-9e8ff270
+PASS the tree equals the archive: 2660 members, 0 differ or are missing
+
+S fp32: DEBRIS-O's o0c-d8-L2-fp32-sw512 (image 3e835dfa09e86d10b7c4043949c39fd7074103fee037166eff830159111c2873, bank 2d0e2588271d93f702b53e45de0ca326dbd69d023071ee9a7fda0e33c398f247, 229.3 CPU-s); cap 600 CPU-s
+  compile p0-9e8ff270-o0c-d8-L2-fp32-sw512 (P0 9e8ff270): source studies/debris-o/systems/program-d8-L2.cftl sha256 c0afd70f4e401f5e7211e846d3cf9198437cd5b34e5118844727b6ccfe31f0ab, fp32 at sw:512, cap 600 CPU-s by cycles; pid 54644, priority BELOW_NORMAL (0x4000); started 2026-12-08 18:22:14 -0700
+  p0-9e8ff270-o0c-d8-L2-fp32-sw512: compiled; image 3e835dfa09e86d10b7c4043949c39fd7074103fee037166eff830159111c2873; bank 2d0e2588271d93f702b53e45de0ca326dbd69d023071ee9a7fda0e33c398f247; 32130 instructions, bank 447 (292 params + 8 consts + 147 words), scratch 493 (7 state + 288 lane + 198 spills), depth 512; 195.5 CPU-s by cycles, 223.4 s wall; ended 2026-12-08 18:25:58 -0700
+  compile p0-9e8ff270-o0c-d8-L2-fp32-sw512: exit 0 (0 compiled, 3 refused, 9 not determined), 224 s wall
+PASS C-P0 (control) p0-9e8ff270-o0c-d8-L2-fp32-sw512 with byte 128536 changed: image SHA-256 c22fe2bfac1bb29b13855f7e0db7d6a164bee5db4dbf018c240b9461a08b3bb0, DEBRIS-O's 3e835dfa09e86d10b7c4043949c39fd7074103fee037166eff830159111c2873: the comparison FAILS
+PASS (2) S fp32 at 9e8ff270: image 3e835dfa09e86d10b7c4043949c39fd7074103fee037166eff830159111c2873, bank 2d0e2588271d93f702b53e45de0ca326dbd69d023071ee9a7fda0e33c398f247; DEBRIS-O's image 3e835dfa09e86d10b7c4043949c39fd7074103fee037166eff830159111c2873, bank 2d0e2588271d93f702b53e45de0ca326dbd69d023071ee9a7fda0e33c398f247
+(3) S fp32: the manifest differs from DEBRIS-O's in 9 line(s): line 17: "file": "p0-9e8ff270-o0c-d8-L2-fp32-sw512.graph.json", | "file": "o0c-d8-L2-fp32-sw512.graph.json",; line 8416: "name": "p0-9e8ff270-o0c-d8-L2-fp32-sw512.cfta", | "name": "o0c-d8-L2-fp32-sw512.cfta",; line 8417: "sha256": "e5416b5ae59f428cd4c6fe1d1fca6090f0b0ec3c6c3f46d460b8450f25633242" | "sha256": "97d6f981d1895646f9e776fab3bbe8e5c37abdaec0923071caa2414d80aeb239"; line 8420: "name": "p0-9e8ff270-o0c-d8-L2-fp32-sw512.cftp", | "name": "o0c-d8-L2-fp32-sw512.cftp",
+
+S fp64: DEBRIS-O's o0c-d8-L2-fp64-sw512 (image 8bdf98454a9b58811d7b6e82b254615b38c48b6c281b58c170e132ac403128b3, bank 400df7145b279f97ccdd07f2d11db2a060b48ab7e11d64aad6d47ae5c5583c5c, 56.2 CPU-s); cap 600 CPU-s
+  compile p0-9e8ff270-o0c-d8-L2-fp64-sw512 (P0 9e8ff270): source studies/debris-o/systems/program-d8-L2.cftl sha256 c0afd70f4e401f5e7211e846d3cf9198437cd5b34e5118844727b6ccfe31f0ab, fp64 at sw:512, cap 600 CPU-s by cycles; pid 30412, priority BELOW_NORMAL (0x4000); started 2026-12-08 18:25:58 -0700
+  p0-9e8ff270-o0c-d8-L2-fp64-sw512: compiled; image 8bdf98454a9b58811d7b6e82b254615b38c48b6c281b58c170e132ac403128b3; bank 400df7145b279f97ccdd07f2d11db2a060b48ab7e11d64aad6d47ae5c5583c5c; 32258 instructions, bank 428 (292 params + 8 consts + 128 words), scratch 478 (7 state + 288 lane + 183 spills), depth 512; 46.2 CPU-s by cycles, 51.0 s wall; ended 2026-12-08 18:26:49 -0700
+  compile p0-9e8ff270-o0c-d8-L2-fp64-sw512: exit 0 (0 compiled, 3 refused, 9 not determined), 51 s wall
+PASS (2) S fp64 at 9e8ff270: image 8bdf98454a9b58811d7b6e82b254615b38c48b6c281b58c170e132ac403128b3, bank 400df7145b279f97ccdd07f2d11db2a060b48ab7e11d64aad6d47ae5c5583c5c; DEBRIS-O's image 8bdf98454a9b58811d7b6e82b254615b38c48b6c281b58c170e132ac403128b3, bank 400df7145b279f97ccdd07f2d11db2a060b48ab7e11d64aad6d47ae5c5583c5c
+(3) S fp64: the manifest differs from DEBRIS-O's in 9 line(s): line 13: "file": "p0-9e8ff270-o0c-d8-L2-fp64-sw512.graph.json", | "file": "o0c-d8-L2-fp64-sw512.graph.json",; line 8078: "name": "p0-9e8ff270-o0c-d8-L2-fp64-sw512.cfta", | "name": "o0c-d8-L2-fp64-sw512.cfta",; line 8079: "sha256": "7e6e4c4536a164352defa4424aeee9676fa940c7e7c5c0247899e06eacd66b3f" | "sha256": "8a4e7e6dd69b4503b27021d6f1b1e616b2b360a1f7e5a2cba23e69637c9193cd"; line 8082: "name": "p0-9e8ff270-o0c-d8-L2-fp64-sw512.cftp", | "name": "o0c-d8-L2-fp64-sw512.cftp",
+
+S fp128: DEBRIS-O's o0c-d8-L2-fp128-sw512 (image 324f6d7f785eb868f7289ff5b2fa3a3cc5c34571af814decded691666d97e0ea, bank 3e7c3c5a366384fc2c5253090dda68e909a17c457a1ebd5a130b3cb39603d3f3, 85.4 CPU-s); cap 600 CPU-s
+  compile p0-9e8ff270-o0c-d8-L2-fp128-sw512 (P0 9e8ff270): source studies/debris-o/systems/program-d8-L2.cftl sha256 c0afd70f4e401f5e7211e846d3cf9198437cd5b34e5118844727b6ccfe31f0ab, fp128 at sw:512, cap 600 CPU-s by cycles; pid 42860, priority BELOW_NORMAL (0x4000); started 2026-12-08 18:26:49 -0700
+  p0-9e8ff270-o0c-d8-L2-fp128-sw512: compiled; image 324f6d7f785eb868f7289ff5b2fa3a3cc5c34571af814decded691666d97e0ea; bank 3e7c3c5a366384fc2c5253090dda68e909a17c457a1ebd5a130b3cb39603d3f3; 31126 instructions, bank 446 (292 params + 8 consts + 146 words), scratch 478 (7 state + 288 lane + 183 spills), depth 512; 72.5 CPU-s by cycles, 89.5 s wall; ended 2026-12-08 18:28:19 -0700
+  compile p0-9e8ff270-o0c-d8-L2-fp128-sw512: exit 0 (0 compiled, 3 refused, 9 not determined), 90 s wall
+PASS (2) S fp128 at 9e8ff270: image 324f6d7f785eb868f7289ff5b2fa3a3cc5c34571af814decded691666d97e0ea, bank 3e7c3c5a366384fc2c5253090dda68e909a17c457a1ebd5a130b3cb39603d3f3; DEBRIS-O's image 324f6d7f785eb868f7289ff5b2fa3a3cc5c34571af814decded691666d97e0ea, bank 3e7c3c5a366384fc2c5253090dda68e909a17c457a1ebd5a130b3cb39603d3f3
+(3) S fp128: the manifest differs from DEBRIS-O's in 9 line(s): line 17: "file": "p0-9e8ff270-o0c-d8-L2-fp128-sw512.graph.json", | "file": "o0c-d8-L2-fp128-sw512.graph.json",; line 8352: "name": "p0-9e8ff270-o0c-d8-L2-fp128-sw512.cfta", | "name": "o0c-d8-L2-fp128-sw512.cfta",; line 8353: "sha256": "fd54d29aa48660b2d31e50ef128282f8fed3e2b6e44bfd866b62ea0ff9bd6c07" | "sha256": "bef896dfb26a06c32cd28c47d6ecefc2fe8a47f75a2067d834223e60fd896756"; line 8356: "name": "p0-9e8ff270-o0c-d8-L2-fp128-sw512.cftp", | "name": "o0c-d8-L2-fp128-sw512.cftp",
+
+S fp256: DEBRIS-O's o0c-d8-L2-fp256-sw512 (image 98576670c1f7a05c8796480a2c95fe6b722c6475a87d4985007688b39edf8178, bank a84e905c1faab122f4115d4ad73ca5ed85ec63f97fe48053ca702de6bf381721, 86.8 CPU-s); cap 600 CPU-s
+  compile p0-9e8ff270-o0c-d8-L2-fp256-sw512 (P0 9e8ff270): source studies/debris-o/systems/program-d8-L2.cftl sha256 c0afd70f4e401f5e7211e846d3cf9198437cd5b34e5118844727b6ccfe31f0ab, fp256 at sw:512, cap 600 CPU-s by cycles; pid 57800, priority BELOW_NORMAL (0x4000); started 2026-12-08 18:28:19 -0700
+  p0-9e8ff270-o0c-d8-L2-fp256-sw512: compiled; image 98576670c1f7a05c8796480a2c95fe6b722c6475a87d4985007688b39edf8178; bank a84e905c1faab122f4115d4ad73ca5ed85ec63f97fe48053ca702de6bf381721; 31808 instructions, bank 474 (292 params + 8 consts + 174 words), scratch 478 (7 state + 288 lane + 183 spills), depth 512; 67.6 CPU-s by cycles, 72.6 s wall; ended 2026-12-08 18:29:32 -0700
+  compile p0-9e8ff270-o0c-d8-L2-fp256-sw512: exit 0 (0 compiled, 3 refused, 9 not determined), 73 s wall
+PASS (2) S fp256 at 9e8ff270: image 98576670c1f7a05c8796480a2c95fe6b722c6475a87d4985007688b39edf8178, bank a84e905c1faab122f4115d4ad73ca5ed85ec63f97fe48053ca702de6bf381721; DEBRIS-O's image 98576670c1f7a05c8796480a2c95fe6b722c6475a87d4985007688b39edf8178, bank a84e905c1faab122f4115d4ad73ca5ed85ec63f97fe48053ca702de6bf381721
+(3) S fp256: the manifest differs from DEBRIS-O's in 9 line(s): line 17: "file": "p0-9e8ff270-o0c-d8-L2-fp256-sw512.graph.json", | "file": "o0c-d8-L2-fp256-sw512.graph.json",; line 8759: "name": "p0-9e8ff270-o0c-d8-L2-fp256-sw512.cfta", | "name": "o0c-d8-L2-fp256-sw512.cfta",; line 8760: "sha256": "2087a674dc699d4d2bb1800c927342bc96973caf22d084cc21379be4bbc6193c" | "sha256": "3a036795682220c8d652476b4729bf4d01ffb7e3e60bee226362c9b49df1da94"; line 8763: "name": "p0-9e8ff270-o0c-d8-L2-fp256-sw512.cftp", | "name": "o0c-d8-L2-fp256-sw512.cftp",
+
+F fp64: DEBRIS-O's o0b-d12-LF-fp64-sw2048 (image c5a35f4524a793474778affcfeb06aa2974eabfcd901fa8aa424cf2c21095b15, bank fb1fb372e191743f36e53dad213fa0d924db83322d4a93cf03859977ffd79236, 879.3 CPU-s); cap 1759 CPU-s
+  compile p0-9e8ff270-o0b-d12-LF-fp64-sw2048 (P0 9e8ff270): source studies/debris-o/systems/program-d12-LF.cftl sha256 c3694ed55782da4dadedeb36e7dcd092af5647bba65e57bfcd8d3969d19cdb1c, fp64 at sw:2048, cap 1759 CPU-s by cycles; pid 8892, priority BELOW_NORMAL (0x4000); started 2026-12-08 18:29:32 -0700
+  p0-9e8ff270-o0b-d12-LF-fp64-sw2048: compiled; image c5a35f4524a793474778affcfeb06aa2974eabfcd901fa8aa424cf2c21095b15; bank fb1fb372e191743f36e53dad213fa0d924db83322d4a93cf03859977ffd79236; 32255 instructions, bank 239 (94 params + 8 consts + 137 words), scratch 1075 (7 state + 796 lane + 272 spills), depth 2048; 695.1 CPU-s by cycles, 856.2 s wall; ended 2026-12-08 18:43:48 -0700
+  compile p0-9e8ff270-o0b-d12-LF-fp64-sw2048: exit 0 (0 compiled, 3 refused, 9 not determined), 856 s wall
+PASS (2) F fp64 at 9e8ff270: image c5a35f4524a793474778affcfeb06aa2974eabfcd901fa8aa424cf2c21095b15, bank fb1fb372e191743f36e53dad213fa0d924db83322d4a93cf03859977ffd79236; DEBRIS-O's image c5a35f4524a793474778affcfeb06aa2974eabfcd901fa8aa424cf2c21095b15, bank fb1fb372e191743f36e53dad213fa0d924db83322d4a93cf03859977ffd79236
+(3) F fp64: the manifest differs from DEBRIS-O's in 9 line(s): line 13: "file": "p0-9e8ff270-o0b-d12-LF-fp64-sw2048.graph.json", | "file": "o0b-d12-LF-fp64-sw2048.graph.json",; line 9992: "name": "p0-9e8ff270-o0b-d12-LF-fp64-sw2048.cfta", | "name": "o0b-d12-LF-fp64-sw2048.cfta",; line 9993: "sha256": "6e7860aaded08920c4767bdedf2efd08768151297c31e32834a477bc6b12cd6f" | "sha256": "64ea069615beecd0da0612c580c8b993cf4738fa9d8e3385b370184b94c30904"; line 9996: "name": "p0-9e8ff270-o0b-d12-LF-fp64-sw2048.cftp", | "name": "o0b-d12-LF-fp64-sw2048.cftp",
+# 8 checks, 0 failed; ended 2026-12-08 18:43:48 -0700 local

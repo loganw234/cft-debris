@@ -1,0 +1,93 @@
+# o1_desktop.001.log, written by p_o.py (SHA-256 c38c6488f6b500e49c4becbdc9a40ed87827e1fc6b92ecb1d3522f1922d064e6)
+# with o_harness.py (SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with p_compile.py (SHA-256 2660f64057e51c4b5f1d277099c6d720798ea5e94a9c960717bf7557aae11108)
+# started 2026-12-08 18:10:11 -0700 local (2026-12-09 01:10:11 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   O1 for P1 (the desktop's half; the box's is the lead's, modes box-build and box-o1). DEBRIS-O's O1 is reused by
+#   hash where the hash holds, and by function where it does not:
+#    P1 the archive's SHA-256 equals lead.md's (9e8ff270 7814576d...);
+#    P2 every member of the archive equals its file in the scratch's extracted tree, byte for byte;
+#    P3 src/ is byte-identical to commit 1646c96 (tests/build_o.sh check against studies/debris-i/src_1646c96.sha256);
+#    P3b this desktop's build log (tests/build_o.sh, unchanged) ends in BUILD PASS, and every source line it prints (the
+#        SHA-256 of src/, tests/o_m1i.c, tests/i_run.c and the libcft headers and archive) equals DEBRIS-O's build record's
+#        (studies/debris-o/logs/build_desktop.001.txt), libcft.a's SHA-256 included; the binaries' SHA-256 are the ones
+#        this build printed (each is reported beside DEBRIS-O's: equal or not, no criterion: a PE link stamp may differ);
+#    P4o o_m1i built here reproduces DEBRIS-I's I0 at all 8 kinds (DEBRIS-O's o_harness.py I0_KINDS and I0_LINES): the
+#        test seed's objects 0..15, 240 steps, M1's full model;
+#    R1d i_run built here reproduces every O2 case DEBRIS-O staged for the box (its stage r2's in/o2/: runs, INIT, image
+#        by SHA-256 in its in/EXPECTED.sha256), its segment file's SHA-256 the desktop's in in/o2/EXPECTED-segs.sha256;
+#    C1 (control) a copy of src/ with one byte of m1_consts.h changed must FAIL P3's check, naming m1_consts.h;
+#    C2 (control) the cft64 run with object 3's x one binary64 ulp up must FAIL P4o, in object 3 alone;
+#    C-R1 (control, first) R1d's comparison on a copy of the first case's segment file with one byte changed must FAIL.
+PASS P1 archive 9e8ff270 SHA-256 7814576d5d4d23fa4c1797553a32cd19b4e1d4c8f2d67fb7faecc9cfecb1c4bb equals lead.md's
+PASS P2 tree 9e8ff270: 2660 archive members, each equal to its extracted file (0 differ or are missing); the tree holds 2678 files, the rest the build's outputs
+PASS P3 src/ equals commit 1646c96 (build_o.sh check; build_o.sh SHA-256 6ed0683745b32021ecfefd23005f190a7666a7aec5f50c5ab4ecafb7b425aeb2)
+PASS C1 (control) one byte of m1_consts.h changed: the check FAILS, naming ['m1_consts.h']
+P3b this build log build_o.001.txt SHA-256 142d9ef5c8a5930cca1ae22d5779521c45aeaf417e95100657058fd3f301ac69: 20 source lines; DEBRIS-O's build_desktop.001.txt SHA-256 ddf9d1177fa489fecf40ce7946e8027ff16178746b58431c2a06eb957da166ab: 20
+FAIL P3b the build's 20 source lines equal DEBRIS-O's, line for line (0 differ)
+libcft.a here: SHA-256 f0eec4f25f53521006526ba3376dd616997b90c7223145c66f6ddbc6aaca67a5
+PASS P3b o_m1i: SHA-256 9c5829eda8db7d5fbfd83e9267624c772dd7a811bbb37ed7090143c9dfa094a6 is the one this build printed
+P3b o_m1i beside DEBRIS-O's build: 62669056bcfcd0f21b17d51e43211d675b660900756ab93c0717011b42d375d3 (different)
+PASS P3b i_run: SHA-256 b24e9f2bf37a8e7df37ba95df9042bb3362b0659a1510d379a8a8119c6e1dc60 is the one this build printed
+P3b i_run beside DEBRIS-O's build: 6fa4201dbec05f778dcaa54596a98f6236befedccd0b0d26b3c0813bfabbaebf (different)
+n_run here (tests/n_run.c unchanged, SHA-256 36950f8535a6d3c90dab4e63284acf6c8ad736e5c667fef48e09670582c334d4): SHA-256 26698ee68a584e43e1cdfab719573184957df04002ae840c1c0e04310c5fa8ce
+j_run here (tests/j_run.c unchanged, SHA-256 7faef139022badee9e4fe9d03f7108e1d9978a06e903fca3182c613548953ac1): SHA-256 692d1671f7ad76183e57fa9e187d67df42c7197387a54f1c352ee0a5abae04d5
+PASS P4o native32: 112 state lines, SHA-256 of the lines e323798725e0b97262d7585751f43a0cf379cf6ee208edf5f6ed8c6513209c45, DEBRIS-I's I0 e323798725e0b97262d7585751f43a0cf379cf6ee208edf5f6ed8c6513209c45
+PASS P4o native64: 112 state lines, SHA-256 of the lines 920aa6868114b2142fc3f591a7bdf8a6a1149b526c09fb6f234cf94acccff2ed, DEBRIS-I's I0 920aa6868114b2142fc3f591a7bdf8a6a1149b526c09fb6f234cf94acccff2ed
+PASS P4o native32-cr: 112 state lines, SHA-256 of the lines e323798725e0b97262d7585751f43a0cf379cf6ee208edf5f6ed8c6513209c45, DEBRIS-I's I0 e323798725e0b97262d7585751f43a0cf379cf6ee208edf5f6ed8c6513209c45
+PASS P4o native64-cr: 112 state lines, SHA-256 of the lines 920aa6868114b2142fc3f591a7bdf8a6a1149b526c09fb6f234cf94acccff2ed, DEBRIS-I's I0 920aa6868114b2142fc3f591a7bdf8a6a1149b526c09fb6f234cf94acccff2ed
+PASS P4o cft32: 112 state lines, SHA-256 of the lines e323798725e0b97262d7585751f43a0cf379cf6ee208edf5f6ed8c6513209c45, DEBRIS-I's I0 e323798725e0b97262d7585751f43a0cf379cf6ee208edf5f6ed8c6513209c45
+PASS P4o cft64: 112 state lines, SHA-256 of the lines 920aa6868114b2142fc3f591a7bdf8a6a1149b526c09fb6f234cf94acccff2ed, DEBRIS-I's I0 920aa6868114b2142fc3f591a7bdf8a6a1149b526c09fb6f234cf94acccff2ed
+PASS P4o cft128: 112 state lines, SHA-256 of the lines 57b3cd71ecd7f46e070d5585aaae6287ffd6fe8108f069a01af722bcb81ee8ea, DEBRIS-I's I0 57b3cd71ecd7f46e070d5585aaae6287ffd6fe8108f069a01af722bcb81ee8ea
+PASS P4o cft256: 112 state lines, SHA-256 of the lines 4a102ec432f5b970ed59e04f6fedcd4e414c10249bc28549564a81dbb0149811, DEBRIS-I's I0 4a102ec432f5b970ed59e04f6fedcd4e414c10249bc28549564a81dbb0149811
+PASS C2 (control) object 3's x one ulp up: P4o's equality FAILS in object 3 alone (objects differing: ['3'])
+PASS C-R1 (control) o2-fB-d12-LF-fp128-sw2048's segment file with one byte changed: R1d's comparison FAILS
+PASS R1d o2-fB-d12-LF-fp128-sw2048: inputs DEBRIS-O's staged ones: True; segments fff006b8a4fff7db959ea8fa9f1a9642a9c7ee7e3d7d452263df4caceb6c41ab, the desktop's fff006b8a4fff7db959ea8fa9f1a9642a9c7ee7e3d7d452263df4caceb6c41ab
+PASS R1d o2-fB-d12-LF-fp256-sw2048: inputs DEBRIS-O's staged ones: True; segments e46fd01a2f1fed668b4c009893b9a165f4286c34be930efcd76efed8301caa0c, the desktop's e46fd01a2f1fed668b4c009893b9a165f4286c34be930efcd76efed8301caa0c
+PASS R1d o2-o0b-d12-LF-fp64-sw2048: inputs DEBRIS-O's staged ones: True; segments 9a389ed3a940f4720de2840e714c039ca79c0b29de6ef537a8c208b3117cb51b, the desktop's 9a389ed3a940f4720de2840e714c039ca79c0b29de6ef537a8c208b3117cb51b
+PASS R1d o2-o0c-d8-L2-fp128-sw512: inputs DEBRIS-O's staged ones: True; segments 6f522f2028f6cc71271204200c762365168555329db17d1bc2c48231cabbf49b, the desktop's 6f522f2028f6cc71271204200c762365168555329db17d1bc2c48231cabbf49b
+PASS R1d o2-o0c-d8-L2-fp256-sw512: inputs DEBRIS-O's staged ones: True; segments 52d4f6ebfa59c68e3fe856d5df7a4d74537417de5abe2a05475b8572ed751406, the desktop's 52d4f6ebfa59c68e3fe856d5df7a4d74537417de5abe2a05475b8572ed751406
+PASS R1d o2-o0c-d8-L2-fp32-sw512: inputs DEBRIS-O's staged ones: True; segments c39aca61442b37772d00e878096b2322d214e51ace193e842f8ab2a6bfc8f515, the desktop's c39aca61442b37772d00e878096b2322d214e51ace193e842f8ab2a6bfc8f515
+PASS R1d o2-o0c-d8-L2-fp64-sw512: inputs DEBRIS-O's staged ones: True; segments c315466317fe21b8aa7af490c7a3edfaa9d3e10b9aae1e5bc477f7c317a7eed4, the desktop's c315466317fe21b8aa7af490c7a3edfaa9d3e10b9aae1e5bc477f7c317a7eed4
+PASS R1d o2p-part-bodies-d8-fp128: inputs DEBRIS-O's staged ones: True; segments 888cf809c1c98fc12a5e88e3db46f859b2e311dc9e55b9f7f4770b41e53c5faf, the desktop's 888cf809c1c98fc12a5e88e3db46f859b2e311dc9e55b9f7f4770b41e53c5faf
+PASS R1d o2p-part-bodies-d8-fp256: inputs DEBRIS-O's staged ones: True; segments 2b70fd2cadc10d8e1792a68915b155e65cb803ced50bd8f337f76e12692a1d1a, the desktop's 2b70fd2cadc10d8e1792a68915b155e65cb803ced50bd8f337f76e12692a1d1a
+PASS R1d o2p-part-bodies-d8-fp32: inputs DEBRIS-O's staged ones: True; segments 7c22eb3dbee928f12992a26b5a1416fe0baeab4c042803cdff9ba27e75d90d0c, the desktop's 7c22eb3dbee928f12992a26b5a1416fe0baeab4c042803cdff9ba27e75d90d0c
+PASS R1d o2p-part-bodies-d8-fp64: inputs DEBRIS-O's staged ones: True; segments 5d1bb7a983e3628aac633a1ba16a8782f6a5972730b00219510bec8b1f677e2d, the desktop's 5d1bb7a983e3628aac633a1ba16a8782f6a5972730b00219510bec8b1f677e2d
+PASS R1d o2p-part-central-d8-fp128: inputs DEBRIS-O's staged ones: True; segments 6a18edc6358f975fc99c738fc5189981db6e66b4f2a20afa628e3bba3c262446, the desktop's 6a18edc6358f975fc99c738fc5189981db6e66b4f2a20afa628e3bba3c262446
+PASS R1d o2p-part-central-d8-fp256: inputs DEBRIS-O's staged ones: True; segments f0abdcaf7228e728d9900b06301be2b8ad0a92e42f9809449a4d3dad802793a8, the desktop's f0abdcaf7228e728d9900b06301be2b8ad0a92e42f9809449a4d3dad802793a8
+PASS R1d o2p-part-central-d8-fp32: inputs DEBRIS-O's staged ones: True; segments eb351fccb801d05d379ed52607c8c1911861cbf561be65cf7a3358f9befaf507, the desktop's eb351fccb801d05d379ed52607c8c1911861cbf561be65cf7a3358f9befaf507
+PASS R1d o2p-part-central-d8-fp64: inputs DEBRIS-O's staged ones: True; segments a198ee68189cc45ebb77333869b1951a805bccd95c0fb739fa171171e251ea58, the desktop's a198ee68189cc45ebb77333869b1951a805bccd95c0fb739fa171171e251ea58
+PASS R1d o2p-part-drag-d8-fp128: inputs DEBRIS-O's staged ones: True; segments 9467f8830d46fc1741050fb9af170217050127b073037b29443ed08744eff529, the desktop's 9467f8830d46fc1741050fb9af170217050127b073037b29443ed08744eff529
+PASS R1d o2p-part-drag-d8-fp256: inputs DEBRIS-O's staged ones: True; segments f017b67639315c0d0c2bb0dd2b48daac41cfcf8f1c51586067de241d9dc711ec, the desktop's f017b67639315c0d0c2bb0dd2b48daac41cfcf8f1c51586067de241d9dc711ec
+PASS R1d o2p-part-drag-d8-fp32: inputs DEBRIS-O's staged ones: True; segments f4d280299adb73472f9c7eabce52424927791d909af6d25af96f612139321a02, the desktop's f4d280299adb73472f9c7eabce52424927791d909af6d25af96f612139321a02
+PASS R1d o2p-part-drag-d8-fp64: inputs DEBRIS-O's staged ones: True; segments d861962045a80c29902bdc49ddea74f8a61725cf9d7c71b4690743a39c8bd1bc, the desktop's d861962045a80c29902bdc49ddea74f8a61725cf9d7c71b4690743a39c8bd1bc
+PASS R1d o2p-part-frame-d8-fp128: inputs DEBRIS-O's staged ones: True; segments 129226ad926f39a76ca1ade9a454fc4b5f5011d499fcf1cf246bc13c0c637702, the desktop's 129226ad926f39a76ca1ade9a454fc4b5f5011d499fcf1cf246bc13c0c637702
+PASS R1d o2p-part-frame-d8-fp256: inputs DEBRIS-O's staged ones: True; segments 3ab0f9e91709b3c837c5d9074b7ba138abb2451a9d8c0453dedf866033cc5937, the desktop's 3ab0f9e91709b3c837c5d9074b7ba138abb2451a9d8c0453dedf866033cc5937
+PASS R1d o2p-part-frame-d8-fp32: inputs DEBRIS-O's staged ones: True; segments 0885108fb6865bb286a3a261a9455a410db3ef59d5f5cacb94fc54cd183c53ea, the desktop's 0885108fb6865bb286a3a261a9455a410db3ef59d5f5cacb94fc54cd183c53ea
+PASS R1d o2p-part-frame-d8-fp64: inputs DEBRIS-O's staged ones: True; segments 231e94e22e71ee4e698411f151353df6e6263015f552d5223e32ff361b7f8975, the desktop's 231e94e22e71ee4e698411f151353df6e6263015f552d5223e32ff361b7f8975
+PASS R1d o2p-part-grav-d12-fp128: inputs DEBRIS-O's staged ones: True; segments cf01d67f460b76bf2bb6337f095e9e23391d399399c04e54bc7751a2cd1f624b, the desktop's cf01d67f460b76bf2bb6337f095e9e23391d399399c04e54bc7751a2cd1f624b
+PASS R1d o2p-part-grav-d12-fp256: inputs DEBRIS-O's staged ones: True; segments ac4ef4192f1c13f63d894e912a06ca85f8790188226a7c3ca08d5e7027ada66d, the desktop's ac4ef4192f1c13f63d894e912a06ca85f8790188226a7c3ca08d5e7027ada66d
+PASS R1d o2p-part-grav-d12-fp32: inputs DEBRIS-O's staged ones: True; segments 8133c6ccaea4160555fcb1cae8a96a653cf40aad1b346e8d0f8e3d258eeb47c4, the desktop's 8133c6ccaea4160555fcb1cae8a96a653cf40aad1b346e8d0f8e3d258eeb47c4
+PASS R1d o2p-part-grav-d12-fp64: inputs DEBRIS-O's staged ones: True; segments 016d86f0a5ec84cf3b461adbea1a750c1d2d8f1fe8571dc09c87d5610be68d7f, the desktop's 016d86f0a5ec84cf3b461adbea1a750c1d2d8f1fe8571dc09c87d5610be68d7f
+PASS R1d o2p-part-grav-d8-fp128: inputs DEBRIS-O's staged ones: True; segments 97e97eb029b176e9ed508da1d6e7e04a152e953fc8230a00b21a35beea31c0ba, the desktop's 97e97eb029b176e9ed508da1d6e7e04a152e953fc8230a00b21a35beea31c0ba
+PASS R1d o2p-part-grav-d8-fp256: inputs DEBRIS-O's staged ones: True; segments 912241ee9d3b08ae41496099fe77fb3834f5b4db2929d37409e6c2bb4caaf1bd, the desktop's 912241ee9d3b08ae41496099fe77fb3834f5b4db2929d37409e6c2bb4caaf1bd
+PASS R1d o2p-part-grav-d8-fp32: inputs DEBRIS-O's staged ones: True; segments 61c6974b12eaa4082ee55be06118a73978eb3ff6af852afdc5281ccc5683607d, the desktop's 61c6974b12eaa4082ee55be06118a73978eb3ff6af852afdc5281ccc5683607d
+PASS R1d o2p-part-grav-d8-fp64: inputs DEBRIS-O's staged ones: True; segments a5db0f4ae86d1a418d7567e0ca85d05facd97dd37dfff3f316f65deebd2549cc, the desktop's a5db0f4ae86d1a418d7567e0ca85d05facd97dd37dfff3f316f65deebd2549cc
+PASS R1d o2p-part-shadow-d8-fp128: inputs DEBRIS-O's staged ones: True; segments 91228002ad97b966fe03f99359afdc728e786f0d64352c98f91dff855460ac13, the desktop's 91228002ad97b966fe03f99359afdc728e786f0d64352c98f91dff855460ac13
+PASS R1d o2p-part-shadow-d8-fp256: inputs DEBRIS-O's staged ones: True; segments 2a31e87eb2374bbf6a3e19a2fbd2aca45e25075eae91cc4c6140b801d23cc022, the desktop's 2a31e87eb2374bbf6a3e19a2fbd2aca45e25075eae91cc4c6140b801d23cc022
+PASS R1d o2p-part-shadow-d8-fp32: inputs DEBRIS-O's staged ones: True; segments c6eaf776ade769e900dccc563d63aa037162445b49cb296515435808a77c213a, the desktop's c6eaf776ade769e900dccc563d63aa037162445b49cb296515435808a77c213a
+PASS R1d o2p-part-shadow-d8-fp64: inputs DEBRIS-O's staged ones: True; segments 64d6e6c050d1be077e63e5eb472ed84ebd54b88aafb7e53f8a2e57cb099410fa, the desktop's 64d6e6c050d1be077e63e5eb472ed84ebd54b88aafb7e53f8a2e57cb099410fa
+PASS R1d o2p-part-srp-d8-fp128: inputs DEBRIS-O's staged ones: True; segments 3476db7bc560d84ede0047110ad80a3bca976d2bcf58ee307cc2607d03485e78, the desktop's 3476db7bc560d84ede0047110ad80a3bca976d2bcf58ee307cc2607d03485e78
+PASS R1d o2p-part-srp-d8-fp256: inputs DEBRIS-O's staged ones: True; segments 6abad518bce0e7a51eff945f5090fc6b2f651d326c0019e07ca2aed80b45b157, the desktop's 6abad518bce0e7a51eff945f5090fc6b2f651d326c0019e07ca2aed80b45b157
+PASS R1d o2p-part-srp-d8-fp32: inputs DEBRIS-O's staged ones: True; segments c20f4a99d0added5b1fb401566785922e183ee6fbca2397cc77e3a4459643e6b, the desktop's c20f4a99d0added5b1fb401566785922e183ee6fbca2397cc77e3a4459643e6b
+PASS R1d o2p-part-srp-d8-fp64: inputs DEBRIS-O's staged ones: True; segments 79c76a297a6e7fbbb91b5893c6fac9a2ecf3ecb039201ce2af82cc39cc44f3aa, the desktop's 79c76a297a6e7fbbb91b5893c6fac9a2ecf3ecb039201ce2af82cc39cc44f3aa
+PASS R1d o2p-part-tides-d8-fp128: inputs DEBRIS-O's staged ones: True; segments c2a3a0fc8b3c5ca44ebd6a8f7b3bd0872cef75e744d77061540ecccf117baf16, the desktop's c2a3a0fc8b3c5ca44ebd6a8f7b3bd0872cef75e744d77061540ecccf117baf16
+PASS R1d o2p-part-tides-d8-fp256: inputs DEBRIS-O's staged ones: True; segments c6b956e604c40187fe6332eaaca493f56193bf9ad27db9f5597f124675f4c507, the desktop's c6b956e604c40187fe6332eaaca493f56193bf9ad27db9f5597f124675f4c507
+PASS R1d o2p-part-tides-d8-fp32: inputs DEBRIS-O's staged ones: True; segments 14f0e2e0d85b7227c3b01ccaa1eebb306b3913a8deeb16e63d3bebac4a1c788e, the desktop's 14f0e2e0d85b7227c3b01ccaa1eebb306b3913a8deeb16e63d3bebac4a1c788e
+PASS R1d o2p-part-tides-d8-fp64: inputs DEBRIS-O's staged ones: True; segments d7d7ecdaf25fba09a264a96823988b716390f6a2ce66ed9a1d07ac7fba8c204e, the desktop's d7d7ecdaf25fba09a264a96823988b716390f6a2ce66ed9a1d07ac7fba8c204e
+Z's images, banks and manifests are recorded by mode programs (programs.json, its log)
+# 60 checks, 1 failed; ended 2026-12-08 18:19:19 -0700 local

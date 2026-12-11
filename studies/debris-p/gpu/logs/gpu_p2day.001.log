@@ -1,0 +1,43 @@
+# gpu_p2day.001.log, written by p_harness.py (SHA-256 39b1804071a4895636fdec6f4aaef2bf963aeee9a189d67cfeaaa319db5c5324)
+# with n_harness.py (SHA-256 ac97247aa59cb4211d8eaff648232b4d5131bc246b2c3c90ece38138509f138c)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-12-09 15:44:22 -0700 local (2026-12-09 22:44:22 UTC)
+# python 3.12.3 on linux
+# CRITERIA (fixed before the data, asserted in code):
+#   gpu-p2day: P2-day and P2-tier on the card (DEBRIS-P's plan "The design" section 5), fixed before the data:
+#    for each program and format named (default every program at binary64, binary128 and binary256): I3's 64 objects
+#       (DEBRIS-O's O4 sample, batches 0 to 7 in order: lane 8b + j is batch b's lane j), O4's INIT and O4's first hour (its
+#       runs file's run 0: t, bank and shared values byte for byte) flown at s = 1 for 240 one-step segments (in/p2day/),
+#       n_run run with the case's settings, --keep-every 40; its records at steps 40, 80, ..., 240 are written;
+#    where the stage holds the software executor's records (ref/p2day-<P>-<fmt>.seg.bin: DEBRIS-O's box O4 records for F
+#       and S, hour 0's six boundaries, its 64 lanes in the same order), every lane unmarked on both sides equals them at
+#       every boundary, states, t and lane flags, byte for byte; Z's comparison, against P1's O4 box records, is phase 2's;
+#    --tier generic: the same runs under CFT_HIP_TIER=generic (P2-tier: S at binary256 in the plan), each held byte for
+#       byte to the fixed tier's run of the same program and format in the latest out/p2day.NNN (it must exist); each run's
+#       device line is P0's with "tier generic" for P0's one "tier fixed", nothing else changed (2026-12-09, after P2-tier.001);
+#    every mark is counted by program, format and lane; a marked lane is judged after the desktop's replay (phase 2).
+PASS B0 the 175 staged files carry the SHA-256 of in/EXPECTED.sha256 (0 differ or are missing; 0 unlisted)
+case H; kmax P0's (out/p0.NNN/p0.json); tier the pin's default (fixed); abort 5000.0 ms; hold CFT_HIP_PROG_CHUNK={kmax}
+image F fp128: the s = 1 image 616c029e769357dc4927d9a826d90a0c72803892607302d1cb4d575273f1c571 (in/img/F/s1p-fB-d12-LF-fp128-sw2048.cftp); its 40-step parent eccb4a440bba0d4d8f7cb2289686075ea75650650cb120ab60cb0b8d91a82154 (in/img/F/fB-d12-LF-fp128-sw2048.cftp), compiled by 9e8ff270's cftc
+image F fp256: the s = 1 image 2cedae6b4d049d59413d7e25acf0be4a0c8a13c663f6630026183b51556cbba0 (in/img/F/s1p-fB-d12-LF-fp256-sw2048.cftp); its 40-step parent 4377ccb92ce85769fae8ae16515d0bb1954f52b54528652085758a81b85dad47 (in/img/F/fB-d12-LF-fp256-sw2048.cftp), compiled by 9e8ff270's cftc
+image F fp64: the s = 1 image 89934ff7de1825e2f3f5bd029af9817d1d5161af344fc514e08cda4b9767735a (in/img/F/s1p-o0b-d12-LF-fp64-sw2048.cftp); its 40-step parent c5a35f4524a793474778affcfeb06aa2974eabfcd901fa8aa424cf2c21095b15 (in/img/F/o0b-d12-LF-fp64-sw2048.cftp), compiled by 9e8ff270's cftc
+image S fp128: the s = 1 image 9516ae44778b06d37a56907a63db78455e891a279384accc4a0dae08846eee8c (in/img/S/s1p-o0c-d8-L2-fp128-sw512.cftp); its 40-step parent 324f6d7f785eb868f7289ff5b2fa3a3cc5c34571af814decded691666d97e0ea (in/img/S/o0c-d8-L2-fp128-sw512.cftp), compiled by 9e8ff270's cftc
+image S fp256: the s = 1 image 8fbf559f1e30d5abf497b4738e61c6489286000a54342d9df3df987cf3304550 (in/img/S/s1p-o0c-d8-L2-fp256-sw512.cftp); its 40-step parent 98576670c1f7a05c8796480a2c95fe6b722c6475a87d4985007688b39edf8178 (in/img/S/o0c-d8-L2-fp256-sw512.cftp), compiled by 9e8ff270's cftc
+image S fp64: the s = 1 image b629387a5acb989ddc4cfaf795de378cf0ae9492d165078c222f35f289eadf0a (in/img/S/s1p-o0c-d8-L2-fp64-sw512.cftp); its 40-step parent 8bdf98454a9b58811d7b6e82b254615b38c48b6c281b58c170e132ac403128b3 (in/img/S/o0c-d8-L2-fp64-sw512.cftp), compiled by 9e8ff270's cftc
+image Z fp128: the s = 1 image 9aca786db37aec40d2fa4d3386f2b49bd65721911f2d42bb37f9de2c24b3b521 (in/img/Z/s1p-z-d20-LF-fp128-sw4096.cftp); its 40-step parent 4a9f15c69472f594827e1af57a39e0c993c65a7b874fd076afdf1a44fb9f97a3 (in/img/Z/z-d20-LF-fp128-sw4096.cftp), compiled by 9e8ff270's cftc
+image Z fp256: the s = 1 image bd8c673d4b71db07f788a5a5c473210db63750a32a3862da556b44f0214fcd59 (in/img/Z/s1p-z-d20-LF-fp256-sw4096.cftp); its 40-step parent ac6404100cb0d2a7c85246ffe1a1fb93ea1c073cdc8097365c015744979bbd07 (in/img/Z/z-d20-LF-fp256-sw4096.cftp), compiled by 9e8ff270's cftc
+image Z fp64: the s = 1 image 9d701e5e87381f820a74402808464ccb5ae27dd9bb0ab43b81fc81b7a67d4f65 (in/img/Z/s1p-z-d20-LF-fp64-sw4096.cftp); its 40-step parent af96733f0672fe5ef36ae88c24441e2622a9001f0260e569d7bf767cc1c07445 (in/img/Z/z-d20-LF-fp64-sw4096.cftp), compiled by 9e8ff270's cftc
+this attempt's outputs: out/p2day.001; P0's: p0.001; tier fixed
+program S: depth 512, kmax 8064/7048/3520 at binary64/binary128/binary256 (P0's), case H (chunk setting CFT_HIP_PROG_CHUNK={kmax}), tier fixed (the pin's default), abort 5000 ms; every call is its format's kmax lanes
+PASS n_run 70b73ea14c8c0fd2de7078061a7b0ad8ac9ebd45941d7f1d22a3941884bb266d is P0's build (70b73ea14c8c0fd2de7078061a7b0ad8ac9ebd45941d7f1d22a3941884bb266d, out/p0.001)
+P0's build line (cft_build_id): n_run load build_id unknown depth 512; P0's device line: cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <bus>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug); tier fixed, fixed kernels 134/59 registers and 0/0 bytes local a thread (fp256/fp128); program kernels: fixed 80/64 registers and 14192/12672 bytes local a thread (fp256/fp128); each run's own lines are in its stdout and provenance files, and its device line is compared with P0's (device_ok in its record)
+lock taken (p2day-S-fp256) at 15:44:22, after 0.0 s
+nvidia-smi before p2day-S-fp256: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 352, 810, 7.17, P8
+processes like GPU work, other than this harness: none
+nvidia-smi after p2day-S-fp256: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 2842, 7001, 24.88, P5
+lock released (p2day-S-fp256) at 15:44:41
+run p2day-S-fp256: exit 0, wall 16.0 s; device line; segments 240, calls 241, timed 240, marks 0; call max 67.6 ms
+PASS P2-day S fp256: exit 0, inputs the stage's: True, 240 segments: 240, device line P0's: True; records c43562cdc2d9146d; marks 0
+PASS P2-day S fp256 against the software executor's records (the box's O4 records (software executor), hour 0, 8 batches merged): 6 boundaries, 0 differences (0 in marked lanes, pending the replay)
+records: out/p2day.001/p2day.json SHA-256 8eadbe9494233e9a93353940dd53c0e22c64bf88f13652b821d6cacf707c270b
+# 4 checks, 0 failed; ended 2026-12-09 15:44:41 -0700 local

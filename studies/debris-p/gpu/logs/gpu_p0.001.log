@@ -1,0 +1,321 @@
+# gpu_p0.001.log, written by p_harness.py (SHA-256 39b1804071a4895636fdec6f4aaef2bf963aeee9a189d67cfeaaa319db5c5324)
+# with n_harness.py (SHA-256 ac97247aa59cb4211d8eaff648232b4d5131bc246b2c3c90ece38138509f138c)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-12-09 15:29:34 -0700 local (2026-12-09 22:29:34 UTC)
+# python 3.12.3 on linux
+# CRITERIA (fixed before the data, asserted in code):
+#   gpu-p0: P0's card half (cft-gpu, the lead's run; DEBRIS-P's plan "The design" sections 3 and 4), every criterion fixed
+#   before the data:
+#    B0 every staged file carries its SHA-256 (in/EXPECTED.sha256), and no file is unlisted;
+#    B1 python3, flock, nvidia-smi, make, tar and sha256sum present; every n_run starts with CUDA_DEVICE_ORDER=PCI_BUS_ID,
+#       CUDA_VISIBLE_DEVICES=<given> and CFT_HIP_INFO=1, the case's chunk setting (case H) and the tier's variable (named);
+#    P0(f) the build: tests/build_p.sh gpu with HIP=1 HIP_PLATFORM=nvidia and HIP_ROOT, HIP_ARCH and HIP_CUDA as given, from
+#       the pin's archive (--pin-tar, its SHA-256 --pin-sha and commit --pin-commit, the lead's from lead.md), libcft.a in
+#       <root>/build (hip-symcheck passing), n_run linked: "BUILD PASS (gpu)", the n_run.c compiled the staged one; n_run's
+#       first line names cft_build_id(), logged;
+#    C-K (control, before P0(k); 2026-12-09) libcft's three refusals in P0.001 (G3G's pin, the RTX 5060 Ti; in this
+#       script) read as kmax 3520, 1296 and 584, each the stage's bytes for lanes over a lane's, rounded down to 8; the
+#       first with its kmax changed to 3528 must FAIL that arithmetic;
+#    P0(k) (2026-12-09) on the card, for each program and format: n_run run of 8 lanes (f40) with the chunk setting (case H's
+#       variable; in case N G3G's CFT_HIP_PROG_CHUNK, for these runs alone) at 1,073,741,824 (past every kmax): exit 2 at the warm-up, libcft's refusal naming the call's kmax, the bound that
+#       sets it, its bytes and a lane's, each kmax consistent with that arithmetic; with --kmax probe the nine are taken,
+#       with a K line given each must equal libcft's (if one differs P0 stops here); the K line logged and in p0.json.
+#       In the desktop test the software executor refuses nothing: the given K stands, labelled so;
+#    then inside the lock for each run, nvidia-smi read before and after and the processes listed, the controls first:
+#    C-N4 (control) n_run run --expect-device <another card's name> with Z's binary256 image at depth 4,096: exit 5, a device
+#       line, no image line;
+#    C-N5 (control) Z's INIT at binary256 of 2 kmax + 8 lanes, with lane kmax's x one unit in the last place up: its SHA-256
+#       differs from the stage's, so it is refused and no driver starts;
+#    C-N3 (control) n_run rate on Z at binary256, 2 kmax + 8 lanes, the case's settings with --abort-ms 1: exit 6 after its
+#       first timed call (REPORT timed_calls 1), its provenance's status ABORTED;
+#    P0(f) n_run load of each program's three s = 1 images at its depth with --expect-device: each CFT_OK with the staged
+#       SHA-256; the device line's name exactly the given one, "of 1 visible", CUDA_VISIBLE_DEVICES the given value, HIP
+#       platform nvidia, HIP_ARCH the given value, the same line for every program; cft_get_caps: backend hip and
+#       max_scratch the program's depth;
+#    P0(e) every INIT built here has the stage's SHA-256, and its first lanes equal the program's staged base;
+#    P0(b) for each program at binary64 and binary256: 2 kmax + 8 lanes of the population (past 16,384 the stage table's
+#       next multiple of 256: two whole calls and a part still; 2026-12-09), 40 one-step segments from T_s
+#       (f40), mode run with the case's settings: --chunk kmax and --chunk kmax / 2 (a multiple of 8) give the same
+#       .seg.bin and .marks.bin byte for byte, and the same flags, bus and marks on every segment line;
+#    validity of every run: its device line is the load's, nvidia-smi within --mem-max-mib and --util-max before and after
+#       when given, and no call past the abort rule (5,000 ms) after the warm-up (an exit 6 other than C-N3's fails P0).
+#    Every run at a format uses that format's kmax (calls of kmax lanes, case H's chunk setting at it).
+#    P0's card half passes when every check passes; out/p0.NNN/p0.json then holds the device line, the build line, the case,
+#    the kmaxes a program and format (P0(k)'s), the tier and n_run's SHA-256.
+PASS B0 the 175 staged files carry the SHA-256 of in/EXPECTED.sha256 (0 differ or are missing; 0 unlisted)
+case H; kmax S=8064/7048/3520,F=2016/2016/1296,Z=1008/1008/584; tier the pin's default (fixed); abort 5000.0 ms; hold CFT_HIP_PROG_CHUNK={kmax}
+image F fp128: the s = 1 image 616c029e769357dc4927d9a826d90a0c72803892607302d1cb4d575273f1c571 (in/img/F/s1p-fB-d12-LF-fp128-sw2048.cftp); its 40-step parent eccb4a440bba0d4d8f7cb2289686075ea75650650cb120ab60cb0b8d91a82154 (in/img/F/fB-d12-LF-fp128-sw2048.cftp), compiled by 9e8ff270's cftc
+image F fp256: the s = 1 image 2cedae6b4d049d59413d7e25acf0be4a0c8a13c663f6630026183b51556cbba0 (in/img/F/s1p-fB-d12-LF-fp256-sw2048.cftp); its 40-step parent 4377ccb92ce85769fae8ae16515d0bb1954f52b54528652085758a81b85dad47 (in/img/F/fB-d12-LF-fp256-sw2048.cftp), compiled by 9e8ff270's cftc
+image F fp64: the s = 1 image 89934ff7de1825e2f3f5bd029af9817d1d5161af344fc514e08cda4b9767735a (in/img/F/s1p-o0b-d12-LF-fp64-sw2048.cftp); its 40-step parent c5a35f4524a793474778affcfeb06aa2974eabfcd901fa8aa424cf2c21095b15 (in/img/F/o0b-d12-LF-fp64-sw2048.cftp), compiled by 9e8ff270's cftc
+image S fp128: the s = 1 image 9516ae44778b06d37a56907a63db78455e891a279384accc4a0dae08846eee8c (in/img/S/s1p-o0c-d8-L2-fp128-sw512.cftp); its 40-step parent 324f6d7f785eb868f7289ff5b2fa3a3cc5c34571af814decded691666d97e0ea (in/img/S/o0c-d8-L2-fp128-sw512.cftp), compiled by 9e8ff270's cftc
+image S fp256: the s = 1 image 8fbf559f1e30d5abf497b4738e61c6489286000a54342d9df3df987cf3304550 (in/img/S/s1p-o0c-d8-L2-fp256-sw512.cftp); its 40-step parent 98576670c1f7a05c8796480a2c95fe6b722c6475a87d4985007688b39edf8178 (in/img/S/o0c-d8-L2-fp256-sw512.cftp), compiled by 9e8ff270's cftc
+image S fp64: the s = 1 image b629387a5acb989ddc4cfaf795de378cf0ae9492d165078c222f35f289eadf0a (in/img/S/s1p-o0c-d8-L2-fp64-sw512.cftp); its 40-step parent 8bdf98454a9b58811d7b6e82b254615b38c48b6c281b58c170e132ac403128b3 (in/img/S/o0c-d8-L2-fp64-sw512.cftp), compiled by 9e8ff270's cftc
+image Z fp128: the s = 1 image 9aca786db37aec40d2fa4d3386f2b49bd65721911f2d42bb37f9de2c24b3b521 (in/img/Z/s1p-z-d20-LF-fp128-sw4096.cftp); its 40-step parent 4a9f15c69472f594827e1af57a39e0c993c65a7b874fd076afdf1a44fb9f97a3 (in/img/Z/z-d20-LF-fp128-sw4096.cftp), compiled by 9e8ff270's cftc
+image Z fp256: the s = 1 image bd8c673d4b71db07f788a5a5c473210db63750a32a3862da556b44f0214fcd59 (in/img/Z/s1p-z-d20-LF-fp256-sw4096.cftp); its 40-step parent ac6404100cb0d2a7c85246ffe1a1fb93ea1c073cdc8097365c015744979bbd07 (in/img/Z/z-d20-LF-fp256-sw4096.cftp), compiled by 9e8ff270's cftc
+image Z fp64: the s = 1 image 9d701e5e87381f820a74402808464ccb5ae27dd9bb0ab43b81fc81b7a67d4f65 (in/img/Z/s1p-z-d20-LF-fp64-sw4096.cftp); its 40-step parent af96733f0672fe5ef36ae88c24441e2622a9001f0260e569d7bf767cc1c07445 (in/img/Z/z-d20-LF-fp64-sw4096.cftp), compiled by 9e8ff270's cftc
+program Z: depth 4096, kmax 1008/1008/584 at binary64/binary128/binary256 (given), case H (chunk setting CFT_HIP_PROG_CHUNK={kmax}), tier fixed (the pin's default), abort 5000 ms; every call is its format's kmax lanes
+this attempt's outputs: out/p0.001
+PASS B1 tools: flock /usr/bin/flock, make /usr/bin/make, nvidia-smi /usr/lib/wsl/lib/nvidia-smi, python3 /usr/bin/python3, sha256sum /usr/bin/sha256sum, tar /usr/bin/tar
+B1 python 3.12.3; environment for n_run: CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1 CFT_HIP_INFO=1; case H; tier fixed (the pin's default)
+  build_p.sh b95798daddb831d31ecaf69c7baf13a40d22ccc8769ee1a237f2e3dc89614e53; archive d364fa3845054450f47f50a7ec59d88b7137754c, SHA-256 given 6c56d178034345e405d252b92ab670324dce9980455265f83c23e8c34492a072
+  G0: HIP=1
+  G0: HIP_PLATFORM=nvidia
+  G0: HIP_ROOT=/opt/rocm-7.2.4
+  G0: HIP_ARCH=120
+  G0: HIP_CUDA=/usr/local/cuda-12.9
+  CRITERION G0 PASS
+  A1: archive SHA-256 6c56d178034345e405d252b92ab670324dce9980455265f83c23e8c34492a072
+  A1: extracted into the work dir's cft-fp256-d364fa3845054450f47f50a7ec59d88b7137754c
+  A1: tar --diff: 0 lines, every one a mode, owner or time; none of contents, size, type or presence
+  CRITERION A1 PASS (3301 members, the tree's contents equal to them)
+  B1: cc -dumpmachine: x86_64-linux-gnu
+  cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  CRITERION B1 PASS
+  B2: make -C <tree>/host HIP=1 HIP_PLATFORM=nvidia HIP_ROOT=/opt/rocm-7.2.4 HIP_ARCH=120 HIP_CUDA=/usr/local/cuda-12.9 libcft.a
+  cc -std=c99 -O2 -Wall -Wextra -Wpedantic -Wshadow -Iinclude -DCFT_ENABLE_XRT -DCFT_ENABLE_HIP -DCFT_BUILD_ID_H='"../gen/cft_build_id.h"' -c src/build_id.c -o src/build_id.o
+  HIP_PLATFORM=nvidia HIP_PATH=/opt/rocm-7.2.4 CUDA_PATH=/usr/local/cuda-12.9 /opt/rocm-7.2.4/bin/hipcc -x cu -isystem /opt/rocm-7.2.4/include -Xptxas -v -gencode arch=compute_120,code=sm_120 -std=c++17 -O2 -Xcompiler -Wall,-Wextra,-Wno-unused-function -Iinclude -DCFT_ENABLE_XRT -DCFT_ENABLE_HIP \
+  	-DCFT_HIP_ARCH_TOKENS=120  -c src/backend_hip.cpp -o src/backend_hip.o > gen/hip/backend_hip-nvidia.log 2>&1 \
+  	|| { cat gen/hip/backend_hip-nvidia.log; exit 1; }
+  HIP_PLATFORM=nvidia HIP_PATH=/opt/rocm-7.2.4 CUDA_PATH=/usr/local/cuda-12.9 /opt/rocm-7.2.4/bin/hipcc -x cu -isystem /opt/rocm-7.2.4/include -Xptxas -v -gencode arch=compute_120,code=sm_120 -std=c++17 -O2 -Xcompiler -Wall,-Wextra,-Wno-unused-function -Iinclude -DCFT_ENABLE_XRT -DCFT_ENABLE_HIP \
+  	-DCFT_HIP_ARCH_TOKENS=120  -c src/backend_hip_fx.cpp -o src/backend_hip_fx.o > gen/hip/backend_hip_fx-nvidia.log 2>&1 \
+  	|| { cat gen/hip/backend_hip_fx-nvidia.log; exit 1; }
+  hip-symcheck: 116 symbols defined in src/backend_hip.o, 259 in the 16 host objects, none in both
+  hip-symcheck: 41 symbols defined in src/backend_hip_fx.o, 259 in the 16 host objects, none in both
+  hip-symcheck: 41 symbols defined in src/backend_hip_fx.o, 116 in src/backend_hip.o, none in both
+  ar rcs libcft.a src/bigint.o src/softfloat.o src/device.o src/divsqrt.o src/clause5.o src/chars.o src/augmented.o src/mpfloat.o src/transcend.o src/program.o src/reduce.o src/formatof.o src/conformance.o src/sha256.o src/backend_remote.o src/build_id.o src/backend_hip.o src/backend_hip_fx.o
+  make: Leaving directory '<tree>/host'
+  CRITERION B2 PASS
+  B3: libcft.a 3e2c90b89b0ad7545a0e37bf16866a5909777db3d80ee5192ced7575841d3178
+  B3: include/cft.h 07bc030de2a80026870032c7c857ed2a8598b8e809674a7b71a0e055932f32a1
+  B3: tests/n_run.c 36950f8535a6d3c90dab4e63284acf6c8ad736e5c667fef48e09670582c334d4
+  CRITERION B3 PASS (the hashes above)
+  B4: cc -std=c11 -O2 -ffp-contract=off -Wall -Wextra -I<tree>/host/include -o <work>/n_run tests/n_run.c <tree>/host/libcft.a -L/usr/local/cuda-12.9/lib64 -Wl,-rpath,/usr/local/cuda-12.9/lib64 -lcudart -lstdc++ -lpthread -ldl -lrt -lm
+  B4: ldd: 	libcudart.so.12 => /usr/local/cuda-12.9/lib64/libcudart.so.12, in HIP_CUDA's lib64
+  B4: n_run 70b73ea14c8c0fd2de7078061a7b0ad8ac9ebd45941d7f1d22a3941884bb266d
+  CRITERION B4 PASS
+  BUILD PASS (gpu)
+PASS P0(f) build_p.sh gpu at the pin d364fa3845054450f47f50a7ec59d88b7137754c: exit 0, BUILD PASS, n_run.c the staged one
+n_run: 70b73ea14c8c0fd2de7078061a7b0ad8ac9ebd45941d7f1d22a3941884bb266d
+PASS C-K libcft's refusal in P0.001 reads kmax 3520, bound stage, 66728432 bytes for lanes, 18917 a lane; the arithmetic (bytes // a lane // 8 x 8) holds: True
+PASS C-K libcft's refusal in P0.001 reads kmax 1296, bound stage, 66771952 bytes for lanes, 51429 a lane; the arithmetic (bytes // a lane // 8 x 8) holds: True
+PASS C-K libcft's refusal in P0.001 reads kmax 584, bound stage, 66559472 bytes for lanes, 112613 a lane; the arithmetic (bytes // a lane // 8 x 8) holds: True
+PASS C-K (control) the first refusal with its kmax changed to 3528: the arithmetic FAILS, as it must
+program S: depth 512, kmax 8064/7048/3520 at binary64/binary128/binary256 (given), case H (chunk setting CFT_HIP_PROG_CHUNK={kmax}), tier fixed (the pin's default), abort 5000 ms; every call is its format's kmax lanes
+PASS INIT S fp64 8 lanes (built): SHA-256 1796d6ed97e7e7c15aee023a46b9df0ae9e89548f37bb864c1f368050d626669, the stage's 1796d6ed97e7e7c15aee023a46b9df0ae9e89548f37bb864c1f368050d626669; lanes 0 to 7 the base's: checked; 0.0 s
+lock taken (p0k-S-fp64) at 15:31:13, after 0.0 s
+nvidia-smi before p0k-S-fp64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 33, 210, 405, 5.25, P8
+processes like GPU work, other than this harness: none
+nvidia-smi after p0k-S-fp64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 34, 397, 810, 8.64, P5
+lock released (p0k-S-fp64) at 15:31:17
+run p0k-S-fp64: exit 2, wall 2.1 s; device line; segments None, calls None, timed None, marks None; call max 0.0 ms
+  stderr: cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <bus>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug); tier fixed, fixed kernels 134/59 registers and 0/0 bytes local a thread (fp256/fp128); program kernels: fixed 80/64 registers and 14192/12672 bytes local a thread (fp256/fp128) | cft hip: CFT_HIP_PROG_CHUNK=1073741824 | n_run: cft_program_run_ex (the warm-up): invalid argument (1): cft_program_run_ex: CFT_HIP_PROG_CHUNK=1073741824 is more lanes than this program's kmax on hip:0, 8064, which the scratch pool sets (1073741824 bytes for lanes, 133120 a lane): a launch carries at most kmax, and CFT_HIP_PROG_CHUNK=kmax holds each program at its own
+PASS P0(k) S fp64: exit 2; libcft's refusal: kmax 8064, set by the scratch pool (1073741824 bytes, 133120 a lane); the arithmetic holds: True
+PASS INIT S fp128 8 lanes (built): SHA-256 ffc2dde09f652876d8131b89d127703e177bd8975761c368d6a61e3c0ed8ac29, the stage's ffc2dde09f652876d8131b89d127703e177bd8975761c368d6a61e3c0ed8ac29; lanes 0 to 7 the base's: checked; 0.0 s
+lock taken (p0k-S-fp128) at 15:31:17, after 0.0 s
+nvidia-smi before p0k-S-fp128: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 34, 397, 810, 8.64, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p0k-S-fp128: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2565, 14006, 19.15, P5
+lock released (p0k-S-fp128) at 15:31:20
+run p0k-S-fp128: exit 2, wall 0.6 s; device line; segments None, calls None, timed None, marks None; call max 0.0 ms
+  stderr: cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <bus>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug); tier fixed, fixed kernels 134/59 registers and 0/0 bytes local a thread (fp256/fp128); program kernels: fixed 80/64 registers and 14192/12672 bytes local a thread (fp256/fp128) | cft hip: CFT_HIP_PROG_CHUNK=1073741824 | n_run: cft_program_run_ex (the warm-up): invalid argument (1): cft_program_run_ex: CFT_HIP_PROG_CHUNK=1073741824 is more lanes than this program's kmax on hip:0, 7048, which the stage sets (66741232 bytes for lanes, 9461 a lane): a launch carries at most kmax, and CFT_HIP_PROG_CHUNK=kmax holds each program at its own
+PASS P0(k) S fp128: exit 2; libcft's refusal: kmax 7048, set by the stage (66741232 bytes, 9461 a lane); the arithmetic holds: True
+PASS INIT S fp256 8 lanes (built): SHA-256 ce93064eb298e926190c59399c9ca02e558c457c98da5b70c249dc001923bb34, the stage's ce93064eb298e926190c59399c9ca02e558c457c98da5b70c249dc001923bb34; lanes 0 to 7 the base's: checked; 0.0 s
+lock taken (p0k-S-fp256) at 15:31:20, after 0.0 s
+nvidia-smi before p0k-S-fp256: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2175, 810, 19.15, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p0k-S-fp256: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2572, 810, 17.28, P5
+lock released (p0k-S-fp256) at 15:31:23
+run p0k-S-fp256: exit 2, wall 0.6 s; device line; segments None, calls None, timed None, marks None; call max 0.0 ms
+  stderr: cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <bus>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug); tier fixed, fixed kernels 134/59 registers and 0/0 bytes local a thread (fp256/fp128); program kernels: fixed 80/64 registers and 14192/12672 bytes local a thread (fp256/fp128) | cft hip: CFT_HIP_PROG_CHUNK=1073741824 | n_run: cft_program_run_ex (the warm-up): invalid argument (1): cft_program_run_ex: CFT_HIP_PROG_CHUNK=1073741824 is more lanes than this program's kmax on hip:0, 3520, which the stage sets (66728432 bytes for lanes, 18917 a lane): a launch carries at most kmax, and CFT_HIP_PROG_CHUNK=kmax holds each program at its own
+PASS P0(k) S fp256: exit 2; libcft's refusal: kmax 3520, set by the stage (66728432 bytes, 18917 a lane); the arithmetic holds: True
+program F: depth 2048, kmax 2016/2016/1296 at binary64/binary128/binary256 (given), case H (chunk setting CFT_HIP_PROG_CHUNK={kmax}), tier fixed (the pin's default), abort 5000 ms; every call is its format's kmax lanes
+PASS INIT F fp64 8 lanes (built): SHA-256 562a49ff2a8b448f7ffa7b4b48829c677bcb1268c7445b396ae6a22ef2d8bed0, the stage's 562a49ff2a8b448f7ffa7b4b48829c677bcb1268c7445b396ae6a22ef2d8bed0; lanes 0 to 7 the base's: checked; 0.0 s
+lock taken (p0k-F-fp64) at 15:31:23, after 0.0 s
+nvidia-smi before p0k-F-fp64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 517, 810, 15.42, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p0k-F-fp64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2565, 14006, 20.30, P0
+lock released (p0k-F-fp64) at 15:31:26
+run p0k-F-fp64: exit 2, wall 0.6 s; device line; segments None, calls None, timed None, marks None; call max 0.0 ms
+  stderr: cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <bus>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug); tier fixed, fixed kernels 134/59 registers and 0/0 bytes local a thread (fp256/fp128); program kernels: fixed 80/64 registers and 14192/12672 bytes local a thread (fp256/fp128) | cft hip: CFT_HIP_PROG_CHUNK=1073741824 | n_run: cft_program_run_ex (the warm-up): invalid argument (1): cft_program_run_ex: CFT_HIP_PROG_CHUNK=1073741824 is more lanes than this program's kmax on hip:0, 2016, which the scratch pool sets (1073741824 bytes for lanes, 532480 a lane): a launch carries at most kmax, and CFT_HIP_PROG_CHUNK=kmax holds each program at its own
+PASS P0(k) F fp64: exit 2; libcft's refusal: kmax 2016, set by the scratch pool (1073741824 bytes, 532480 a lane); the arithmetic holds: True
+PASS INIT F fp128 8 lanes (built): SHA-256 67618fac584b0438a20b03f2db9d008b0d8c718b913dfe430c43ff69a8cca1ae, the stage's 67618fac584b0438a20b03f2db9d008b0d8c718b913dfe430c43ff69a8cca1ae; lanes 0 to 7 the base's: checked; 0.0 s
+lock taken (p0k-F-fp128) at 15:31:26, after 0.0 s
+nvidia-smi before p0k-F-fp128: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2565, 14006, 20.30, P0
+processes like GPU work, other than this harness: none
+nvidia-smi after p0k-F-fp128: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2565, 14006, 20.49, P0
+lock released (p0k-F-fp128) at 15:31:30
+run p0k-F-fp128: exit 2, wall 0.6 s; device line; segments None, calls None, timed None, marks None; call max 0.0 ms
+  stderr: cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <bus>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug); tier fixed, fixed kernels 134/59 registers and 0/0 bytes local a thread (fp256/fp128); program kernels: fixed 80/64 registers and 14192/12672 bytes local a thread (fp256/fp128) | cft hip: CFT_HIP_PROG_CHUNK=1073741824 | n_run: cft_program_run_ex (the warm-up): invalid argument (1): cft_program_run_ex: CFT_HIP_PROG_CHUNK=1073741824 is more lanes than this program's kmax on hip:0, 2016, which the scratch pool sets (1073741824 bytes for lanes, 532480 a lane): a launch carries at most kmax, and CFT_HIP_PROG_CHUNK=kmax holds each program at its own
+PASS P0(k) F fp128: exit 2; libcft's refusal: kmax 2016, set by the scratch pool (1073741824 bytes, 532480 a lane); the arithmetic holds: True
+PASS INIT F fp256 8 lanes (built): SHA-256 a353bb879ee28941f1939e90f0a7808d31bfd1b3f3dca2bebc22be3ada111e4a, the stage's a353bb879ee28941f1939e90f0a7808d31bfd1b3f3dca2bebc22be3ada111e4a; lanes 0 to 7 the base's: checked; 0.0 s
+lock taken (p0k-F-fp256) at 15:31:30, after 0.0 s
+nvidia-smi before p0k-F-fp256: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2565, 14006, 20.49, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p0k-F-fp256: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2565, 14006, 20.54, P5
+lock released (p0k-F-fp256) at 15:31:33
+run p0k-F-fp256: exit 2, wall 0.8 s; device line; segments None, calls None, timed None, marks None; call max 0.0 ms
+  stderr: cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <bus>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug); tier fixed, fixed kernels 134/59 registers and 0/0 bytes local a thread (fp256/fp128); program kernels: fixed 80/64 registers and 14192/12672 bytes local a thread (fp256/fp128) | cft hip: CFT_HIP_PROG_CHUNK=1073741824 | n_run: cft_program_run_ex (the warm-up): invalid argument (1): cft_program_run_ex: CFT_HIP_PROG_CHUNK=1073741824 is more lanes than this program's kmax on hip:0, 1296, which the stage sets (66771952 bytes for lanes, 51429 a lane): a launch carries at most kmax, and CFT_HIP_PROG_CHUNK=kmax holds each program at its own
+PASS P0(k) F fp256: exit 2; libcft's refusal: kmax 1296, set by the stage (66771952 bytes, 51429 a lane); the arithmetic holds: True
+program Z: depth 4096, kmax 1008/1008/584 at binary64/binary128/binary256 (given), case H (chunk setting CFT_HIP_PROG_CHUNK={kmax}), tier fixed (the pin's default), abort 5000 ms; every call is its format's kmax lanes
+PASS INIT Z fp64 8 lanes (built): SHA-256 0e8038822e6396213ff4b24babad833ef1885a7620db20f830c494460d06e10f, the stage's 0e8038822e6396213ff4b24babad833ef1885a7620db20f830c494460d06e10f; lanes 0 to 7 the base's: checked; 0.0 s
+lock taken (p0k-Z-fp64) at 15:31:33, after 0.0 s
+nvidia-smi before p0k-Z-fp64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2565, 14006, 20.54, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p0k-Z-fp64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2565, 14006, 20.74, P0
+lock released (p0k-Z-fp64) at 15:31:36
+run p0k-Z-fp64: exit 2, wall 0.8 s; device line; segments None, calls None, timed None, marks None; call max 0.0 ms
+  stderr: cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <bus>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug); tier fixed, fixed kernels 134/59 registers and 0/0 bytes local a thread (fp256/fp128); program kernels: fixed 80/64 registers and 14192/12672 bytes local a thread (fp256/fp128) | cft hip: CFT_HIP_PROG_CHUNK=1073741824 | n_run: cft_program_run_ex (the warm-up): invalid argument (1): cft_program_run_ex: CFT_HIP_PROG_CHUNK=1073741824 is more lanes than this program's kmax on hip:0, 1008, which the scratch pool sets (1073741824 bytes for lanes, 1064960 a lane): a launch carries at most kmax, and CFT_HIP_PROG_CHUNK=kmax holds each program at its own
+PASS P0(k) Z fp64: exit 2; libcft's refusal: kmax 1008, set by the scratch pool (1073741824 bytes, 1064960 a lane); the arithmetic holds: True
+PASS INIT Z fp128 8 lanes (built): SHA-256 72fc255bad6e1592178fc3a2a51fa30dc61e0aae6a34af16c23f7248abe066c5, the stage's 72fc255bad6e1592178fc3a2a51fa30dc61e0aae6a34af16c23f7248abe066c5; lanes 0 to 7 the base's: checked; 0.0 s
+lock taken (p0k-Z-fp128) at 15:31:36, after 0.0 s
+nvidia-smi before p0k-Z-fp128: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2565, 14006, 20.74, P0
+processes like GPU work, other than this harness: none
+nvidia-smi after p0k-Z-fp128: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2565, 14006, 20.62, P0
+lock released (p0k-Z-fp128) at 15:31:39
+run p0k-Z-fp128: exit 2, wall 0.6 s; device line; segments None, calls None, timed None, marks None; call max 0.0 ms
+  stderr: cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <bus>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug); tier fixed, fixed kernels 134/59 registers and 0/0 bytes local a thread (fp256/fp128); program kernels: fixed 80/64 registers and 14192/12672 bytes local a thread (fp256/fp128) | cft hip: CFT_HIP_PROG_CHUNK=1073741824 | n_run: cft_program_run_ex (the warm-up): invalid argument (1): cft_program_run_ex: CFT_HIP_PROG_CHUNK=1073741824 is more lanes than this program's kmax on hip:0, 1008, which the scratch pool sets (1073741824 bytes for lanes, 1064960 a lane): a launch carries at most kmax, and CFT_HIP_PROG_CHUNK=kmax holds each program at its own
+PASS P0(k) Z fp128: exit 2; libcft's refusal: kmax 1008, set by the scratch pool (1073741824 bytes, 1064960 a lane); the arithmetic holds: True
+PASS INIT Z fp256 8 lanes (built): SHA-256 05f71a1ccee2aeae4062b62d2aad448d48ed4379f83f2ebf44cf8174bb0ad876, the stage's 05f71a1ccee2aeae4062b62d2aad448d48ed4379f83f2ebf44cf8174bb0ad876; lanes 0 to 7 the base's: checked; 0.0 s
+lock taken (p0k-Z-fp256) at 15:31:39, after 0.0 s
+nvidia-smi before p0k-Z-fp256: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2565, 14006, 20.62, P0
+processes like GPU work, other than this harness: none
+nvidia-smi after p0k-Z-fp256: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2565, 14006, 20.62, P0
+lock released (p0k-Z-fp256) at 15:31:42
+run p0k-Z-fp256: exit 2, wall 0.6 s; device line; segments None, calls None, timed None, marks None; call max 0.0 ms
+  stderr: cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <bus>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug); tier fixed, fixed kernels 134/59 registers and 0/0 bytes local a thread (fp256/fp128); program kernels: fixed 80/64 registers and 14192/12672 bytes local a thread (fp256/fp128) | cft hip: CFT_HIP_PROG_CHUNK=1073741824 | n_run: cft_program_run_ex (the warm-up): invalid argument (1): cft_program_run_ex: CFT_HIP_PROG_CHUNK=1073741824 is more lanes than this program's kmax on hip:0, 584, which the stage sets (66559472 bytes for lanes, 112613 a lane): a launch carries at most kmax, and CFT_HIP_PROG_CHUNK=kmax holds each program at its own
+PASS P0(k) Z fp256: exit 2; libcft's refusal: kmax 584, set by the stage (66559472 bytes, 112613 a lane); the arithmetic holds: True
+P0(k) the K line: --kmax S=8064/7048/3520,F=2016/2016/1296,Z=1008/1008/584 (binary64/binary128/binary256)
+PASS P0(k) the given --kmax S=8064/7048/3520,F=2016/2016/1296,Z=1008/1008/584 equals libcft's S=8064/7048/3520,F=2016/2016/1296,Z=1008/1008/584
+PASS INIT Z fp256 1176 lanes (built): SHA-256 65e252c9af65c8d157081883049bb8d7418e09f249a483651d943fc58e49d2da, the stage's 65e252c9af65c8d157081883049bb8d7418e09f249a483651d943fc58e49d2da; lanes 0 to 1175 the base's: checked; 0.1 s
+lock taken (cn4) at 15:31:43, after 0.0 s
+lock released (cn4) at 15:31:44
+PASS C-N4 (control) --expect-device "NVIDIA GeForce RTX 4070": exit 5, device line present, image line False: stopped before any image loads, as it must
+PASS C-N5 (control) the INIT with lane 584's x one unit in the last place up: SHA-256 4cd4600a4aa0dc64 against the stage's 65e252c9af65c8d1: refused before any driver starts, as it must
+lock taken (cn3) at 15:31:44, after 0.0 s
+nvidia-smi before cn3: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2587, 14006, 15.58, P0
+processes like GPU work, other than this harness: none
+nvidia-smi after cn3: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 1920, 7001, 22.79, P3
+lock released (cn3) at 15:31:48
+PASS C-N3 (control) --abort-ms 1: exit 6, calls 2, timed calls 1, provenance 'ABORTED call 2 (run 0 segment 1 part 1, lanes 0 to 583) took 619.1 ms, over 1 ms': stopped after its first timed call, as it must
+program S: depth 512, kmax 8064/7048/3520 at binary64/binary128/binary256 (given), case H (chunk setting CFT_HIP_PROG_CHUNK={kmax}), tier fixed (the pin's default), abort 5000 ms; every call is its format's kmax lanes
+lock taken (load S) at 15:31:48, after 0.0 s
+nvidia-smi before load S: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 1920, 7001, 22.79, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after load S: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2565, 14006, 20.60, P5
+lock released (load S) at 15:31:51
+PASS P0(f) S's three s = 1 images load at depth 512: 3 of 3 CFT_OK with the staged SHA-256, exit 0
+PASS P0(f) S device line: name 'NVIDIA GeForce RTX 5060 Ti', arch sm_120, 1 visible, CUDA_VISIBLE_DEVICES 1, platform nvidia, HIP_ARCH 120; the first program's line: True
+PASS P0(f) nvidia-smi index 1 names 'NVIDIA GeForce RTX 5060 Ti' before and 'NVIDIA GeForce RTX 5060 Ti' after
+PASS P0(f) S caps: backend hip seq_features 0x7ff1f max_scratch 512 abi 18
+P0(f) S build line: n_run load build_id unknown depth 512
+program F: depth 2048, kmax 2016/2016/1296 at binary64/binary128/binary256 (given), case H (chunk setting CFT_HIP_PROG_CHUNK={kmax}), tier fixed (the pin's default), abort 5000 ms; every call is its format's kmax lanes
+lock taken (load F) at 15:31:51, after 0.0 s
+nvidia-smi before load F: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2565, 14006, 20.60, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after load F: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2565, 14006, 20.67, P5
+lock released (load F) at 15:31:54
+PASS P0(f) F's three s = 1 images load at depth 2048: 3 of 3 CFT_OK with the staged SHA-256, exit 0
+PASS P0(f) F device line: name 'NVIDIA GeForce RTX 5060 Ti', arch sm_120, 1 visible, CUDA_VISIBLE_DEVICES 1, platform nvidia, HIP_ARCH 120; the first program's line: True
+PASS P0(f) nvidia-smi index 1 names 'NVIDIA GeForce RTX 5060 Ti' before and 'NVIDIA GeForce RTX 5060 Ti' after
+PASS P0(f) F caps: backend hip seq_features 0x7ff1f max_scratch 2048 abi 18
+P0(f) F build line: n_run load build_id unknown depth 2048
+program Z: depth 4096, kmax 1008/1008/584 at binary64/binary128/binary256 (given), case H (chunk setting CFT_HIP_PROG_CHUNK={kmax}), tier fixed (the pin's default), abort 5000 ms; every call is its format's kmax lanes
+lock taken (load Z) at 15:31:54, after 0.0 s
+nvidia-smi before load Z: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2565, 14006, 20.67, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after load Z: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2565, 14006, 19.74, P5
+lock released (load Z) at 15:31:57
+PASS P0(f) Z's three s = 1 images load at depth 4096: 3 of 3 CFT_OK with the staged SHA-256, exit 0
+PASS P0(f) Z device line: name 'NVIDIA GeForce RTX 5060 Ti', arch sm_120, 1 visible, CUDA_VISIBLE_DEVICES 1, platform nvidia, HIP_ARCH 120; the first program's line: True
+PASS P0(f) nvidia-smi index 1 names 'NVIDIA GeForce RTX 5060 Ti' before and 'NVIDIA GeForce RTX 5060 Ti' after
+PASS P0(f) Z caps: backend hip seq_features 0x7ff1f max_scratch 4096 abi 18
+P0(f) Z build line: n_run load build_id unknown depth 4096
+program S: depth 512, kmax 8064/7048/3520 at binary64/binary128/binary256 (given), case H (chunk setting CFT_HIP_PROG_CHUNK={kmax}), tier fixed (the pin's default), abort 5000 ms; every call is its format's kmax lanes
+PASS INIT S fp64 16136 lanes (built): SHA-256 787459e6ffac0716c7446936f433a260aa6e618746e5b9c0d77732ebe60034ec, the stage's 787459e6ffac0716c7446936f433a260aa6e618746e5b9c0d77732ebe60034ec; lanes 0 to 2686 the base's: checked; 0.1 s
+lock taken (p0b-S-fp64-c8064) at 15:31:57, after 0.0 s
+nvidia-smi before p0b-S-fp64-c8064: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 35, 2242, 810, 19.74, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p0b-S-fp64-c8064: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 39, 2872, 14006, 22.89, P3
+lock released (p0b-S-fp64-c8064) at 15:32:25
+run p0b-S-fp64-c8064: exit 0, wall 25.4 s; device line; segments 40, calls 121, timed 120, marks 0; call max 263.1 ms
+lock taken (p0b-S-fp64-c4032-half) at 15:32:25, after 0.0 s
+nvidia-smi before p0b-S-fp64-c4032-half: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 39, 1552, 7001, 22.89, P3
+processes like GPU work, other than this harness: none
+nvidia-smi after p0b-S-fp64-c4032-half: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 607, 7001, 22.28, P3
+lock released (p0b-S-fp64-c4032-half) at 15:33:09
+run p0b-S-fp64-c4032-half: exit 0, wall 41.0 s; device line; segments 40, calls 201, timed 200, marks 0; call max 226.4 ms
+PASS P0(b) S fp64, 16136 lanes, 40 one-step segments: --chunk 8064 and --chunk 4032 give the same records (87a12a2f85f5835b), marks and segment lines: True; device lines the load's: True
+PASS INIT S fp256 7048 lanes (built): SHA-256 c6a3d577e469b0587f957f5435bad7db508ccab2ebe92704c68ffc0ca27df106, the stage's c6a3d577e469b0587f957f5435bad7db508ccab2ebe92704c68ffc0ca27df106; lanes 0 to 2686 the base's: checked; 0.2 s
+lock taken (p0b-S-fp256-c3520) at 15:33:09, after 0.0 s
+nvidia-smi before p0b-S-fp256-c3520: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 607, 7001, 22.28, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p0b-S-fp256-c3520: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 562, 7001, 22.70, P3
+lock released (p0b-S-fp256-c3520) at 15:33:27
+run p0b-S-fp256-c3520: exit 0, wall 15.2 s; device line; segments 40, calls 121, timed 120, marks 0; call max 158.0 ms
+lock taken (p0b-S-fp256-c1760-half) at 15:33:27, after 0.0 s
+nvidia-smi before p0b-S-fp256-c1760-half: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 562, 7001, 22.70, P3
+processes like GPU work, other than this harness: none
+nvidia-smi after p0b-S-fp256-c1760-half: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 2385, 7001, 23.58, P3
+lock released (p0b-S-fp256-c1760-half) at 15:33:54
+run p0b-S-fp256-c1760-half: exit 0, wall 24.6 s; device line; segments 40, calls 201, timed 200, marks 0; call max 139.2 ms
+PASS P0(b) S fp256, 7048 lanes, 40 one-step segments: --chunk 3520 and --chunk 1760 give the same records (65d70f05eb0275f4), marks and segment lines: True; device lines the load's: True
+program F: depth 2048, kmax 2016/2016/1296 at binary64/binary128/binary256 (given), case H (chunk setting CFT_HIP_PROG_CHUNK={kmax}), tier fixed (the pin's default), abort 5000 ms; every call is its format's kmax lanes
+PASS INIT F fp64 4040 lanes (built): SHA-256 434cd8169958db6790029b4d0e00cc843f461b3b6db8cb457b800f38ccfae582, the stage's 434cd8169958db6790029b4d0e00cc843f461b3b6db8cb457b800f38ccfae582; lanes 0 to 2686 the base's: checked; 0.1 s
+lock taken (p0b-F-fp64-c2016) at 15:33:54, after 0.0 s
+nvidia-smi before p0b-F-fp64-c2016: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 2385, 7001, 23.58, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p0b-F-fp64-c2016: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 1920, 7001, 24.04, P3
+lock released (p0b-F-fp64-c2016) at 15:34:41
+run p0b-F-fp64-c2016: exit 0, wall 44.4 s; device line; segments 40, calls 121, timed 120, marks 0; call max 469.1 ms
+lock taken (p0b-F-fp64-c1008-half) at 15:34:41, after 0.0 s
+nvidia-smi before p0b-F-fp64-c1008-half: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 1920, 7001, 24.04, P3
+processes like GPU work, other than this harness: none
+nvidia-smi after p0b-F-fp64-c1008-half: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 2385, 7001, 23.50, P3
+lock released (p0b-F-fp64-c1008-half) at 15:36:03
+run p0b-F-fp64-c1008-half: exit 0, wall 79.4 s; device line; segments 40, calls 201, timed 200, marks 0; call max 453.4 ms
+PASS P0(b) F fp64, 4040 lanes, 40 one-step segments: --chunk 2016 and --chunk 1008 give the same records (7d0bdccf84570b8c), marks and segment lines: True; device lines the load's: True
+PASS INIT F fp256 2600 lanes (built): SHA-256 ee31039d1aea22479201cd4da7dafa9d6cb93b33be081cff4a074ba6e2a5c919, the stage's ee31039d1aea22479201cd4da7dafa9d6cb93b33be081cff4a074ba6e2a5c919; lanes 0 to 2599 the base's: checked; 0.1 s
+lock taken (p0b-F-fp256-c1296) at 15:36:03, after 0.0 s
+nvidia-smi before p0b-F-fp256-c1296: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 2385, 7001, 23.50, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p0b-F-fp256-c1296: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 547, 7001, 20.59, P5
+lock released (p0b-F-fp256-c1296) at 15:36:37
+run p0b-F-fp256-c1296: exit 0, wall 30.8 s; device line; segments 40, calls 121, timed 120, marks 0; call max 337.4 ms
+lock taken (p0b-F-fp256-c648-half) at 15:36:37, after 0.0 s
+nvidia-smi before p0b-F-fp256-c648-half: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 330, 810, 8.18, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p0b-F-fp256-c648-half: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 1005, 810, 23.56, P5
+lock released (p0b-F-fp256-c648-half) at 15:37:37
+run p0b-F-fp256-c648-half: exit 0, wall 56.8 s; device line; segments 40, calls 201, timed 200, marks 0; call max 493.7 ms
+PASS P0(b) F fp256, 2600 lanes, 40 one-step segments: --chunk 1296 and --chunk 648 give the same records (85c722ff2b591064), marks and segment lines: True; device lines the load's: True
+program Z: depth 4096, kmax 1008/1008/584 at binary64/binary128/binary256 (given), case H (chunk setting CFT_HIP_PROG_CHUNK={kmax}), tier fixed (the pin's default), abort 5000 ms; every call is its format's kmax lanes
+PASS INIT Z fp64 2024 lanes (built): SHA-256 c71f2336c8af7338c2bbd8afaf028213526eacc67b20dd747425a789c68cda3b, the stage's c71f2336c8af7338c2bbd8afaf028213526eacc67b20dd747425a789c68cda3b; lanes 0 to 2023 the base's: checked; 0.2 s
+lock taken (p0b-Z-fp64-c1008) at 15:37:37, after 0.0 s
+nvidia-smi before p0b-Z-fp64-c1008: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 210, 405, 5.53, P8
+processes like GPU work, other than this harness: none
+nvidia-smi after p0b-Z-fp64-c1008: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 1065, 7001, 22.41, P5
+lock released (p0b-Z-fp64-c1008) at 15:39:11
+run p0b-Z-fp64-c1008: exit 0, wall 88.5 s; device line; segments 40, calls 121, timed 120, marks 0; call max 910.6 ms
+lock taken (p0b-Z-fp64-c504-half) at 15:39:11, after 0.0 s
+nvidia-smi before p0b-Z-fp64-c504-half: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 1065, 7001, 7.88, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p0b-Z-fp64-c504-half: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 345, 810, 14.48, P8
+lock released (p0b-Z-fp64-c504-half) at 15:41:53
+run p0b-Z-fp64-c504-half: exit 0, wall 158.6 s; device line; segments 40, calls 201, timed 200, marks 0; call max 908.8 ms
+PASS P0(b) Z fp64, 2024 lanes, 40 one-step segments: --chunk 1008 and --chunk 504 give the same records (8fc6c1a737ce9217), marks and segment lines: True; device lines the load's: True
+PASS INIT Z fp256 1176 lanes (reused): SHA-256 65e252c9af65c8d157081883049bb8d7418e09f249a483651d943fc58e49d2da, the stage's 65e252c9af65c8d157081883049bb8d7418e09f249a483651d943fc58e49d2da; lanes 0 to 1175 the base's: checked; 0.1 s
+lock taken (p0b-Z-fp256-c584) at 15:41:54, after 0.0 s
+nvidia-smi before p0b-Z-fp256-c584: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 210, 405, 5.76, P8
+processes like GPU work, other than this harness: none
+nvidia-smi after p0b-Z-fp256-c584: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 39, 2872, 14006, 25.26, P3
+lock released (p0b-Z-fp256-c584) at 15:42:52
+run p0b-Z-fp256-c584: exit 0, wall 55.8 s; device line; segments 40, calls 121, timed 120, marks 0; call max 630.4 ms
+lock taken (p0b-Z-fp256-c288-half) at 15:42:52, after 0.0 s
+nvidia-smi before p0b-Z-fp256-c288-half: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 39, 1462, 7001, 25.26, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p0b-Z-fp256-c288-half: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 1462, 810, 23.70, P5
+lock released (p0b-Z-fp256-c288-half) at 15:44:20
+run p0b-Z-fp256-c288-half: exit 0, wall 85.6 s; device line; segments 40, calls 201, timed 200, marks 0; call max 497.3 ms
+PASS P0(b) Z fp256, 1176 lanes, 40 one-step segments: --chunk 584 and --chunk 288 give the same records (40dc776e082006ca), marks and segment lines: True; device lines the load's: True
+P0's card half PASS; out/p0.001/p0.json written
+# 54 checks, 0 failed; ended 2026-12-09 15:44:20 -0700 local

@@ -1,0 +1,41 @@
+# p2desk_Z.001.log, written by p_harness.py (SHA-256 aa7c0ec847c0cc3b4a0d169deec48ec74003d25dfbcdbec9539f3df7f1ac54ad)
+# with n_harness.py (SHA-256 ac97247aa59cb4211d8eaff648232b4d5131bc246b2c3c90ece38138509f138c)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with o_harness.py (SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with p_o.py (SHA-256 a522390b25f9ab1c4f7532706430100979e1940e8d6ce6427c328e40d3544d2c)
+# with p_p0.py (SHA-256 2a97ecb2b4f4c144729fd5baca961c0f9e41673d4ead51206065e4994f2cb16b)
+# started 2026-12-08 22:32:46 -0700 local (2026-12-09 05:32:46 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   p2desk: P2's desktop half for one program (Z: the lead's ruling of 2026-12-08, item 3, and the brief's "stage, nest
+#   and draw replay on 4,096 lanes of Z binary64 for 40 steps") on the desktop's software executor (n_run with no
+#   artifact), from the staged files (in/EXPECTED.sha256 checked first), fixed before the data:
+#    S1 at each format and size given (default binary64 on 4,096 lanes, binary128 and binary256 on 8): the s = 1 image, 40
+#       one-step segments from T_s (runs f40, --seg-steps 1, --keep-every 40; at the first format with --chunk C, so that
+#       the run is split into calls of C lanes as the card's are), against the 40-step parent, one segment (runs par1,
+#       --seg-steps 40): every lane's 7 state words and its lane flags at step 40 equal byte for byte; marks counted on
+#       both sides (a marked lane is judged by the interpreter's replay, never assumed);
+#    NEST at the first format: a run of 64 lanes of the s = 1 image, no --chunk, against the first 64 lanes of the S1 run at
+#       step 40 (DEBRIS-N's nest_compare): no difference;
+#    DRAW at the first format: P2-draw's lanes of the S1 run (0, C - 1, C and N - 1, and 16 drawn by
+#       random.Random(20261210)), run alone in that order with no --chunk, against the S1 run's lanes at step 40 (DEBRIS-N's
+#       draw_compare): no difference;
+#    every INIT of lanes 0 .. n - 1 has the stage's SHA-256.
+#    Z's cross-compile equality stays INFERRED (the lead's ruling); P2-day on the card is the end-to-end check.
+PASS B0 the 175 staged files carry the SHA-256 of in/EXPECTED.sha256 (0 differ or are missing; 0 unlisted)
+outputs in the scratch's work/p2desk_Z-20261208-223247
+S1 Z fp64 4096 lanes: s = 1 image 9d701e5e87381f820a74402808464ccb5ae27dd9bb0ab43b81fc81b7a67d4f65, parent af96733f0672fe5ef36ae88c24441e2622a9001f0260e569d7bf767cc1c07445 (held: True)
+PASS INIT Z fp64 4096 lanes: 02c5658aed6b8a5b8606f7588f0ce4fef12ff8d34382d6b292072b0ef19c4c9d, the stage's 02c5658aed6b8a5b8606f7588f0ce4fef12ff8d34382d6b292072b0ef19c4c9d
+PASS S1 Z fp64 4096 lanes in calls of 1008 lanes: the s = 1 image's step 40 (record (0, 40)) against the parent's one 40-step segment (record (0, 1)): states and lane flags equal byte for byte: True (0 lanes differ); exits 0 and 0; marks 0 and 0; wall 1180 s and 1178 s
+PASS INIT Z fp64 64 lanes: 9ac974ec67685dae80042ea0187f6534e12780178340dca0c4905a028dd5dea8, the stage's 9ac974ec67685dae80042ea0187f6534e12780178340dca0c4905a028dd5dea8
+PASS NEST Z fp64: 64 lanes alone against the first 64 of 4096 at steps [40]: 0 differences
+DRAW Z fp64: lanes [0, 446, 604, 1007, 1008, 1019, 1170, 1235, 1270, 1484, 1708, 1930, 1986, 2227, 2272, 2817, 2942, 3284, 3411, 4095] (drawn [446, 604, 1019, 1170, 1235, 1270, 1484, 1708, 1930, 1986, 2227, 2272, 2817, 2942, 3284, 3411])
+PASS DRAW Z fp64: 20 lanes run alone against the 4096-lane run at steps [40]: 0 differences
+S1 Z fp128 8 lanes: s = 1 image 9aca786db37aec40d2fa4d3386f2b49bd65721911f2d42bb37f9de2c24b3b521, parent 4a9f15c69472f594827e1af57a39e0c993c65a7b874fd076afdf1a44fb9f97a3 (held: True)
+PASS INIT Z fp128 8 lanes: 72fc255bad6e1592178fc3a2a51fa30dc61e0aae6a34af16c23f7248abe066c5, the stage's 72fc255bad6e1592178fc3a2a51fa30dc61e0aae6a34af16c23f7248abe066c5
+PASS S1 Z fp128 8 lanes: the s = 1 image's step 40 (record (0, 40)) against the parent's one 40-step segment (record (0, 1)): states and lane flags equal byte for byte: True (0 lanes differ); exits 0 and 0; marks 0 and 0; wall 3 s and 3 s
+S1 Z fp256 8 lanes: s = 1 image bd8c673d4b71db07f788a5a5c473210db63750a32a3862da556b44f0214fcd59, parent ac6404100cb0d2a7c85246ffe1a1fb93ea1c073cdc8097365c015744979bbd07 (held: True)
+PASS INIT Z fp256 8 lanes: 05f71a1ccee2aeae4062b62d2aad448d48ed4379f83f2ebf44cf8174bb0ad876, the stage's 05f71a1ccee2aeae4062b62d2aad448d48ed4379f83f2ebf44cf8174bb0ad876
+PASS S1 Z fp256 8 lanes: the s = 1 image's step 40 (record (0, 40)) against the parent's one 40-step segment (record (0, 1)): states and lane flags equal byte for byte: True (0 lanes differ); exits 0 and 0; marks 0 and 0; wall 4 s and 4 s
+# 10 checks, 0 failed; ended 2026-12-08 23:12:45 -0700 local

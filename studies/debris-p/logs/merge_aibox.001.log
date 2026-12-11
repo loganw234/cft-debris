@@ -1,0 +1,36 @@
+# merge_aibox.001.log, written by p_z.py (SHA-256 153fd244c07cc02b097bf924bfe9204a90fc22baca3dd9ea99625cefbfc59374)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with p_compile.py (SHA-256 01fdcec60e338909e48d097170c79a14e0da8c68910bf9a0b9ec4fa170624f80)
+# started 2026-12-09 04:59:37 -0700 local (2026-12-09 11:59:37 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   merge-aibox (desktop, the lead's run, 2026-12-09): the gravity part's compile on aibox brought to the record,
+#   from the lead's copy of aibox's run folder (--copy, logged as <copy>); fixed before the data.
+#    - M1 every file of <copy>/SEALED.sha256 carries its SHA-256 (the copy holds aibox's bytes), and <copy>/in's
+#      EXPECTED.sha256 holds (the stage arrived unchanged);
+#    - M2 <copy>/out/compiles.tsv's header is this repository's tests/p_compile.py's; it holds exactly one row; its stem
+#      is z-grav-d20-fp256-sw4096 ("rehearsal-" before it in a rehearsal); its machine is "aibox"; its cycles_hz is a
+#      number; its source_sha256 is studies/debris-p/systems/part-grav-d20.cftl's (a rehearsal's: in/check.json's
+#      check source's); its script_sha256 is this repository's tests/p_compile.py's;
+#    - M3 the row and every log filed hold no drive path, no user or home folder and no IPv4 address (the forms PATH_RE
+#      names; aibox is a nickname; no other host's name is known to this check, so the lead's eye stays on it);
+#    - M4 the row is appended to the record (--tsv, default studies/debris-p/compiles.tsv), whose header must be the
+#      same 42 columns; the record's earlier bytes are held byte for byte (their SHA-256 before and after);
+#    - M5 aibox's logs (zlaunch, cycles_calib, prep_aibox) are filed in the logs folder (--logdir, default
+#      studies/debris-p/logs) under the next free number of each name, byte for byte, never over a file;
+#    - M6 if the row says compiled, its image's, bank's and manifest's SHA-256 equal the copied files', which are copied
+#      to the images folder (--img-into, default <scratch>/images), new files only;
+#    - C-M1 (control) M1's comparison on the row file's bytes with one byte changed must fail.
+#    The outcome (compiled, refused or not determined) is recorded, not checked.
+PASS M1 <copy>/SEALED.sha256: 19 files, 0 differ or are missing ([]); <copy>/in/EXPECTED.sha256: 9 files, 0 differ, 0 unlisted
+PASS C-M1 (control) the row file with one byte changed: its SHA-256 differs from the seal's, as it must
+PASS M2 the row: header 42 columns (this p_compile's: True); 1 rows; stem z-grav-d20-fp256-sw4096; machine aibox; cycles_hz 3.693e+09; source 0d708aab31b7f3d1 (want 0d708aab31b7f3d1); script 01fdcec60e338909 (this p_compile's 01fdcec60e338909); result: compiled
+PASS M3 no drive path, user or home folder or IPv4 address in the row or the 3 logs ['cycles_calib.001.log', 'prep_aibox.001.log', 'zlaunch.001.log'] (0 lines found: [])
+PASS M4 the row appended to the record (34978 bytes before, SHA-256 59b88ada1f9e218c21107632d66c923122055f5f9ae1b1612d772e2f87b7122f; held byte for byte); the record now SHA-256 724c6bb3f0167373dde68daf408b960671bcfe7b18571821d870e2db4661f9aa
+PASS M5 aibox's cycles_calib.001.log filed as cycles_calib.001.log, byte for byte (SHA-256 c6f5e4c4cf19b61d7fd72489f1e0dd7580efb898a621c083de9c1bd14ed8efff)
+PASS M5 aibox's prep_aibox.001.log filed as prep_aibox.001.log, byte for byte (SHA-256 9cb5377f1dac29cbd17fb701d11759d7ca6c6d8c11dbbf93c79dab2bac5220c4)
+PASS M5 aibox's zlaunch.001.log filed as zlaunch.002.log, byte for byte (SHA-256 b3c1a71f476a77c67be210b41667afee50d8c35b6f493dc5f471807c0413dcd9)
+PASS M6 the image's, bank's and manifest's SHA-256 equal the row's (42ee1f619f50a754, 8731914f3c467871, d5a3a3984638b6db); 7 files copied to the images folder: ['z-grav-d20-fp256-sw4096.bank', 'z-grav-d20-fp256-sw4096.canonical.cftl', 'z-grav-d20-fp256-sw4096.cfta', 'z-grav-d20-fp256-sw4096.cftp', 'z-grav-d20-fp256-sw4096.graph.json', 'z-grav-d20-fp256-sw4096.manifest.json', 'z-grav-d20-fp256-sw4096.math.txt']
+merged: z-grav-d20-fp256-sw4096, compiled on aibox, 40.7 CPU-s at 3.693e+09 cycles a CPU-s, 2026-12-09 04:58:08 -0700 to 2026-12-09 04:58:49 -0700
+# 9 checks, 0 failed; ended 2026-12-09 04:59:38 -0700 local

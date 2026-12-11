@@ -1,0 +1,248 @@
+# gpu_p3.001.log, written by p_harness.py (SHA-256 3812030233c7c4f7ae5c4f73ab3c0de5487f766e58080c7155df7ed757c19fa8)
+# with n_harness.py (SHA-256 ac97247aa59cb4211d8eaff648232b4d5131bc246b2c3c90ece38138509f138c)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-12-09 15:13:43 -0700 local (2026-12-09 22:13:43 UTC)
+# python 3.12.3 on linux
+# CRITERIA (fixed before the data, asserted in code):
+#   gpu-p3: P3, the launch (a measurement with no pass condition; DEBRIS-P's plan "The design" section 6), fixed before
+#   the data: for each program and format named (default every program at binary64, binary128 and binary256), one process
+#   a point (a fresh handle), n_run rate with the case's settings (case N: no reopen rule in P3), the warm-up call of 8
+#   lanes, then 5 timed calls of L lanes at s = 1 (in/runs/<P>/<fmt>/p3: one run of 5 one-step segments from T_s), for
+#   L = 8, 64 and 2,048 where each is below kmax, and kmax; nvidia-smi (temperature, clocks) before and after each process
+#   and every 10 s during it. Reported: each point's 5 calls (the calls file), their median and spread (largest over
+#   least); kmax x 15 s / the kmax call's median, the projection P4 starts from (X_proj, object-seconds a second). In case
+#   N a slow warm-up may halve the pin's launch chunk, so a kmax call runs as more launches: the calls are reported as
+#   they are. Written: out/p3.NNN/p3.json.
+PASS B0 the 175 staged files carry the SHA-256 of in/EXPECTED.sha256 (0 differ or are missing; 0 unlisted)
+case H; kmax P0's (out/p0.NNN/p0.json); tier the pin's default (fixed); abort 5000.0 ms; hold CFT_HIP_PROG_CHUNK={kmax}
+image F fp128: the s = 1 image 616c029e769357dc4927d9a826d90a0c72803892607302d1cb4d575273f1c571 (in/img/F/s1p-fB-d12-LF-fp128-sw2048.cftp); its 40-step parent eccb4a440bba0d4d8f7cb2289686075ea75650650cb120ab60cb0b8d91a82154 (in/img/F/fB-d12-LF-fp128-sw2048.cftp), compiled by 9e8ff270's cftc
+image F fp256: the s = 1 image 2cedae6b4d049d59413d7e25acf0be4a0c8a13c663f6630026183b51556cbba0 (in/img/F/s1p-fB-d12-LF-fp256-sw2048.cftp); its 40-step parent 4377ccb92ce85769fae8ae16515d0bb1954f52b54528652085758a81b85dad47 (in/img/F/fB-d12-LF-fp256-sw2048.cftp), compiled by 9e8ff270's cftc
+image F fp64: the s = 1 image 89934ff7de1825e2f3f5bd029af9817d1d5161af344fc514e08cda4b9767735a (in/img/F/s1p-o0b-d12-LF-fp64-sw2048.cftp); its 40-step parent c5a35f4524a793474778affcfeb06aa2974eabfcd901fa8aa424cf2c21095b15 (in/img/F/o0b-d12-LF-fp64-sw2048.cftp), compiled by 9e8ff270's cftc
+image S fp128: the s = 1 image 9516ae44778b06d37a56907a63db78455e891a279384accc4a0dae08846eee8c (in/img/S/s1p-o0c-d8-L2-fp128-sw512.cftp); its 40-step parent 324f6d7f785eb868f7289ff5b2fa3a3cc5c34571af814decded691666d97e0ea (in/img/S/o0c-d8-L2-fp128-sw512.cftp), compiled by 9e8ff270's cftc
+image S fp256: the s = 1 image 8fbf559f1e30d5abf497b4738e61c6489286000a54342d9df3df987cf3304550 (in/img/S/s1p-o0c-d8-L2-fp256-sw512.cftp); its 40-step parent 98576670c1f7a05c8796480a2c95fe6b722c6475a87d4985007688b39edf8178 (in/img/S/o0c-d8-L2-fp256-sw512.cftp), compiled by 9e8ff270's cftc
+image S fp64: the s = 1 image b629387a5acb989ddc4cfaf795de378cf0ae9492d165078c222f35f289eadf0a (in/img/S/s1p-o0c-d8-L2-fp64-sw512.cftp); its 40-step parent 8bdf98454a9b58811d7b6e82b254615b38c48b6c281b58c170e132ac403128b3 (in/img/S/o0c-d8-L2-fp64-sw512.cftp), compiled by 9e8ff270's cftc
+image Z fp128: the s = 1 image 9aca786db37aec40d2fa4d3386f2b49bd65721911f2d42bb37f9de2c24b3b521 (in/img/Z/s1p-z-d20-LF-fp128-sw4096.cftp); its 40-step parent 4a9f15c69472f594827e1af57a39e0c993c65a7b874fd076afdf1a44fb9f97a3 (in/img/Z/z-d20-LF-fp128-sw4096.cftp), compiled by 9e8ff270's cftc
+image Z fp256: the s = 1 image bd8c673d4b71db07f788a5a5c473210db63750a32a3862da556b44f0214fcd59 (in/img/Z/s1p-z-d20-LF-fp256-sw4096.cftp); its 40-step parent ac6404100cb0d2a7c85246ffe1a1fb93ea1c073cdc8097365c015744979bbd07 (in/img/Z/z-d20-LF-fp256-sw4096.cftp), compiled by 9e8ff270's cftc
+image Z fp64: the s = 1 image 9d701e5e87381f820a74402808464ccb5ae27dd9bb0ab43b81fc81b7a67d4f65 (in/img/Z/s1p-z-d20-LF-fp64-sw4096.cftp); its 40-step parent af96733f0672fe5ef36ae88c24441e2622a9001f0260e569d7bf767cc1c07445 (in/img/Z/z-d20-LF-fp64-sw4096.cftp), compiled by 9e8ff270's cftc
+this attempt's outputs: out/p3.001; P0's: p0.001; the device line: cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <bus>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug); tier fixed, fixed kernels 134/59 registers and 0/0 bytes local a thread (fp256/fp128); program kernels: fixed 80/64 registers and 14192/12672 bytes local a thread (fp256/fp128)
+program S: depth 512, kmax 8064/7048/3520 at binary64/binary128/binary256 (P0's), case H (chunk setting CFT_HIP_PROG_CHUNK={kmax}), tier fixed (the pin's default), abort 5000 ms; every call is its format's kmax lanes
+PASS n_run 2086c5f5f0aa00bda8ae1608093f201826325eeafb460f13d4f8e14bac0cd65d is P0's build (2086c5f5f0aa00bda8ae1608093f201826325eeafb460f13d4f8e14bac0cd65d, out/p0.001)
+P0's build line (cft_build_id): n_run load build_id unknown depth 512; P0's device line: cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <bus>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug); tier fixed, fixed kernels 134/59 registers and 0/0 bytes local a thread (fp256/fp128); program kernels: fixed 80/64 registers and 14192/12672 bytes local a thread (fp256/fp128); each run's own lines are in its stdout and provenance files, and its device line is compared with P0's (device_ok in its record)
+PASS INIT S fp64 8 lanes (reused): SHA-256 1796d6ed97e7e7c15aee023a46b9df0ae9e89548f37bb864c1f368050d626669, the stage's 1796d6ed97e7e7c15aee023a46b9df0ae9e89548f37bb864c1f368050d626669; lanes 0 to 7 the base's: checked; 0.0 s
+lock taken (p3-S-fp64-L8) at 15:13:43, after 0.0 s
+nvidia-smi before p3-S-fp64-L8: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 210, 405, 5.29, P8
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-S-fp64-L8: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 2872, 14006, 21.34, P5
+lock released (p3-S-fp64-L8) at 15:13:47
+FIG P3 S fp64 L=8 (kmax 8064, case H, tier fixed (the pin's default), depth 512): calls ['124.60', '126.70', '122.84', '122.98', '122.94'] ms; median 122.98 ms, spread 1.031; exit 0; device line P0's: True
+PASS INIT S fp64 64 lanes (built): SHA-256 47f84fa53705327e0bec94911d772c180ab36aa45410e948d075d83d18715e3a, the stage's 47f84fa53705327e0bec94911d772c180ab36aa45410e948d075d83d18715e3a; lanes 0 to 63 the base's: checked; 0.0 s
+lock taken (p3-S-fp64-L64) at 15:13:47, after 0.0 s
+nvidia-smi before p3-S-fp64-L64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 1605, 7001, 21.34, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-S-fp64-L64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 2872, 7001, 22.85, P5
+lock released (p3-S-fp64-L64) at 15:13:51
+FIG P3 S fp64 L=64 (kmax 8064, case H, tier fixed (the pin's default), depth 512): calls ['142.24', '144.03', '139.95', '141.07', '138.79'] ms; median 141.07 ms, spread 1.038; exit 0; device line P0's: True
+PASS INIT S fp64 2048 lanes (built): SHA-256 edaa307a45a3b107b0c130443f41cba115eac18a08bd23bcbe1a9300f44ba1c2, the stage's edaa307a45a3b107b0c130443f41cba115eac18a08bd23bcbe1a9300f44ba1c2; lanes 0 to 2047 the base's: checked; 0.0 s
+lock taken (p3-S-fp64-L2048) at 15:13:51, after 0.0 s
+nvidia-smi before p3-S-fp64-L2048: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 2872, 7001, 22.85, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-S-fp64-L2048: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 1920, 7001, 22.95, P5
+lock released (p3-S-fp64-L2048) at 15:13:56
+FIG P3 S fp64 L=2048 (kmax 8064, case H, tier fixed (the pin's default), depth 512): calls ['221.68', '213.35', '208.15', '212.24', '208.56'] ms; median 212.24 ms, spread 1.065; exit 0; device line P0's: True
+PASS INIT S fp64 8064 lanes (built): SHA-256 d1e8ed84230e72b39580fd3a89a44ffea43516fae2aada4165c1988704c9b620, the stage's d1e8ed84230e72b39580fd3a89a44ffea43516fae2aada4165c1988704c9b620; lanes 0 to 2686 the base's: checked; 0.0 s
+lock taken (p3-S-fp64-L8064) at 15:13:56, after 0.0 s
+nvidia-smi before p3-S-fp64-L8064: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 1920, 7001, 22.95, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-S-fp64-L8064: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 1920, 7001, 23.31, P3
+lock released (p3-S-fp64-L8064) at 15:14:01
+FIG P3 S fp64 L=8064 (kmax 8064, case H, tier fixed (the pin's default), depth 512): calls ['257.84', '239.28', '235.24', '238.82', '236.58'] ms; median 238.82 ms, spread 1.096; exit 0; device line P0's: True; X_proj = kmax x 15 s / median = 506485.8 object-s/s
+PASS INIT S fp128 8 lanes (reused): SHA-256 ffc2dde09f652876d8131b89d127703e177bd8975761c368d6a61e3c0ed8ac29, the stage's ffc2dde09f652876d8131b89d127703e177bd8975761c368d6a61e3c0ed8ac29; lanes 0 to 7 the base's: checked; 0.0 s
+lock taken (p3-S-fp128-L8) at 15:14:01, after 0.0 s
+nvidia-smi before p3-S-fp128-L8: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 1920, 7001, 23.31, P3
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-S-fp128-L8: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 2865, 14006, 26.07, P5
+lock released (p3-S-fp128-L8) at 15:14:05
+FIG P3 S fp128 L=8 (kmax 7048, case H, tier fixed (the pin's default), depth 512): calls ['34.05', '34.52', '33.85', '33.83', '33.79'] ms; median 33.85 ms, spread 1.022; exit 0; device line P0's: True
+PASS INIT S fp128 64 lanes (built): SHA-256 4fa722d4d959890f335f457af6f255d67fe602455b2050479185e6d11326b18d, the stage's 4fa722d4d959890f335f457af6f255d67fe602455b2050479185e6d11326b18d; lanes 0 to 63 the base's: checked; 0.0 s
+lock taken (p3-S-fp128-L64) at 15:14:05, after 0.0 s
+nvidia-smi before p3-S-fp128-L64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 2865, 14006, 26.07, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-S-fp128-L64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 2347, 810, 23.31, P5
+lock released (p3-S-fp128-L64) at 15:14:08
+FIG P3 S fp128 L=64 (kmax 7048, case H, tier fixed (the pin's default), depth 512): calls ['44.75', '42.15', '41.89', '41.71', '41.70'] ms; median 41.89 ms, spread 1.073; exit 0; device line P0's: True
+PASS INIT S fp128 2048 lanes (built): SHA-256 29a09bb0e2ac7699e1a4a63340d85d1d26917b782a6efc06e9ba7f8fee492a2f, the stage's 29a09bb0e2ac7699e1a4a63340d85d1d26917b782a6efc06e9ba7f8fee492a2f; lanes 0 to 2047 the base's: checked; 0.0 s
+lock taken (p3-S-fp128-L2048) at 15:14:08, after 0.0 s
+nvidia-smi before p3-S-fp128-L2048: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 2347, 810, 23.31, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-S-fp128-L2048: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 2430, 7001, 23.78, P3
+lock released (p3-S-fp128-L2048) at 15:14:12
+FIG P3 S fp128 L=2048 (kmax 7048, case H, tier fixed (the pin's default), depth 512): calls ['103.38', '94.45', '95.60', '94.89', '94.91'] ms; median 94.91 ms, spread 1.095; exit 0; device line P0's: True
+PASS INIT S fp128 7048 lanes (built): SHA-256 a8ceee6c677f6bbe66c0b800a6073516312d413cbf1acf3bc800b33faa6cf736, the stage's a8ceee6c677f6bbe66c0b800a6073516312d413cbf1acf3bc800b33faa6cf736; lanes 0 to 2686 the base's: checked; 0.1 s
+lock taken (p3-S-fp128-L7048) at 15:14:12, after 0.0 s
+nvidia-smi before p3-S-fp128-L7048: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 2430, 7001, 23.78, P3
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-S-fp128-L7048: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 2872, 14006, 22.98, P3
+lock released (p3-S-fp128-L7048) at 15:14:16
+FIG P3 S fp128 L=7048 (kmax 7048, case H, tier fixed (the pin's default), depth 512): calls ['143.21', '115.02', '115.69', '114.68', '114.67'] ms; median 115.02 ms, spread 1.249; exit 0; device line P0's: True; X_proj = kmax x 15 s / median = 919107.2 object-s/s
+PASS INIT S fp256 8 lanes (reused): SHA-256 ce93064eb298e926190c59399c9ca02e558c457c98da5b70c249dc001923bb34, the stage's ce93064eb298e926190c59399c9ca02e558c457c98da5b70c249dc001923bb34; lanes 0 to 7 the base's: checked; 0.0 s
+lock taken (p3-S-fp256-L8) at 15:14:16, after 0.0 s
+nvidia-smi before p3-S-fp256-L8: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 1462, 7001, 22.98, P3
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-S-fp256-L8: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 2872, 14006, 25.64, P3
+lock released (p3-S-fp256-L8) at 15:14:20
+FIG P3 S fp256 L=8 (kmax 3520, case H, tier fixed (the pin's default), depth 512): calls ['53.72', '54.55', '53.33', '53.79', '53.43'] ms; median 53.72 ms, spread 1.023; exit 0; device line P0's: True
+PASS INIT S fp256 64 lanes (built): SHA-256 a6c892887286828fabb6219b3832122c0f306d3d7796242f51f937206c930335, the stage's a6c892887286828fabb6219b3832122c0f306d3d7796242f51f937206c930335; lanes 0 to 63 the base's: checked; 0.0 s
+lock taken (p3-S-fp256-L64) at 15:14:20, after 0.0 s
+nvidia-smi before p3-S-fp256-L64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 2805, 14006, 25.64, P3
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-S-fp256-L64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 682, 810, 21.49, P5
+lock released (p3-S-fp256-L64) at 15:14:24
+FIG P3 S fp256 L=64 (kmax 3520, case H, tier fixed (the pin's default), depth 512): calls ['67.05', '63.73', '63.16', '62.60', '63.43'] ms; median 63.43 ms, spread 1.071; exit 0; device line P0's: True
+PASS INIT S fp256 2048 lanes (built): SHA-256 9a1942587eb2d60486a5a1cd3d2ea97ff86ff361a1c4144a457514af3b03e199, the stage's 9a1942587eb2d60486a5a1cd3d2ea97ff86ff361a1c4144a457514af3b03e199; lanes 0 to 2047 the base's: checked; 0.0 s
+lock taken (p3-S-fp256-L2048) at 15:14:24, after 0.0 s
+nvidia-smi before p3-S-fp256-L2048: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 682, 810, 21.49, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-S-fp256-L2048: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 2872, 14006, 22.89, P3
+lock released (p3-S-fp256-L2048) at 15:14:28
+FIG P3 S fp256 L=2048 (kmax 3520, case H, tier fixed (the pin's default), depth 512): calls ['140.16', '130.69', '130.62', '129.68', '130.55'] ms; median 130.62 ms, spread 1.081; exit 0; device line P0's: True
+PASS INIT S fp256 3520 lanes (built): SHA-256 51f8d6067ccb100435db604c516cb720e2f88c934dedc967c091704df5a785f3, the stage's 51f8d6067ccb100435db604c516cb720e2f88c934dedc967c091704df5a785f3; lanes 0 to 2686 the base's: checked; 0.1 s
+lock taken (p3-S-fp256-L3520) at 15:14:28, after 0.0 s
+nvidia-smi before p3-S-fp256-L3520: 1, NVIDIA GeForce RTX 5060 Ti, 22, 16311, 1, 38, 2377, 7001, 18.04, P0
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-S-fp256-L3520: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 1462, 7001, 22.87, P3
+lock released (p3-S-fp256-L3520) at 15:14:32
+FIG P3 S fp256 L=3520 (kmax 3520, case H, tier fixed (the pin's default), depth 512): calls ['149.51', '136.01', '137.78', '138.98', '136.66'] ms; median 137.78 ms, spread 1.099; exit 0; device line P0's: True; X_proj = kmax x 15 s / median = 383209.2 object-s/s
+program F: depth 2048, kmax 2016/2016/1296 at binary64/binary128/binary256 (P0's), case H (chunk setting CFT_HIP_PROG_CHUNK={kmax}), tier fixed (the pin's default), abort 5000 ms; every call is its format's kmax lanes
+PASS n_run 2086c5f5f0aa00bda8ae1608093f201826325eeafb460f13d4f8e14bac0cd65d is P0's build (2086c5f5f0aa00bda8ae1608093f201826325eeafb460f13d4f8e14bac0cd65d, out/p0.001)
+P0's build line (cft_build_id): n_run load build_id unknown depth 512; P0's device line: cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <bus>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug); tier fixed, fixed kernels 134/59 registers and 0/0 bytes local a thread (fp256/fp128); program kernels: fixed 80/64 registers and 14192/12672 bytes local a thread (fp256/fp128); each run's own lines are in its stdout and provenance files, and its device line is compared with P0's (device_ok in its record)
+PASS INIT F fp64 8 lanes (reused): SHA-256 562a49ff2a8b448f7ffa7b4b48829c677bcb1268c7445b396ae6a22ef2d8bed0, the stage's 562a49ff2a8b448f7ffa7b4b48829c677bcb1268c7445b396ae6a22ef2d8bed0; lanes 0 to 7 the base's: checked; 0.0 s
+lock taken (p3-F-fp64-L8) at 15:14:32, after 0.0 s
+nvidia-smi before p3-F-fp64-L8: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 1462, 7001, 22.87, P3
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-F-fp64-L8: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 2842, 810, 22.46, P5
+lock released (p3-F-fp64-L8) at 15:14:37
+FIG P3 F fp64 L=8 (kmax 2016, case H, tier fixed (the pin's default), depth 2048): calls ['185.01', '187.56', '183.57', '183.92', '184.07'] ms; median 184.07 ms, spread 1.022; exit 0; device line P0's: True
+PASS INIT F fp64 64 lanes (built): SHA-256 157ad3c6a835d658ce18620ecca4bdc140c3567612ef9e01c6331cbc4c876c7d, the stage's 157ad3c6a835d658ce18620ecca4bdc140c3567612ef9e01c6331cbc4c876c7d; lanes 0 to 63 the base's: checked; 0.0 s
+lock taken (p3-F-fp64-L64) at 15:14:37, after 0.0 s
+nvidia-smi before p3-F-fp64-L64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 2842, 810, 22.46, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-F-fp64-L64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 1470, 810, 23.04, P5
+lock released (p3-F-fp64-L64) at 15:14:41
+FIG P3 F fp64 L=64 (kmax 2016, case H, tier fixed (the pin's default), depth 2048): calls ['235.81', '235.94', '232.41', '233.50', '231.36'] ms; median 233.50 ms, spread 1.020; exit 0; device line P0's: True
+PASS INIT F fp64 2016 lanes (built): SHA-256 bcc854d7d29b06075cf1e8d624673b087573d21f175e27114589d039e6b5ede6, the stage's bcc854d7d29b06075cf1e8d624673b087573d21f175e27114589d039e6b5ede6; lanes 0 to 2015 the base's: checked; 0.0 s
+lock taken (p3-F-fp64-L2016) at 15:14:41, after 0.0 s
+nvidia-smi before p3-F-fp64-L2016: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 1470, 810, 23.04, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-F-fp64-L2016: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 1920, 7001, 23.54, P3
+lock released (p3-F-fp64-L2016) at 15:14:47
+FIG P3 F fp64 L=2016 (kmax 2016, case H, tier fixed (the pin's default), depth 2048): calls ['473.79', '452.73', '452.19', '449.85', '451.03'] ms; median 452.19 ms, spread 1.053; exit 0; device line P0's: True; X_proj = kmax x 15 s / median = 66875.2 object-s/s
+PASS INIT F fp128 8 lanes (reused): SHA-256 67618fac584b0438a20b03f2db9d008b0d8c718b913dfe430c43ff69a8cca1ae, the stage's 67618fac584b0438a20b03f2db9d008b0d8c718b913dfe430c43ff69a8cca1ae; lanes 0 to 7 the base's: checked; 0.0 s
+lock taken (p3-F-fp128-L8) at 15:14:47, after 0.0 s
+nvidia-smi before p3-F-fp128-L8: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 1920, 7001, 23.54, P3
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-F-fp128-L8: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 2865, 14006, 25.32, P5
+lock released (p3-F-fp128-L8) at 15:14:51
+FIG P3 F fp128 L=8 (kmax 2016, case H, tier fixed (the pin's default), depth 2048): calls ['50.27', '50.94', '49.83', '49.86', '50.41'] ms; median 50.27 ms, spread 1.022; exit 0; device line P0's: True
+PASS INIT F fp128 64 lanes (built): SHA-256 4aba7d6ddeebeead126f3e90681cda797ce01effece1aeb9ca5695b3de7aeaca, the stage's 4aba7d6ddeebeead126f3e90681cda797ce01effece1aeb9ca5695b3de7aeaca; lanes 0 to 63 the base's: checked; 0.0 s
+lock taken (p3-F-fp128-L64) at 15:14:51, after 0.0 s
+nvidia-smi before p3-F-fp128-L64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 2865, 14006, 25.32, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-F-fp128-L64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 1200, 7001, 21.68, P5
+lock released (p3-F-fp128-L64) at 15:14:55
+FIG P3 F fp128 L=64 (kmax 2016, case H, tier fixed (the pin's default), depth 2048): calls ['83.89', '80.79', '80.86', '80.78', '80.66'] ms; median 80.79 ms, spread 1.040; exit 0; device line P0's: True
+PASS INIT F fp128 2016 lanes (built): SHA-256 66191166af843c5fdc53298152bcf574ebb6e598d8fcc55e779a8ea0b0e70452, the stage's 66191166af843c5fdc53298152bcf574ebb6e598d8fcc55e779a8ea0b0e70452; lanes 0 to 2015 the base's: checked; 0.1 s
+lock taken (p3-F-fp128-L2016) at 15:14:55, after 0.0 s
+nvidia-smi before p3-F-fp128-L2016: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 1200, 7001, 21.68, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-F-fp128-L2016: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 2872, 14006, 24.65, P3
+lock released (p3-F-fp128-L2016) at 15:14:59
+FIG P3 F fp128 L=2016 (kmax 2016, case H, tier fixed (the pin's default), depth 2048): calls ['288.05', '262.72', '262.54', '262.76', '261.92'] ms; median 262.72 ms, spread 1.100; exit 0; device line P0's: True; X_proj = kmax x 15 s / median = 115105.5 object-s/s
+PASS INIT F fp256 8 lanes (reused): SHA-256 a353bb879ee28941f1939e90f0a7808d31bfd1b3f3dca2bebc22be3ada111e4a, the stage's a353bb879ee28941f1939e90f0a7808d31bfd1b3f3dca2bebc22be3ada111e4a; lanes 0 to 7 the base's: checked; 0.0 s
+lock taken (p3-F-fp256-L8) at 15:14:59, after 0.0 s
+nvidia-smi before p3-F-fp256-L8: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 2872, 7001, 24.65, P3
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-F-fp256-L8: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 1425, 7001, 24.80, P5
+lock released (p3-F-fp256-L8) at 15:15:03
+FIG P3 F fp256 L=8 (kmax 1296, case H, tier fixed (the pin's default), depth 2048): calls ['75.36', '76.28', '74.99', '75.04', '74.88'] ms; median 75.04 ms, spread 1.019; exit 0; device line P0's: True
+PASS INIT F fp256 64 lanes (built): SHA-256 49045b3092faf30373aaa15230e91b77fbd90cdb214d7ca0bed59939c934991d, the stage's 49045b3092faf30373aaa15230e91b77fbd90cdb214d7ca0bed59939c934991d; lanes 0 to 63 the base's: checked; 0.0 s
+lock taken (p3-F-fp256-L64) at 15:15:03, after 0.0 s
+nvidia-smi before p3-F-fp256-L64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 1425, 7001, 24.80, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-F-fp256-L64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 742, 7001, 22.76, P5
+lock released (p3-F-fp256-L64) at 15:15:07
+FIG P3 F fp256 L=64 (kmax 1296, case H, tier fixed (the pin's default), depth 2048): calls ['113.82', '110.64', '110.46', '110.19', '110.24'] ms; median 110.46 ms, spread 1.033; exit 0; device line P0's: True
+PASS INIT F fp256 1296 lanes (built): SHA-256 bdfa866f2fca4f85f80a85b0ce6bcb815a2574c1ddee74ae57e06ca0488b4e3f, the stage's bdfa866f2fca4f85f80a85b0ce6bcb815a2574c1ddee74ae57e06ca0488b4e3f; lanes 0 to 1295 the base's: checked; 0.1 s
+lock taken (p3-F-fp256-L1296) at 15:15:07, after 0.0 s
+nvidia-smi before p3-F-fp256-L1296: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 742, 7001, 22.76, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-F-fp256-L1296: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 2872, 14006, 24.78, P3
+lock released (p3-F-fp256-L1296) at 15:15:12
+FIG P3 F fp256 L=1296 (kmax 1296, case H, tier fixed (the pin's default), depth 2048): calls ['335.26', '312.93', '313.23', '312.78', '313.42'] ms; median 313.23 ms, spread 1.072; exit 0; device line P0's: True; X_proj = kmax x 15 s / median = 62064.0 object-s/s
+program Z: depth 4096, kmax 1008/1008/584 at binary64/binary128/binary256 (P0's), case H (chunk setting CFT_HIP_PROG_CHUNK={kmax}), tier fixed (the pin's default), abort 5000 ms; every call is its format's kmax lanes
+PASS n_run 2086c5f5f0aa00bda8ae1608093f201826325eeafb460f13d4f8e14bac0cd65d is P0's build (2086c5f5f0aa00bda8ae1608093f201826325eeafb460f13d4f8e14bac0cd65d, out/p0.001)
+P0's build line (cft_build_id): n_run load build_id unknown depth 512; P0's device line: cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <bus>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug); tier fixed, fixed kernels 134/59 registers and 0/0 bytes local a thread (fp256/fp128); program kernels: fixed 80/64 registers and 14192/12672 bytes local a thread (fp256/fp128); each run's own lines are in its stdout and provenance files, and its device line is compared with P0's (device_ok in its record)
+PASS INIT Z fp64 8 lanes (reused): SHA-256 0e8038822e6396213ff4b24babad833ef1885a7620db20f830c494460d06e10f, the stage's 0e8038822e6396213ff4b24babad833ef1885a7620db20f830c494460d06e10f; lanes 0 to 7 the base's: checked; 0.0 s
+lock taken (p3-Z-fp64-L8) at 15:15:13, after 0.0 s
+nvidia-smi before p3-Z-fp64-L8: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 38, 2872, 7001, 24.78, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-Z-fp64-L8: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 1935, 810, 22.76, P5
+lock released (p3-Z-fp64-L8) at 15:15:18
+FIG P3 Z fp64 L=8 (kmax 1008, case H, tier fixed (the pin's default), depth 4096): calls ['379.39', '381.78', '376.05', '375.97', '376.16'] ms; median 376.16 ms, spread 1.015; exit 0; device line P0's: True
+PASS INIT Z fp64 64 lanes (built): SHA-256 9ac974ec67685dae80042ea0187f6534e12780178340dca0c4905a028dd5dea8, the stage's 9ac974ec67685dae80042ea0187f6534e12780178340dca0c4905a028dd5dea8; lanes 0 to 63 the base's: checked; 0.0 s
+lock taken (p3-Z-fp64-L64) at 15:15:18, after 0.0 s
+nvidia-smi before p3-Z-fp64-L64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 1935, 810, 22.76, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-Z-fp64-L64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 1417, 810, 24.40, P5
+lock released (p3-Z-fp64-L64) at 15:15:24
+FIG P3 Z fp64 L=64 (kmax 1008, case H, tier fixed (the pin's default), depth 4096): calls ['485.74', '487.70', '481.65', '483.08', '480.29'] ms; median 483.08 ms, spread 1.015; exit 0; device line P0's: True
+PASS INIT Z fp64 1008 lanes (built): SHA-256 b8239fa73d00507c2b3eaac0ebbb169b691851e50c88f183916104ba83dd1f31, the stage's b8239fa73d00507c2b3eaac0ebbb169b691851e50c88f183916104ba83dd1f31; lanes 0 to 1007 the base's: checked; 0.0 s
+lock taken (p3-Z-fp64-L1008) at 15:15:24, after 0.0 s
+nvidia-smi before p3-Z-fp64-L1008: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 1417, 810, 24.40, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-Z-fp64-L1008: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 2872, 14006, 21.60, P3
+lock released (p3-Z-fp64-L1008) at 15:15:32
+FIG P3 Z fp64 L=1008 (kmax 1008, case H, tier fixed (the pin's default), depth 4096): calls ['901.08', '880.51', '877.40', '880.87', '878.20'] ms; median 880.51 ms, spread 1.027; exit 0; device line P0's: True; X_proj = kmax x 15 s / median = 17171.9 object-s/s
+PASS INIT Z fp128 8 lanes (reused): SHA-256 72fc255bad6e1592178fc3a2a51fa30dc61e0aae6a34af16c23f7248abe066c5, the stage's 72fc255bad6e1592178fc3a2a51fa30dc61e0aae6a34af16c23f7248abe066c5; lanes 0 to 7 the base's: checked; 0.0 s
+lock taken (p3-Z-fp128-L8) at 15:15:32, after 0.0 s
+nvidia-smi before p3-Z-fp128-L8: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 1612, 7001, 21.60, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-Z-fp128-L8: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 2655, 7001, 22.61, P3
+lock released (p3-Z-fp128-L8) at 15:15:36
+FIG P3 Z fp128 L=8 (kmax 1008, case H, tier fixed (the pin's default), depth 4096): calls ['83.37', '83.67', '83.14', '83.36', '83.27'] ms; median 83.36 ms, spread 1.006; exit 0; device line P0's: True
+PASS INIT Z fp128 64 lanes (built): SHA-256 890014d8348ecfd04d85e67ff0e7cedd2fd1e696cea709b6787bbd0229f90f57, the stage's 890014d8348ecfd04d85e67ff0e7cedd2fd1e696cea709b6787bbd0229f90f57; lanes 0 to 63 the base's: checked; 0.0 s
+lock taken (p3-Z-fp128-L64) at 15:15:36, after 0.0 s
+nvidia-smi before p3-Z-fp128-L64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 2655, 7001, 22.61, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-Z-fp128-L64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 1492, 810, 22.63, P5
+lock released (p3-Z-fp128-L64) at 15:15:40
+FIG P3 Z fp128 L=64 (kmax 1008, case H, tier fixed (the pin's default), depth 4096): calls ['153.29', '149.17', '149.12', '149.13', '149.31'] ms; median 149.17 ms, spread 1.028; exit 0; device line P0's: True
+PASS INIT Z fp128 1008 lanes (built): SHA-256 82450032ebc03112f1aa0d320b9c9ecb46645d870677f0994112037e514d693f, the stage's 82450032ebc03112f1aa0d320b9c9ecb46645d870677f0994112037e514d693f; lanes 0 to 1007 the base's: checked; 0.0 s
+lock taken (p3-Z-fp128-L1008) at 15:15:40, after 0.0 s
+nvidia-smi before p3-Z-fp128-L1008: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 1492, 810, 22.63, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-Z-fp128-L1008: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 2865, 14006, 24.61, P3
+lock released (p3-Z-fp128-L1008) at 15:15:46
+FIG P3 Z fp128 L=1008 (kmax 1008, case H, tier fixed (the pin's default), depth 4096): calls ['539.77', '514.73', '512.08', '513.29', '510.95'] ms; median 513.29 ms, spread 1.056; exit 0; device line P0's: True; X_proj = kmax x 15 s / median = 29457.2 object-s/s
+PASS INIT Z fp256 8 lanes (reused): SHA-256 05f71a1ccee2aeae4062b62d2aad448d48ed4379f83f2ebf44cf8174bb0ad876, the stage's 05f71a1ccee2aeae4062b62d2aad448d48ed4379f83f2ebf44cf8174bb0ad876; lanes 0 to 7 the base's: checked; 0.0 s
+lock taken (p3-Z-fp256-L8) at 15:15:46, after 0.0 s
+nvidia-smi before p3-Z-fp256-L8: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 2872, 7001, 24.61, P3
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-Z-fp256-L8: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 2872, 14006, 24.57, P5
+lock released (p3-Z-fp256-L8) at 15:15:50
+FIG P3 Z fp256 L=8 (kmax 584, case H, tier fixed (the pin's default), depth 4096): calls ['130.57', '131.67', '129.80', '130.00', '131.01'] ms; median 130.57 ms, spread 1.014; exit 0; device line P0's: True
+PASS INIT Z fp256 64 lanes (built): SHA-256 54c923fcd9ca648c1689aee7e5b9ddd6fb42a28de9ce160a9c70d3f45342ff1e, the stage's 54c923fcd9ca648c1689aee7e5b9ddd6fb42a28de9ce160a9c70d3f45342ff1e; lanes 0 to 63 the base's: checked; 0.0 s
+lock taken (p3-Z-fp256-L64) at 15:15:50, after 0.0 s
+nvidia-smi before p3-Z-fp256-L64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 2872, 810, 24.57, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-Z-fp256-L64: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 2872, 14006, 23.08, P5
+lock released (p3-Z-fp256-L64) at 15:15:55
+FIG P3 Z fp256 L=64 (kmax 584, case H, tier fixed (the pin's default), depth 4096): calls ['209.80', '205.32', '205.19', '205.15', '205.82'] ms; median 205.32 ms, spread 1.023; exit 0; device line P0's: True
+PASS INIT Z fp256 584 lanes (built): SHA-256 a25bfa398d7097bce40638ea80976ff695b771741e9381f287ca5291436653ed, the stage's a25bfa398d7097bce40638ea80976ff695b771741e9381f287ca5291436653ed; lanes 0 to 583 the base's: checked; 0.1 s
+lock taken (p3-Z-fp256-L584) at 15:15:55, after 0.0 s
+nvidia-smi before p3-Z-fp256-L584: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 36, 2385, 7001, 23.08, P5
+processes like GPU work, other than this harness: none
+nvidia-smi after p3-Z-fp256-L584: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 37, 2842, 7001, 23.10, P3
+lock released (p3-Z-fp256-L584) at 15:16:02
+FIG P3 Z fp256 L=584 (kmax 584, case H, tier fixed (the pin's default), depth 4096): calls ['612.29', '593.33', '593.93', '596.14', '596.01'] ms; median 596.01 ms, spread 1.032; exit 0; device line P0's: True; X_proj = kmax x 15 s / median = 14697.8 object-s/s
+per-point records: out/p3.001/p3.json SHA-256 6367aad11b073e10faf02e4f853cb89e4ace8c4c7b9f7b597c6eefaa0c67db87
+# 34 checks, 0 failed; ended 2026-12-09 15:16:02 -0700 local

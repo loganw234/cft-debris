@@ -1,0 +1,36 @@
+# zgen.001.log, written by p_z.py (SHA-256 75eb6c3b5c2849d35091ffb39397bf09918b61770aef2b07e4b76ca341d9e64c)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with p_compile.py (SHA-256 2660f64057e51c4b5f1d277099c6d720798ea5e94a9c960717bf7557aae11108)
+# started 2026-12-08 17:52:23 -0700 local (2026-12-09 00:52:23 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   gen: Z's source, fixed before it is written.
+#    (1) Z = tests/o_gen.py program(degree 20, "fp64", 28 bands, frame degrees 7 and 3, layout LF, radiation pressure on),
+#        as tests/o_harness.py's gen_system wrote (a); its bytes equal studies/debris-o/systems/program-d20-LF.cftl's,
+#        whose SHA-256 is (a)'s row's in studies/debris-o/compiles.tsv (b2d061b2...b0f8); its .json equals (a)'s .json;
+#    (2) Z has 94 params and 1,752 lane params (DEBRIS-O's (a): 1,752 lane params);
+#    (3) each of the seven parts that do not depend on the degree (central, tides, bodies, frame, drag, shadow, srp),
+#        generated at degree 20, equals DEBRIS-O's part-<p>-d8.cftl in every line but the first (the comment, which names
+#        the degree), and generated at degree 8 equals it byte for byte; so DEBRIS-O's O3 results for those parts carry
+#        over by their sources' SHA-256;
+#    (4) the gravity part at degree 20 (part-grav-d20.cftl) is written; it is new;
+#    C-Z1 (control): Z's bytes with one byte changed must fail (1)'s comparison; equal = control FAILED.
+program-d20-LF.cftl: written
+Z  studies/debris-p/systems/program-d20-LF.cftl sha256 b2d061b291f1abc6700a313ce51352904590546bd21169bc6e3447d562b2b0f8, 147334 bytes
+(a) studies/debris-o/systems/program-d20-LF.cftl sha256 b2d061b291f1abc6700a313ce51352904590546bd21169bc6e3447d562b2b0f8, 147334 bytes
+PASS (1) Z's source equals (a)'s byte for byte, SHA-256 b2d061b291f1abc6700a313ce51352904590546bd21169bc6e3447d562b2b0f8
+PASS (1) Z's .json equals (a)'s
+PASS (2) Z: 94 params, 1752 lane params (94 and 1,752)
+PASS (3) part central: at degree 20 differs from DEBRIS-O's part-central-d8.cftl (sha256 7a4b607a6526f28fa34b49136703e21658819e34685ca05b58c48ad5d296507a) in line(s) [1] only; at degree 8 equal byte for byte: True
+PASS (3) part tides: at degree 20 differs from DEBRIS-O's part-tides-d8.cftl (sha256 182c21b82dc160c5f4373efa4693254324a3bdbd228b439ac729ebec425e5ae8) in line(s) [1] only; at degree 8 equal byte for byte: True
+PASS (3) part bodies: at degree 20 differs from DEBRIS-O's part-bodies-d8.cftl (sha256 2c68238cdeed596c740b1754c8a71ba01a198cc3233a16507af5713205dbed36) in line(s) [1] only; at degree 8 equal byte for byte: True
+PASS (3) part frame: at degree 20 differs from DEBRIS-O's part-frame-d8.cftl (sha256 5075a64dcdc6935d0f4e3e820762eefdfe892a097b0d9165fa4bbe7d0ba5bd8e) in line(s) [1] only; at degree 8 equal byte for byte: True
+PASS (3) part drag: at degree 20 differs from DEBRIS-O's part-drag-d8.cftl (sha256 52a9dfd6652a6fe4dda1b3c3d658a61b976a94e49f8e6c7ce1418d9e0ce21657) in line(s) [1] only; at degree 8 equal byte for byte: True
+PASS (3) part shadow: at degree 20 differs from DEBRIS-O's part-shadow-d8.cftl (sha256 2bffa5ceb8f0ec91044ccbeff44a61b4b10f5e896e7ee5e66af21c749f077964) in line(s) [1] only; at degree 8 equal byte for byte: True
+PASS (3) part srp: at degree 20 differs from DEBRIS-O's part-srp-d8.cftl (sha256 784efe664962f87f15b7e9263b77dcf8568c7268e3f6220570f6b4937eca6881) in line(s) [1] only; at degree 8 equal byte for byte: True
+part-grav-d20.cftl: written
+PASS (4) part-grav-d20.cftl written: sha256 0d708aab31b7f3d163ee4fdc0aaac48c8f7f04a1c9996272b94b8a44f7aa9c0c, 1551 lane params, 3 outputs
+C-Z1: byte 73667 of Z's source changed (0x29 -> 0x28)
+PASS C-Z1 (control) the planted source fails (1)'s comparison
+# 12 checks, 0 failed; ended 2026-12-08 17:52:23 -0700 local

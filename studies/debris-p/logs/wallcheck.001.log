@@ -1,0 +1,24 @@
+# wallcheck.001.log, written by p_harness.py (SHA-256 102c4eb141d6d5acfb68c9b0c23eb3adbe38bb9ed123af3381ef3a65cba7ac35)
+# with n_harness.py (SHA-256 ac97247aa59cb4211d8eaff648232b4d5131bc246b2c3c90ece38138509f138c)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with o_harness.py (SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with p_o.py (SHA-256 a522390b25f9ab1c4f7532706430100979e1940e8d6ce6427c328e40d3544d2c)
+# with p_p0.py (SHA-256 2a97ecb2b4f4c144729fd5baca961c0f9e41673d4ead51206065e4994f2cb16b)
+# started 2026-12-09 05:00:13 -0700 local (2026-12-09 12:00:13 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   wallcheck (desktop, no executor; 2026-12-09, the lead's ruling on P5's clock): the wall-time windows and the
+#   partial R held on made-up calls, fixed before the data.
+#    - The calls: 1,800 one-call segments, one every 2.000 s of the monotonic clock from 0; the pairs (monotonic, wall)
+#      every 10 s with the wall clock running 1.05 times the monotonic (a planted slow monotonic clock, as cft-gpu's
+#      was in DEBRIS-N), the release byte at monotonic 0.
+#    - W1 every whole window of wall_windows_p spans 600 s of wall time (to 1e-6 s), and its R (wall) equals its R_mono /
+#      1.05 to 1e-9 relative; the windows' segments sum to 1,800;
+#    - W2 partial_rates over the first 900 segments: R (wall) equals R_mono / 1.05 to 1e-9 relative;
+#    - C-W1 (control) the old cut (n_harness.ten_minute_rates, on the monotonic clock) fails W1's first test: its whole
+#      windows, their edges mapped to the wall clock, span 630 s, not 600.
+PASS W1 7 windows (6 whole): spans [600.0] s; R (wall) ['7.125000', '7.150000', '7.150000', '7.125000', '7.150000', '7.150000', '7.166667']; R_mono ['7.481250', '7.507500', '7.507500', '7.481250', '7.507500', '7.507500', '7.525000']; factors ['1.050000000']; segments [285, 286, 286, 285, 286, 286, 86] (sum 1800)
+PASS W2 partial over 900 segments: R (wall) 7.142857143, R_mono 7.500000000, their ratio 1.050000000
+PASS C-W1 (control) the monotonic cut's whole windows span [630.0] s of wall time: not 600, so W1 fails it, as it must
+# 3 checks, 0 failed; ended 2026-12-09 05:00:13 -0700 local

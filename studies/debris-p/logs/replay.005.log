@@ -1,0 +1,30 @@
+# replay.005.log, written by p_harness.py (SHA-256 9971705b14315f736b0abc260d1e5f8bffe35b07d0a0f3abf0efe73edebe3d41)
+# with n_harness.py (SHA-256 ac97247aa59cb4211d8eaff648232b4d5131bc246b2c3c90ece38138509f138c)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with o_harness.py (SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with p_o.py (SHA-256 de120449931ffa1195f07f1cc9731cbe0172303275d50ae0b41d3fbe63e150c7)
+# with p_p0.py (SHA-256 2a97ecb2b4f4c144729fd5baca961c0f9e41673d4ead51206065e4994f2cb16b)
+# started 2026-12-11 00:38:08 -0700 local (2026-12-11 07:38:08 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   replay (phase 2, desktop): P2-draw's replay and the marks, for the card's runs, from a copy-back folder (p_gpu.sh
+#   back: its logs/ and out/) and the stage the runs used (in/EXPECTED.sha256 checked first), fixed before the data:
+#    DRAW: for each valid run of P4 and P5 (out/p4-<P>.NNN/p4.json and out/p5.NNN/p5.json, the latest of each, or the
+#       folders named by --only), its P2-draw lanes (each row's "draw", logged before the run) run alone in that order on the
+#       desktop's n_run (no artifact, no --chunk) from the stage's INIT rows of those lanes and the run's own runs file
+#       (held to the row's runs SHA-256), --keep-every 40: every lane equals the card's at every boundary both kept
+#       (DEBRIS-N's draw_compare), states and lane flags, byte for byte; a difference in a lane the card marked is reported
+#       apart, pending the marks' replay;
+#    MARKS: every mark of every run named: the interpreter's one step (cft_golden lang.run on the program's graph, compiled
+#       from its source at the format) from the mark's pre-scratch with its run's bank equals the card's post-state (the
+#       NaN rule: equal bits or both NaN), or it is reported as differing;
+#    cost: each draw replay's cost is estimated first (lanes x steps x 15 s / the desktop's rate, DESK_RATE); a replay
+#       estimated above --max-cpu-min is not run and is listed (the lead's to choose).
+PASS B0 the 175 staged files carry the SHA-256 of in/EXPECTED.sha256 (0 differ or are missing; 0 unlisted)
+outputs in the scratch's work/replay-20261211-003808
+copy-back <gpu> folders replayed: ['p5.001']; at most 10 CPU-min a replay
+PASS DRAW p5.001/p5-Z-fp64-N14336-p07 (Z fp64, 14336 lanes): 20 lanes replayed alone (ESTIMATE 0.8 CPU-min) against the card's at steps [40, 80, 120, 160, 200, 240, 280]: 0 differences (0 in marked lanes, pending the marks' replay)
+PASS DRAW p5.001/p5-Z-fp256-N10240-p08 (Z fp256, 10240 lanes): 20 lanes replayed alone (ESTIMATE 1.5 CPU-min) against the card's at steps [40, 80, 120, 160, 200, 240, 280, 320]: 0 differences (0 in marked lanes, pending the marks' replay)
+marks replayed: 0; draw replays not run (above the cost given): []
+# 3 checks, 0 failed; ended 2026-12-11 00:40:07 -0700 local

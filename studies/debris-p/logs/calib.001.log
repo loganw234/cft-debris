@@ -1,0 +1,28 @@
+# calib.001.log, written by p_o.py (SHA-256 a522390b25f9ab1c4f7532706430100979e1940e8d6ce6427c328e40d3544d2c)
+# with o_harness.py (SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with p_compile.py (SHA-256 338ac06c6f6a593a801277146e59642eebcb27330e58c62e38e143b918a66ca4)
+# started 2026-12-08 22:25:45 -0700 local (2026-12-09 05:25:45 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   calib: the desktop's functional rates, used ONLY to fix O6's durations (and the box runs' ESTIMATEs) before the
+#   box's data, never reported as a measurement (the desktop is shared): one 64-lane batch of DEBRIS-H's seed (objects
+#   0..63), each program at binary64, binary128 and binary256 for one segment of 40 steps, and M1 at each program's forces
+#   (o_m1i rate --model prog --nmax N --srp 1) at native64 (2,000 steps), cft64, cft128 and cft256 (40 steps), and M1's full
+#   model at cft256 (40 steps), each through the drivers' READY / G / TIMED_DONE / Q protocol, one worker, unpinned. Each
+#   rate is object-seconds a second of that worker's timed region.
+image z-d20-LF-fp64-sw4096: reused (manifest names source b2d061b291f1abc6700a313ce51352904590546bd21169bc6e3447d562b2b0f8); image af96733f0672fe5ef36ae88c24441e2622a9001f0260e569d7bf767cc1c07445
+program Z fp64: one segment of 40 steps, 64 lanes, 17.209 s timed: 2231.4 object-seconds a second (functional)
+image z-d20-LF-fp128-sw4096: reused (manifest names source b2d061b291f1abc6700a313ce51352904590546bd21169bc6e3447d562b2b0f8); image 4a9f15c69472f594827e1af57a39e0c993c65a7b874fd076afdf1a44fb9f97a3
+program Z fp128: one segment of 40 steps, 64 lanes, 20.479 s timed: 1875.1 object-seconds a second (functional)
+image z-d20-LF-fp256-sw4096: reused (manifest names source b2d061b291f1abc6700a313ce51352904590546bd21169bc6e3447d562b2b0f8); image ac6404100cb0d2a7c85246ffe1a1fb93ea1c073cdc8097365c015744979bbd07
+program Z fp256: one segment of 40 steps, 64 lanes, 27.602 s timed: 1391.2 object-seconds a second (functional)
+M1 m1-Z-native64 (--model prog --nmax 20 --srp 1): 2000 steps, 64 lanes, 0.939 s timed: 2045606.6 object-seconds a second (functional)
+M1 m1-Z-cft64 (--model prog --nmax 20 --srp 1): 40 steps, 64 lanes, 22.109 s timed: 1736.9 object-seconds a second (functional)
+M1 m1-Z-cft128 (--model prog --nmax 20 --srp 1): 40 steps, 64 lanes, 38.637 s timed: 993.9 object-seconds a second (functional)
+M1 m1-Z-cft256 (--model prog --nmax 20 --srp 1): 40 steps, 64 lanes, 92.419 s timed: 415.5 object-seconds a second (functional)
+M1 m1-full-cft256 (--model full): 40 steps, 64 lanes, 93.054 s timed: 412.7 object-seconds a second (functional)
+rates written to the scratch's calib-rates.json, SHA-256 fd5584c0211c5a84274e48f1804f9aecb8dde07b236d74300d40bdeded2d143a
+# 0 checks, 0 failed; ended 2026-12-08 22:30:59 -0700 local

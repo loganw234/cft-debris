@@ -1,0 +1,25 @@
+# prep_aibox.001.log, written by p_z.py (SHA-256 153fd244c07cc02b097bf924bfe9204a90fc22baca3dd9ea99625cefbfc59374)
+# started 2026-12-09 04:57:52 -0700 local (2026-12-09 11:57:52 UTC)
+# python 3.12.4 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   prep (aibox, the lead's run, 2026-12-09): the run folder <root> holds in/ (the aibox stage, copied whole);
+#   fixed before the data.
+#    - P1 every file of in/EXPECTED.sha256 carries its SHA-256, and in/ holds no file the list leaves out;
+#    - P2 the archive given (--tar, logged as <tar>) carries cft-fp256 9e8ff270's SHA-256, 7814576d...c1c4bb;
+#    - P3 it is extracted (Python's tarfile, the 'data' filter) into <root>/scratch/fp256, a new folder, and
+#      python/cftc/__main__.py is there;
+#    - READ, not a check: whether this host's Python imports mpmath (cftc builds some routines through it; the gravity
+#      parts' routines are div and sqrt, DEBRIS-O's rows);
+#    - P4 the host check: DEBRIS-O's gravity part at degree 8 compiled here by tests/p_compile.py (one process, cap 600
+#      CPU-s at --cycles-hz, its row in <root>/out/check.tsv, its image in <root>/scratch/check-images) at DEBRIS-O's
+#      format, target and steps (in/check.json): its image's, bank's and manifest's SHA-256 equal DEBRIS-O's row's, so
+#      this host's Python and the archive's cftc write the desktop's bytes;
+#    - C-P4 (control) the same comparison against DEBRIS-O's image SHA-256 with its last hex digit changed must fail.
+PASS P1 in/EXPECTED.sha256: 9 files listed, 0 differ or are missing ([]), 0 unlisted ([])
+PASS P2 the archive <tar>: SHA-256 7814576d5d4d23fa4c1797553a32cd19b4e1d4c8f2d67fb7faecc9cfecb1c4bb
+PASS P3 extracted into <root>/scratch/fp256: python/cftc/__main__.py present
+READ: this host's Python 3.12.4 imports mpmath: False
+host check compile: exit 0; part-grav-d8-fp256: compiled; image 6f7314baa2e789a4d5b3a7b03baaa99ace19aa9454b75bd4526e6f598ad96b2f; bank 8731914f3c4678715bfe48bbc6935bcc729cabcec839aa356ab13e05ce2ba5aa; 2477 instructions, bank 39 
+PASS P4 part-grav-d8-fp256 here: image 6f7314baa2e789a4d5b3a7b03baaa99ace19aa9454b75bd4526e6f598ad96b2f, bank 8731914f3c4678715bfe48bbc6935bcc729cabcec839aa356ab13e05ce2ba5aa, manifest 0f7a048b0a2eadba30d41eae46471479340e918a763fe0ee784453e0c1005fd0; DEBRIS-O's 6f7314baa2e789a4d5b3a7b03baaa99ace19aa9454b75bd4526e6f598ad96b2f, 8731914f3c4678715bfe48bbc6935bcc729cabcec839aa356ab13e05ce2ba5aa, 0f7a048b0a2eadba30d41eae46471479340e918a763fe0ee784453e0c1005fd0
+PASS C-P4 (control) against DEBRIS-O's image SHA-256 with its last hex digit changed: unequal, as it must be
+# 5 checks, 0 failed; ended 2026-12-09 04:57:59 -0700 local

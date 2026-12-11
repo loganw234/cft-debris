@@ -1,0 +1,25 @@
+# cycles_calib.001.log, written by p_z.py (SHA-256 153fd244c07cc02b097bf924bfe9204a90fc22baca3dd9ea99625cefbfc59374)
+# started 2026-12-09 04:57:21 -0700 local (2026-12-09 11:57:21 UTC)
+# python 3.12.4 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   cycles-calib (the lead's order, 2026-12-09): the rate that turns QueryProcessCycleTime's cycles into CPU-s on
+#   this machine, for p_compile.py's cap and record (--cycles-hz); fixed before the data.
+#    - One thread busy (a Python loop reading time.perf_counter) for --secs of wall time, at the priority class the
+#      process was started with (normal on aibox, as the lead starts it; below-normal in the desktop's test, by the
+#      desktop's rule), read by the process itself and logged.
+#    - Figures, each MEASURED over the loop: the thread's cycles (QueryThreadCycleTime) and the process's
+#      (QueryProcessCycleTime); wall seconds (perf_counter); GetThreadTimes' and GetProcessTimes' seconds (user +
+#      kernel). Reported: cycles per wall second, thread and process (the proposed --cycles-hz: it is the rate only if
+#      the machine was otherwise idle, so that the thread ran the whole loop), and cycles per GetProcessTimes second.
+#    - K1 the loop ran at least --secs of wall time;
+#    - K2 the thread's cycles per wall second lie between 0.5e9 and 10e9 (a sanity band, not a figure);
+#    - C-K1 (control) the same thread asleep for 1 s (time.sleep) counts under 5 % of the busy loop's cycles per wall
+#      second: the counter counts the thread's own cycles, not wall time.
+priority class 0x20 (NORMAL); --secs 20.0
+FIG the busy loop (MEASURED): 20.000 s of wall time, 158882368 turns; thread 73858110466 cycles, process 73858125619 cycles; GetThreadTimes 19.969 s, GetProcessTimes 19.969 s
+FIG cycles per wall second: thread 3.69291e+09, process 3.69291e+09; cycles per GetProcessTimes second 3.69869e+09; GetProcessTimes over wall 0.9984
+PASS K1 the loop ran 20.000 s of wall time, at least --secs 20.0
+PASS K2 the thread's cycles per wall second, 3.69291e+09, lie between 0.5e9 and 10e9
+PASS C-K1 (control) asleep 1.000 s: 805112 cycles per wall second, under 5 % of the busy loop's 3.69291e+09 (0.0218 %)
+PROPOSED --cycles-hz 3.693e+09 (the thread's cycles per wall second; valid only on an otherwise idle machine)
+# 3 checks, 0 failed; ended 2026-12-09 04:57:42 -0700 local

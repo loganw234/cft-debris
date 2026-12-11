@@ -1,0 +1,50 @@
+# stage.001.log, written by p_o.py (SHA-256 a522390b25f9ab1c4f7532706430100979e1940e8d6ce6427c328e40d3544d2c)
+# with o_harness.py (SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with p_compile.py (SHA-256 338ac06c6f6a593a801277146e59642eebcb27330e58c62e38e143b918a66ca4)
+# with i_analyze.py (SHA-256 71e72f51de5bce70dc0cd8d2bfb21370614b2018721bde9f4a33e67a34995df1)
+# started 2026-12-08 22:31:15 -0700 local (2026-12-09 05:31:15 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   stage (DEBRIS-P, for Z): the box's run folder in/ (written once: refused if it exists), every file listed in
+#   in/EXPECTED.sha256: tests/ (p_o.py, o_harness.py, i_lib.py, o_vals.py, o_gen.py, o_compile.py, p_compile.py,
+#   i_analyze.py, build_o.sh, i_run.c, o_m1i.c), src/
+#   (the 18 files, checked against src_1646c96.sha256 first), the archive 9e8ff270 (checked against lead.md's SHA-256),
+#   dl/ (EIGEN6-C4.gfc, lnxp1900p2053.421, header.421), frame_h0.bin, DEBRIS-H's seed and test seed, img/ (the images the
+#   desktop compiled and O2 held), o2/ (each O2 case's runs and INIT files and the desktop's segment SHA-256), o4/ (the
+#   sample's 8 batches, Z's 24 hour runs at each format, the M1 runs: O4's and the controls'; no O7: Z is the full
+#   model), o6/ (the
+#   plan: each configuration's runs, workers' INIT files or steps, fixed here from the desktop's functional rates).
+#   ESTIMATEs of the box's wall time, from the desktop's functional rates (calib) times 1.5 to 2.5 (the box's thread
+#   BELIEVED slower, as DEBRIS-I's plan took it), are logged for O4's full run and O6's window.
+programs.json SHA-256 7e56f71213c3536d4da308bf74323103b8e6871e3220d3bc94e4a76dc6c2d646: route P (Z alone; S and F are DEBRIS-O's, studies/debris-o/programs.json), programs ['Z']
+tests/p_o.py SHA-256 a522390b25f9ab1c4f7532706430100979e1940e8d6ce6427c328e40d3544d2c
+tests/o_harness.py SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059
+tests/i_lib.py SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87
+tests/o_vals.py SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf
+tests/o_gen.py SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a
+tests/o_compile.py SHA-256 310322c6175dcc0f2afc68566ceeea5358b07001ecc671fd025438529f1d58de
+tests/p_compile.py SHA-256 338ac06c6f6a593a801277146e59642eebcb27330e58c62e38e143b918a66ca4
+tests/i_analyze.py SHA-256 71e72f51de5bce70dc0cd8d2bfb21370614b2018721bde9f4a33e67a34995df1
+tests/build_o.sh SHA-256 6ed0683745b32021ecfefd23005f190a7666a7aec5f50c5ab4ecafb7b425aeb2
+tests/i_run.c SHA-256 0c538be1d814cb6cbc0fb1a4aea2b924fb7859e24188a4711ada6c40c981b40e
+tests/o_m1i.c SHA-256 44489f7f65585cd4ccac0f41977ad3c9a244950a761a3a59ec21f84786581052
+O2 cases staged: 3 (o2-z-d20-LF-fp128-sw4096, o2-z-d20-LF-fp256-sw4096, o2-z-d20-LF-fp64-sw4096)
+I3 sample: seed seed1.txt sha256 a67c3b09293a0a1c5a2a16a72c23744d472be31372503ae345f50f633af840b0, 2688 objects; set aside: 0 duplicates of a lower index, and index 1595 (E0003: M1 (DEBRIS-H's A256) decayed it at step 1396, 5.8 h after T_s; a lane that re-enters leaves the model's domain, and I3's tolerance bounds rounding and the frame, not a re-entry)
+I3 sample: eligible by band [16, 323, 1806, 542]; drawn [16, 16, 16, 16] (random.Random(20261123))
+image z-d20-LF-fp64-sw4096: reused (manifest names source b2d061b291f1abc6700a313ce51352904590546bd21169bc6e3447d562b2b0f8); image af96733f0672fe5ef36ae88c24441e2622a9001f0260e569d7bf767cc1c07445
+O4 Z fp64: image z-d20-LF-fp64-sw4096, 24 runs of 6 segments, runs file SHA-256 e1d93f389f518b1658b7f74229dcfc989b1a5a0c5ee2489f94d6f68ea015fcfc
+image z-d20-LF-fp128-sw4096: reused (manifest names source b2d061b291f1abc6700a313ce51352904590546bd21169bc6e3447d562b2b0f8); image 4a9f15c69472f594827e1af57a39e0c993c65a7b874fd076afdf1a44fb9f97a3
+O4 Z fp128: image z-d20-LF-fp128-sw4096, 24 runs of 6 segments, runs file SHA-256 ead415a6f7054dba371b66b54f7384d6542fed716e713dbbaedb079405a30b68
+image z-d20-LF-fp256-sw4096: reused (manifest names source b2d061b291f1abc6700a313ce51352904590546bd21169bc6e3447d562b2b0f8); image ac6404100cb0d2a7c85246ffe1a1fb93ea1c073cdc8097365c015744979bbd07
+O4 Z fp256: image z-d20-LF-fp256-sw4096, 24 runs of 6 segments, runs file SHA-256 4bcf99525293d89346be26845f57a85e0faa69b73ddb6bb13f3af564bcf1b397
+O4 M1 runs (each over the 8 batches): Z-cft256 cft256 --model prog --nmax 20 --srp 1 (serves Z-cft256); Z-cft128 cft128 --model prog --nmax 20 --srp 1 (serves Z-cft128); Z-cft64 cft64 --model prog --nmax 20 --srp 1 (serves Z-cft64); Z-native64 native64 --model prog --nmax 20 --srp 1 --cr (serves Z-native64); Z-CO4 cft256 --model prog --nmax 20 --srp 0 (serves Z-CO4); Z-CO5 cft256 --model prog --nmax 19 --srp 1 (serves Z-CO5); CO5b cft256 --model prog --nmax 7 --srp 1 (serves CO5b)
+O4 sample in the ledger (debris-p/o4_sample.tsv), SHA-256 a2e2dd161b8157bac184122a9ff17279ac7a0f3da0d7a47b9957991ae29093e0; 64 objects, 8 batches of 8
+O6's box/desktop speed factors (box rate / desktop rate): I5 m1-cft128 0.860; I5 m1-cft256 0.872; I5 m1-cft64 0.813; I5 m1-native64 1.045; I5 prog-fp128 0.930; I5 prog-fp256 0.904; I5 prog-fp64 0.853; m1-full-cft256 (G4 W=1 against today's calib) 0.725; the largest 1.045, so each run aims at 73.1 s at the desktop's rate
+O6 plan: prog-Z-fp128 1 x 4 segments; prog-Z-fp256 1 x 3 segments; prog-Z-fp64 1 x 5 segments; m1-Z-native64 steps 155838; m1-Z-cft64 steps 133; m1-Z-cft128 steps 76; m1-Z-cft256 steps 32; m1-full-cft256 steps 32
+ESTIMATE O6's window on the box: 59 min of runs at each configuration's own speed factor, 49 min if the box runs 1.045 times the desktop's rate for every configuration (W=1 runs 714 and 593 s in all; W=18 and W=36 at I5's 1.285 and 2.665 times W=1), before set-up and any run repeated for foreign load; 41 min at the desktop's functional rates with W=36 counted twice (I5's form)
+ESTIMATE O4's full run: 80 runs on 18 workers (longest-first packing); at the desktop's functional rates 1215 CPU-min in all and 68 min of wall time; on the box's records (M1 at cft256 at G4's W=18 rate of the full model, 232 object-s/s a worker; the rest at I5's speed factors and W=18 slowing) 2068 CPU-min and 116 min of wall time; the longest single run 50 min on the box
+staged 190 files, 327985935 bytes; EXPECTED.sha256 SHA-256 cb5e6a700f09c1a56a829a83fa389954d648b514d0ec078cc7982468b5b1ba17
+# 0 checks, 0 failed; ended 2026-12-08 22:31:32 -0700 local

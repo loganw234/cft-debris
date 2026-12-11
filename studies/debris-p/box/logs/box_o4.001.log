@@ -1,0 +1,131 @@
+# box_o4.001.log, written by p_o.py (SHA-256 a522390b25f9ab1c4f7532706430100979e1940e8d6ce6427c328e40d3544d2c)
+# with o_harness.py (SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with p_compile.py (SHA-256 338ac06c6f6a593a801277146e59642eebcb27330e58c62e38e143b918a66ca4)
+# started 2026-12-09 04:51:53 -0700 local (2026-12-09 11:51:53 UTC)
+# python 3.12.3 on linux
+# CRITERIA (fixed before the data, asserted in code):
+#   box-o4 (DEBRIS-P, for Z): O4's full run (a day of I3's 64 objects) and the controls' M1 runs (no O7: Z is the full model); the criteria are evaluated on
+#   the desktop in phase 2, after every mark is replayed there. This mode runs and records:
+#    Z (in/o4/plan.json) at each format its image compiled (binary64, binary128,
+#       binary256), the 64 objects in 8 batches of 8 lanes, 24 one-hour runs of 6 segments from DEBRIS-H's T_s; every
+#       boundary state and lane byte (out/o4/prog-*.seg.bin), every mark with its boundary state (out/o4/prog-*.marks.bin);
+#    M1 at Z's forces, M1's full model (o_m1i --model prog --nmax 20 --srp 1) at native64 --cr, cft64, cft128 and cft256, 5,760
+#       steps, every 40;
+#    the controls' M1 runs at cft256: C-O4 (--srp 0) and C-O5 (--nmax 19), and C-O5b (--nmax 7); identical runs are made once;
+#    O7's runs, for each program short of the full model: M1's full model (--model full) at native64 --cr and cft64;
+#    each run at nice 19, at most W at once; asserted here: every run exits 0, every output's SHA-256 is logged, and the
+#    marks are counted by program, format and batch.
+PASS B0 the 190 staged files carry the SHA-256 of in/EXPECTED.sha256 (0 differ or are missing)
+80 runs in 10903 s of wall time, at most 18 at once, nice 19
+PASS every run exits 0 (80 runs)
+output m1-Z-cft256-b0.txt SHA-256 163cac3da6b4bcd09046e6658ddda7ea4147cbf95f0806b679480ede88cf2c78
+output m1-Z-cft256-b1.txt SHA-256 24dce2482621885735a0ceef47e00552585f0a2bb18056fd5598050fe9a9d957
+output m1-Z-cft256-b2.txt SHA-256 9942fb95fe4548f0ce9cc820dbf8e108d099960a306e871508e4382ab3f7d42f
+output m1-Z-cft256-b3.txt SHA-256 4a524eb73a2dc252a542d5342cd3ecf5590c058a4547c23748ad113c2188c3b9
+output m1-Z-cft256-b4.txt SHA-256 22bf600acd40165129588f3a5ff5296b317ff06b119f6a3b5deaf2bd3ec38a57
+output m1-Z-cft256-b5.txt SHA-256 926d6030650099ef4b7ea7eacb204cb2fb084f1803988a401ba45686a4207705
+output m1-Z-cft256-b6.txt SHA-256 a883ecb81edc86936eae172aac048edb316fbf936af88a640afc2459538aeaba
+output m1-Z-cft256-b7.txt SHA-256 50ce58b36eadf3502838d4888426242733802c60240434840940f90a9797802b
+output prog-Z-fp256-b0.seg.bin SHA-256 403d76bcc4bf2a4fd58982a6e951e23afa3d7e0083a90f41cff265d81610dda0, 260352 bytes
+output prog-Z-fp256-b0.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output prog-Z-fp256-b1.seg.bin SHA-256 5d81df7284164421e967b3257f92bb10943915420d7f182a9be4723b9bf25f1f, 260352 bytes
+output prog-Z-fp256-b1.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output prog-Z-fp256-b2.seg.bin SHA-256 9fdd9b571c7afdd3d25513388b1ad189848b5a1d3a18dd8e84523b6254204fba, 260352 bytes
+output prog-Z-fp256-b2.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output prog-Z-fp256-b3.seg.bin SHA-256 1786adb15ea8573a22b897bbe8483b45518d81f4cb7471610819bfc6a0f65742, 260352 bytes
+output prog-Z-fp256-b3.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output prog-Z-fp256-b4.seg.bin SHA-256 926f7d1a9f9274fe52d70631b9c186f48da3c1447943f217ef6011eb630e4580, 260352 bytes
+output prog-Z-fp256-b4.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output prog-Z-fp256-b5.seg.bin SHA-256 d4ed9ae7e8395f3dcea0fb57bfbd6f43924254a370f12da277ffc9819d55959c, 260352 bytes
+output prog-Z-fp256-b5.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output prog-Z-fp256-b6.seg.bin SHA-256 2776755e9b3e792bfe08b3ed4bbf1316fc415a48b6815db48673f7ad896a416a, 260352 bytes
+output prog-Z-fp256-b6.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output prog-Z-fp256-b7.seg.bin SHA-256 e13f3126d7058f55d5b3fac0e46396ae9d894dd45cbc6ac800297dde4daaa97f, 260352 bytes
+output prog-Z-fp256-b7.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output m1-Z-cft128-b0.txt SHA-256 36b5eb4c89fefa668347ed6736a6d8deb5ae9043097d6432d1269002bcc4b743
+output m1-Z-cft64-b0.txt SHA-256 f684b913c9b28f90aea43cbd1d6c85f39c5022b798967ac10773ccafc0d70d59
+output m1-Z-native64-b0.txt SHA-256 4b89664b6c659d7f5200c08f871a4b5c9f7758d7a1524c9da6727e8cd30a0391
+output m1-Z-CO4-b0.txt SHA-256 c62cd389f647b39845deb9554deb54a8b9295c3dbfc9df63cf68363b0fabbb7c
+output m1-Z-CO5-b0.txt SHA-256 4b35b2b663f609060858897f7980d857c12565e54192bac31ba82df244be9dab
+output m1-CO5b-b0.txt SHA-256 f7979fe80f17dde4b7a79073d5404237a29e8c3a17380b3b831b82e0c380a7f1
+output prog-Z-fp128-b0.seg.bin SHA-256 790de21391b0f0f463c0294206f267f9b65f7146ca1cac030744dd8750e20f7b, 131328 bytes
+output prog-Z-fp128-b0.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output prog-Z-fp64-b0.seg.bin SHA-256 67fb78460a2bf57b513174bd9b0620efc975ad960553d0f57550f2fd6d662ef6, 66816 bytes
+output prog-Z-fp64-b0.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output m1-Z-cft128-b1.txt SHA-256 a05407f22fa3aa78ce8a3ae69142c69af1cea7a3b848b480389ce574f8bb72c5
+output m1-Z-cft64-b1.txt SHA-256 8d88792806fde69045743a0dba0b93b1795337df2374a8c4dd9905c9adcc8bbe
+output m1-Z-native64-b1.txt SHA-256 9dc20ca4ca8cfaf0d63582f2dca6f35271c4a99a6a198c3f7288d0cf04320511
+output m1-Z-CO4-b1.txt SHA-256 c2fb8132d7967bd7730fb021121ff782a6120cfa04b283cbcf534fc3d0f23c8f
+output m1-Z-CO5-b1.txt SHA-256 8d663eb6692fd162c9f902f3497ee8a8c7b0281015b4441bba41312539273bd5
+output m1-CO5b-b1.txt SHA-256 6ab28f3a8c2e76d87e6b60b2938ba4d01f5301c31b928ad5e1758acb6e4ce7dc
+output prog-Z-fp128-b1.seg.bin SHA-256 35cdb480a4d7cb32b5c8edf8a15c15e6b1d13b080b6ce0aef64d9b85b91cd7d0, 131328 bytes
+output prog-Z-fp128-b1.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output prog-Z-fp64-b1.seg.bin SHA-256 2b75c98828b051f1b8539d1e38cde9a25684ebccc50c612b2ba380eeec5af953, 66816 bytes
+output prog-Z-fp64-b1.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output m1-Z-cft128-b2.txt SHA-256 f6fe5127abb3188bd6e1d24433b738d5f020e0929c22d715f48aa4177b3201ba
+output m1-Z-cft64-b2.txt SHA-256 07991da085d8df5d85e70fe4f3d428b6f1c73701d70fe0735035636972457933
+output m1-Z-native64-b2.txt SHA-256 f9730c13a4f91cbd56c7e6e4e23add39ca2231bd6000ca116c2258a7ff68014e
+output m1-Z-CO4-b2.txt SHA-256 86284c0c2b71ff0a48a2714b962ccdd5df4015dd3ef811d3364e41edd3deb3fd
+output m1-Z-CO5-b2.txt SHA-256 5efe31de64ac6959d1ba38618e2fa1df6b6454572bcaca41a8005340542f11d4
+output m1-CO5b-b2.txt SHA-256 15ef21c3814e8170a87506198bd10b3c1768084475207b5902a25ef5c6101c66
+output prog-Z-fp128-b2.seg.bin SHA-256 74ae3cc9d49d9633d14f1050e078baf2f0efcb4ff53af49c38254f2119721697, 131328 bytes
+output prog-Z-fp128-b2.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output prog-Z-fp64-b2.seg.bin SHA-256 fd622a2035826415d1f0d6206e3b973737cdf527929f7335697202ec2fed6704, 66816 bytes
+output prog-Z-fp64-b2.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output m1-Z-cft128-b3.txt SHA-256 62cb171c60e69203562024908fcdc37de9e27fcfd6e961138961ca30656fed7e
+output m1-Z-cft64-b3.txt SHA-256 8e328efff4a0b19bfbaf65acfa27f555e942b0014b525f9e94eb38df989ba719
+output m1-Z-native64-b3.txt SHA-256 3a5f02354cc91dc6f1989a2fc4178a1c44edcb5be4c3910c497e6e91910e3bfa
+output m1-Z-CO4-b3.txt SHA-256 b3e1382315662e5174bf54787e340722952d77a0e5fd252f30a63873aae945bb
+output m1-Z-CO5-b3.txt SHA-256 6742e825062784ed9d5e6954b0fd34a7cb4a95a4b05c0b317d3750cccefd1886
+output m1-CO5b-b3.txt SHA-256 a7ed3a5a48e1fb60550dd21af3a670fce40f35c12f44c88e5a8863b4a0786b1d
+output prog-Z-fp128-b3.seg.bin SHA-256 979e5203419cd5b607fb9d21d4bfd3efd5efa3526a931115f71c8e7006f34cf1, 131328 bytes
+output prog-Z-fp128-b3.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output prog-Z-fp64-b3.seg.bin SHA-256 19c4d5f897dd533859ed5deffe979aeed8ded42c2a985131bc8bf78f0df87371, 66816 bytes
+output prog-Z-fp64-b3.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output m1-Z-cft128-b4.txt SHA-256 0e70d8c0d3179410ff101dcbd780d7d0955d7cd76fe968a38b0437e1a76e1a22
+output m1-Z-cft64-b4.txt SHA-256 477b69a455429ae2d9e9a009fd18fdaf4055a1720e35e90187d74c6bed28c6c0
+output m1-Z-native64-b4.txt SHA-256 a34486faf981553117bbe6a3d353f3950acfefab92e64593879a1803e1e2d3f6
+output m1-Z-CO4-b4.txt SHA-256 09841d879e0eb575490dd1309b9d6bb4b72429ce42a033f8835154cf48748492
+output m1-Z-CO5-b4.txt SHA-256 ab99c3f323f3448ea932f2c9340f1fcb51e038ea04011077c3751d6bd4ee079b
+output m1-CO5b-b4.txt SHA-256 f05b1685140f42e0f19c1d0dbd9c44272f8f3773ef8b56c92dadf23bda554599
+output prog-Z-fp128-b4.seg.bin SHA-256 41dfabbc379f77aac291640ad5e942d9d3690482acdb53886139fbbc5fef8fcc, 131328 bytes
+output prog-Z-fp128-b4.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output prog-Z-fp64-b4.seg.bin SHA-256 d6fc5092a04b349d13bcac352cce60c61e76d9d2283d131bb18e942b2be1185e, 66816 bytes
+output prog-Z-fp64-b4.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output m1-Z-cft128-b5.txt SHA-256 29a374159a2a5e19587750efe0b2743a10703e8e105432eaba145caf4207def2
+output m1-Z-cft64-b5.txt SHA-256 e302dcbee0be2ac7799985ab4aab59a6592c8c61faf52bcb732262db947c1253
+output m1-Z-native64-b5.txt SHA-256 932a153a88e77860a42f39403a6846ee1288c84c610b0667c210e11747c99f84
+output m1-Z-CO4-b5.txt SHA-256 e27b9de902fe313f5b518f4a93a3c954eb30f4dc2260edc15bd8435ffa3cb617
+output m1-Z-CO5-b5.txt SHA-256 c51ab5a2979c0a495b1c45950b1d0cbbabf211c14e875c12ef9fdd708cee4a67
+output m1-CO5b-b5.txt SHA-256 1e0814f46130f9be28093fc51a5ea781f509aa5b7cf2deb164131ff1201faec0
+output prog-Z-fp128-b5.seg.bin SHA-256 d1bb777960b39e8f962e2faca43a2084c95c4f472a9b84b39586afd23b192819, 131328 bytes
+output prog-Z-fp128-b5.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output prog-Z-fp64-b5.seg.bin SHA-256 aab2ab46bf2d31844765b20eda39c7549b7881fc6076265f1d30b2640a851508, 66816 bytes
+output prog-Z-fp64-b5.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output m1-Z-cft128-b6.txt SHA-256 e7b74ba8063513c4aa06a2dbf37bbc6cb542f910c859a0bdce51c2dd111dda00
+output m1-Z-cft64-b6.txt SHA-256 835a08b57248e3ed824e655a172b6c1ab9f390c99d1dfcd7b26caf2b09d6da3d
+output m1-Z-native64-b6.txt SHA-256 bb04ca20572ccf36e19998ac270d9ef3d3050c36f9da4248d2fafe0127f93ee0
+output m1-Z-CO4-b6.txt SHA-256 d8326ab4bf6e3cb7d4996df4581393351052b6f684c879e1348587ca99caca8c
+output m1-Z-CO5-b6.txt SHA-256 c4b2edf8b8debfb42da84bee0bf727d2ff9b0b7dee1f2158cbb1060c897e0356
+output m1-CO5b-b6.txt SHA-256 93d7ad66a4030c05f9725c9713d517b5076b7d6d8656c784a9f996b7b4bdadd9
+output prog-Z-fp128-b6.seg.bin SHA-256 0b265cd55535b16fd8c62cf8559900bc61e8c27b2148c60f821c35ea9aa9cdc5, 131328 bytes
+output prog-Z-fp128-b6.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output prog-Z-fp64-b6.seg.bin SHA-256 859e6eb0a90daf95e6d2ecc41a66c9c525e636b3fd52bb346dd46d92011168ab, 66816 bytes
+output prog-Z-fp64-b6.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output m1-Z-cft128-b7.txt SHA-256 9ac99e380e038e739ff3a5be1426588568b16a90d4b655804c6fa8859dc9f690
+output m1-Z-cft64-b7.txt SHA-256 80aba95d40328c529cc01296823e4b649cb726bb5412dad34979f4c9c0814499
+output m1-Z-native64-b7.txt SHA-256 a9ef42f91bf359866fd7c77c3125308ca9c9cd1cf76a427eb01747bb30da1836
+output m1-Z-CO4-b7.txt SHA-256 f41eb9543be7173ccf11f21936e0b7be0bea2a0345f6e9285bf8f4e93fbd5e51
+output m1-Z-CO5-b7.txt SHA-256 c7f153ca04ea3e9122102fabf4cecac3cdc80e9da3f02814bdc681733ee42cd5
+output m1-CO5b-b7.txt SHA-256 cf5316f4b0a0f918a279faa9903f0a202073904380c1402d1768ab79406b7fae
+output prog-Z-fp128-b7.seg.bin SHA-256 fa737425e1a6f874a94388407b2bdc9d3334aaa6c0d30caea11078b82d7e889b, 131328 bytes
+output prog-Z-fp128-b7.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+output prog-Z-fp64-b7.seg.bin SHA-256 2892fcb2e688a9647eb823ccfe4c12f57a48490caa46ed592d114326ee8cbd2b, 66816 bytes
+output prog-Z-fp64-b7.marks.bin SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855, 0 bytes
+marks of Z at fp128: 0 lane-segments
+marks of Z at fp256: 0 lane-segments
+marks of Z at fp64: 0 lane-segments
+# 2 checks, 0 failed; ended 2026-12-09 07:53:38 -0700 local

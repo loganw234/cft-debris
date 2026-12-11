@@ -1,0 +1,35 @@
+# controls_S.002.log, written by p_harness.py (SHA-256 6bc675513b5e9d2cfa525f61a3821af4a4cf6c696370b27d7e5a2ae61a38769d)
+# with n_harness.py (SHA-256 ac97247aa59cb4211d8eaff648232b4d5131bc246b2c3c90ece38138509f138c)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with o_harness.py (SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with p_o.py (SHA-256 a522390b25f9ab1c4f7532706430100979e1940e8d6ce6427c328e40d3544d2c)
+# with p_p0.py (SHA-256 2a97ecb2b4f4c144729fd5baca961c0f9e41673d4ead51206065e4994f2cb16b)
+# started 2026-12-08 18:46:56 -0700 local (2026-12-09 01:46:56 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   controls: DEBRIS-N's C-N1 (by C-N1b's lane rule), C-N2 and C-N6 for one program (Z) at binary256 on the desktop's
+#   software executor, from the staged files, each of which must fail (the comparison reports exactly the planted
+#   difference and nothing without it), fixed before the data:
+#    C-N1: the probe: the first copy lane from 2,687 up (at most --probe-max) whose x one unit in the last place up survives
+#       every one of the hour's 6 boundaries (one-lane runs, planted and not, runs f240, the s = 1 image, --keep-every 40: at
+#       each record some state word differs); then P2-draw's lanes of an N-lane run (--draw-n, default 4,096, above the
+#       probe lane, as DEBRIS-N's 8,192 was) with chunk C
+#       (--chunk, default 1,008, G3G's kmax for Z) and the probe lane, run unplanted as the card's side (set at their lane
+#       numbers in an N-lane record), and run planted as the replay: draw_compare must report exactly the probe lane, its
+#       state, at all 6 boundaries, and no other lane;
+#    C-N2: lanes C - 1 and C swapped in a copy of the first record (step 40) of that card side: draw_compare reports
+#       exactly both lanes at that boundary, and nothing without the swap;
+#    C-N6: one state byte flipped (lane 5's x, step 20) in a copy of a 16-lane run's records (runs f40, --keep-every 1):
+#       nest_compare of an 8-lane run against it reports exactly (step 20, lane 5), and nothing without the flip.
+#    C-P1 (Z's P2-day records against F's) needs the card's records: gpu-p2day runs it where both are present.
+PASS B0 the 44 staged files carry the SHA-256 of in/EXPECTED.sha256 (0 differ or are missing; 0 unlisted)
+outputs in the scratch's work/controls_S-20261208-184656
+C-N1 probe lane 2687: exits 0 0, 6 records each; the plant survives at boundaries [40, 80, 120, 160, 200, 240]
+PASS C-N1 probe: lane 2687 (the first from 2,687 up whose plant survives all 6 boundaries, at most 8 probed)
+PASS C-N1 (control) lane 2687's x one unit in the last place up at fp256, in the replay of 21 lanes of a 4096-lane run's draw: draw_compare reports [(2687, 'state')] at steps [40, 80, 120, 160, 200, 240] of [40, 80, 120, 160, 200, 240]: exactly that lane at every boundary, as it must
+PASS C-N2 (control) lanes 15 and 16 swapped in a copy of the first record (step 40) of the card's side: draw_compare reports [(40, 15), (40, 16)] (and 0 differences without the swap): exactly both lanes at that boundary, as it must
+PASS INIT S fp256 8 lanes: ce93064eb298e926190c59399c9ca02e558c457c98da5b70c249dc001923bb34, the stage's ce93064eb298e926190c59399c9ca02e558c457c98da5b70c249dc001923bb34
+PASS INIT S fp256 16 lanes: 5f3ea48cba5e50431c9e9fecde567c51ddf2bfcb5b9a53ff736e3305c2252d7e, the stage's 5f3ea48cba5e50431c9e9fecde567c51ddf2bfcb5b9a53ff736e3305c2252d7e
+PASS C-N6 (control) one state byte flipped (lane 5's x, step 20) in a copy of the 16-lane records: nest_compare reports [(20, 5, 'state')] (and 0 differences over 40 steps without the flip): exactly that lane, as it must
+# 7 checks, 0 failed; ended 2026-12-08 18:47:48 -0700 local

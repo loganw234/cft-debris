@@ -1,0 +1,38 @@
+{
+ "bands": 28,
+ "degree": 20,
+ "dm": 7,
+ "do": 3,
+ "inputs": [
+  "x",
+  "y",
+  "z",
+  "is0",
+  "is1",
+  "is2"
+ ],
+ "kind": "part",
+ "lanes": [
+  "x",
+  "y",
+  "z",
+  "is0",
+  "is1",
+  "is2",
+  "rsun",
+  "rearth"
+ ],
+ "outputs": [
+  "sp_sa",
+  "sp_sb",
+  "sp_cch"
+ ],
+ "params": [],
+ "part": "shadow",
+ "plant": null,
+ "state": [
+  "o0",
+  "o1",
+  "o2"
+ ]
+}

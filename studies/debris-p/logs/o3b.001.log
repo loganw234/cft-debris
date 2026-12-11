@@ -1,0 +1,43 @@
+# o3b.001.log, written by p_o.py (SHA-256 a29c02894e6757079a4b1a533923b2c91e4b43b5e43ad0a87d9e8bd3f0625457)
+# with o_harness.py (SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with p_compile.py (SHA-256 01fdcec60e338909e48d097170c79a14e0da8c68910bf9a0b9ec4fa170624f80)
+# started 2026-12-09 05:11:23 -0700 local (2026-12-09 12:11:23 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   o3b: O3 (b) for Z (DEBRIS-P's plan "The design" section 2 and decision 5; DEBRIS-O's letter (b), the plan's "(a)";
+#   the lead's GO, 2026-12-09 05:2x), fixed before the data:
+#    G0 the gravity part at degree 20 (studies/debris-p/systems/part-grav-d20.cftl, generated again by DEBRIS-O's gen_system
+#       and held to SHA-256 0d708aab...) at binary256 alone, from the image compiled on aibox and merged
+#       (z-grav-d20-fp256-sw4096: image, bank and manifest held to its row in studies/debris-p/compiles.tsv, machine aibox,
+#       and to the lead's relay, image 42ee1f61...); nothing is compiled here;
+#    inputs: I2's for (b) (o_harness.i2_inputs, PRNG seed I2_SEED: 936 lanes by E1's recipe, |r| 6,600 to 8,000 km, and
+#       the test seed's 64), binary64; one segment on the executor (i_run); M1's kernel o_m1i kern grav cft256 --nmax 20;
+#    the margins first (o_harness.i2_margins, unchanged: every plant's estimated movement at least 2^20 x its tolerance);
+#    controls, before the criterion's data, on the first 100 lanes, each of which must FAIL (b)'s criterion:
+#       C5 c2_2 (C22) scaled by (1 + 2^-100); C10 every C and S taken through binary64 (and P1, PZ0 from them) at
+#       binary256 (no binary128: decision 5);
+#    criterion (b) at binary256: |program - M1| <= 2^-200 x each component's largest |M1| over the 1,000 inputs; the lane
+#       marks counted and reported.
+C10's basis: C20's relative binary64 rounding error 3.386e-17 (exact, from the .gfc's string); C20's term at 8,000 km 6.429e-03 m/s^2
+PASS margin C10b128: estimated movement 2.177e-19 against tolerance 1.229e-26 (ratio 1.77e+07)
+PASS margin C10b256: estimated movement 2.177e-19 against tolerance 9.247e-63 (ratio 2.35e+43)
+PASS margin C11: estimated movement 1.000e-03 against tolerance 1.000e-12 (ratio 1.00e+09)
+PASS margin C5: estimated movement 2.249e-35 against tolerance 9.247e-63 (ratio 2.43e+27)
+PASS margin C6: estimated movement 4.913e-30 against tolerance 5.694e-60 (ratio 8.63e+29)
+PASS margin C7: estimated movement 3.786e-37 against tolerance 1.082e-66 (ratio 3.50e+29)
+PASS margin C8: estimated movement 7.889e-24 against tolerance 9.459e-50 (ratio 8.34e+25)
+PASS margin C9: estimated movement 2.319e-40 against tolerance 3.276e-54 (ratio 7.08e+13)
+PASS G0 the gravity part at degree 20: source studies/debris-p/systems/part-grav-d20.cftl (generated again: 0d708aab31b7f3d163ee4fdc0aaac48c8f7f04a1c9996272b94b8a44f7aa9c0c; want 0d708aab31b7f3d163ee4fdc0aaac48c8f7f04a1c9996272b94b8a44f7aa9c0c); the record's rows for z-grav-d20-fp256-sw4096: 1 (machine aibox); image 42ee1f619f50a7545dcefb240781ff713e3dd49567395b6b30337c3388374a36, bank 8731914f3c4678715bfe48bbc6935bcc729cabcec839aa356ab13e05ce2ba5aa, manifest d5a3a3984638b6dbc3c66b5485a1ab222c7ecf56f0d8de1f5151e18ec4984e94, each equal to its row's and to the lead's relay
+image z-grav-d20-fp256-sw4096: reused (manifest names source 0d708aab31b7f3d163ee4fdc0aaac48c8f7f04a1c9996272b94b8a44f7aa9c0c); image 42ee1f619f50a7545dcefb240781ff713e3dd49567395b6b30337c3388374a36
+part grav fp256: 1551 lane params, 3 outputs, depth 4096, steps 40
+M1 cft256 (model central 1 nmin 2 nmax 20 sun 1 moon 1 drag 1 srp 0 nbands 28 frame 1 jd_epoch 2461329.5 t0 0x0p+0): 1000 lanes, its input file 4d73fb015f9a1028da86b3c140e8d9ad7fc3570496caa746814c951f90f9bf74, its output file edfd04172139a52579bec76412e8f42e4f68e37be7e2facfeaccf6c305fe761a; the inputs as text 277aea10a0a68cf431ded6ef9627238927069fdbc5cd74b0d279de5082aaae16
+PASS the lanes: 1000 inputs, 1000 M1 outputs (want 1,000)
+PASS C5 (control) grav d20 fp256 on 100 lanes: the criterion FAILS, as it must (largest share of the bound 8.73e+27, 300 values over)
+C10's plant: 456 lane params taken through binary64, 456 of them changed
+PASS C10-fp256 (control) grav d20 fp256 on 100 lanes: the criterion FAILS, as it must (largest share of the bound 5.5e+43, 300 values over)
+(b) grav d20: program fp256 image 42ee1f619f50a7545dcefb240781ff713e3dd49567395b6b30337c3388374a36 depth 4096, 1000 lanes, marks 0; runs 095786e9f40e014174fc7c2f434a1ec917c953684d1670d25416afc9e02414ef, init 4f609949551054131e357c8ebe3efa6253962015ae859f4a45b7643bc3e6771a, segments 715058874cf33ae83bf638c4672b7dfdd46b1e2cd80087995fbf67c3634898ab
+PASS O3 (b) grav d20 fp256: |program - M1| <= 2^-200 of each component's largest |M1|; largest share 0, values differing 0 of 3000
+# 13 checks, 0 failed; ended 2026-12-09 05:13:13 -0700 local

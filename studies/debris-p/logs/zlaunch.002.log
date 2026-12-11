@@ -1,0 +1,31 @@
+# zlaunch.001.log, written by p_z.py (SHA-256 153fd244c07cc02b097bf924bfe9204a90fc22baca3dd9ea99625cefbfc59374)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with p_compile.py (SHA-256 01fdcec60e338909e48d097170c79a14e0da8c68910bf9a0b9ec4fa170624f80)
+# started 2026-12-09 04:58:08 -0700 local (2026-12-09 11:58:08 UTC)
+# python 3.12.4 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   launch: Z's compiles (the plan's "The design" section 1 and decision 4; the lead's orders of 2026-12-08 17:45 to
+#   17:55), fixed before any starts.
+#    - Each compile is one process, tests/p_compile.py, on studies/debris-p/systems/program-d20-LF.cftl (Z) or
+#      part-grav-d20.cftl (the gravity part, binary256 only, started only when named), --target sw:4096, --steps 40, by the
+#      cftc of cft-fp256's archive at 9e8ff270 extracted in the scratch; capped at the cap below in CPU-s by cycles
+#      (QueryProcessCycleTime / --cycles-hz: 2.5e9 on the desktop, BELIEVED; on another machine the rate its
+#      cycles-calib measured, passed by the lead); each is recorded in studies/debris-p/compiles.tsv by p_compile.py with
+#      its start and end to the second, local, whatever its outcome: compiled, refused (by cftc's name), or not
+#      determined at its cap.
+#    - Each is started with creationflags BELOW_NORMAL_PRIORITY_CLASS (0x4000); its class is read back from outside
+#      after it starts, and a process not at 0x4000 is stopped by its PID at once and logged FAIL.
+#    - At most three long compiles at once; this process starts no other.
+#    - The checks below: each process started, at below-normal priority; each ended with exit 0 (compiled), 3 (refused)
+#      or 9 (not determined), and its row is in compiles.tsv. The outcome itself is not a check: it is recorded.
+#    - On another machine (--machine, 2026-12-09: aibox, for the gravity part), the row goes to --tsv and the log to
+#      --logdir, both in that machine's run folder, outside --repo (the staged in/); the rate and the machine are in each
+#      start line and in the row; tests/p_z.py merge-aibox brings the row and the log to the record on the desktop.
+#    - A rehearsal (--rehearsal, with --tsv and --logdir) prefixes its stems with "rehearsal-" and keeps its images apart.
+cap 21600 CPU-s by cycles each, at 3.693e+09 cycles a CPU-s (--cycles-hz); machine aibox; target sw:4096; 1 compiles: z-grav-d20-fp256-sw4096
+PASS started z-grav-d20-fp256-sw4096: pid 24076 at 2026-12-09 04:58:08 -0700, priority class read from outside 0x4000 (BELOW_NORMAL); cap 21600 CPU-s at 3.693e+09 cycles a CPU-s; machine aibox; source part-grav-d20.cftl sha256 0d708aab31b7f3d163ee4fdc0aaac48c8f7f04a1c9996272b94b8a44f7aa9c0c, fp256
+PASS ended z-grav-d20-fp256-sw4096: pid 24076, exit 0 (0 compiled, 3 refused, 9 not determined at the cap), at 2026-12-09 04:58:53 -0700 (seen by this process; started 2026-12-09 04:58:08 -0700), 40.7 CPU-s by cycles
+  compile z-grav-d20-fp256-sw4096 (P-Z grav (b)): source studies/debris-p/systems/part-grav-d20.cftl sha256 0d708aab31b7f3d163ee4fdc0aaac48c8f7f04a1c9996272b94b8a44f7aa9c0c, fp256 at sw:4096, cap 21600 CPU-s by cycles at 3.693e+09 cycles a CPU-s; machine aibox; pid 24076, priority BELOW_NORMAL (0x4000); started 2026-12-09 04:58:08 -0700
+  z-grav-d20-fp256-sw4096: compiled; image 42ee1f619f50a7545dcefb240781ff713e3dd49567395b6b30337c3388374a36; bank 8731914f3c4678715bfe48bbc6935bcc729cabcec839aa356ab13e05ce2ba5aa; 11945 instructions, bank 39 (0 params + 1 consts + 38 words), scratch 2027 (3 state + 1551 lane + 473 spills), depth 4096; 40.7 CPU-s by cycles, 40.7 s wall; ended 2026-12-09 04:58:49 -0700
+# 2 checks, 0 failed; ended 2026-12-09 04:58:53 -0700 local

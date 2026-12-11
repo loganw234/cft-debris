@@ -1,0 +1,32 @@
+# box_o1.001.log, written by p_o.py (SHA-256 a522390b25f9ab1c4f7532706430100979e1940e8d6ce6427c328e40d3544d2c)
+# with o_harness.py (SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with p_compile.py (SHA-256 338ac06c6f6a593a801277146e59642eebcb27330e58c62e38e143b918a66ca4)
+# started 2026-12-09 04:47:12 -0700 local (2026-12-09 11:47:12 UTC)
+# python 3.12.3 on linux
+# CRITERIA (fixed before the data, asserted in code):
+#   box-o1: O1 and R1 on the box (after box-build).
+#    P4o o_m1i on the box reproduces DEBRIS-I's I0: the test seed's objects 0..15, 240 steps, M1's full model, frame = 1,
+#       at native32, native64, native32 --cr, native64 --cr, cft32, cft64, cft128 and cft256: the SHA-256 of the 112 state
+#       lines equals DEBRIS-I's I0 value for that kind (I0_LINES, which both archives and both machines gave);
+#    C2 (control) the cft64 run with object 3's x one binary64 ulp up must FAIL P4o, in object 3 alone;
+#    R1 O2's runs repeated on the box's executor (i_run on 9e8ff270's libcft): for every staged O2 case (each program at
+#       its formats and every part system at four), the segment file's SHA-256 equals the desktop's
+#       (in/o2/EXPECTED-segs.sha256): states and lane bytes, bit for bit.
+PASS B0 the 190 staged files carry the SHA-256 of in/EXPECTED.sha256 (0 differ or are missing)
+PASS every M1 run exits 0 (9 runs)
+PASS P4o native32: 112 state lines, SHA-256 of the lines e323798725e0b97262d7585751f43a0cf379cf6ee208edf5f6ed8c6513209c45
+PASS P4o native64: 112 state lines, SHA-256 of the lines 920aa6868114b2142fc3f591a7bdf8a6a1149b526c09fb6f234cf94acccff2ed
+PASS P4o native32-cr: 112 state lines, SHA-256 of the lines e323798725e0b97262d7585751f43a0cf379cf6ee208edf5f6ed8c6513209c45
+PASS P4o native64-cr: 112 state lines, SHA-256 of the lines 920aa6868114b2142fc3f591a7bdf8a6a1149b526c09fb6f234cf94acccff2ed
+PASS P4o cft32: 112 state lines, SHA-256 of the lines e323798725e0b97262d7585751f43a0cf379cf6ee208edf5f6ed8c6513209c45
+PASS P4o cft64: 112 state lines, SHA-256 of the lines 920aa6868114b2142fc3f591a7bdf8a6a1149b526c09fb6f234cf94acccff2ed
+PASS P4o cft128: 112 state lines, SHA-256 of the lines 57b3cd71ecd7f46e070d5585aaae6287ffd6fe8108f069a01af722bcb81ee8ea
+PASS P4o cft256: 112 state lines, SHA-256 of the lines 4a102ec432f5b970ed59e04f6fedcd4e414c10249bc28549564a81dbb0149811
+PASS C2 (control) object 3's x one ulp up: P4o FAILS in object 3 alone (['3'])
+PASS R1 o2-z-d20-LF-fp128-sw4096: the box's segments c29aa178906df6faf3ceb5efb94cef3a3fb26ca16c3925c19e961fa36479dae0, the desktop's c29aa178906df6faf3ceb5efb94cef3a3fb26ca16c3925c19e961fa36479dae0
+PASS R1 o2-z-d20-LF-fp256-sw4096: the box's segments 7f0a9c3841e67924ad29d263f5ac61a1adf93f90c254bf24500a80e1daeefbb6, the desktop's 7f0a9c3841e67924ad29d263f5ac61a1adf93f90c254bf24500a80e1daeefbb6
+PASS R1 o2-z-d20-LF-fp64-sw4096: the box's segments 35aa56de8648c819a2022ec38a08231b7a0bf2e17db1325174432711556cab55, the desktop's 35aa56de8648c819a2022ec38a08231b7a0bf2e17db1325174432711556cab55
+# 14 checks, 0 failed; ended 2026-12-09 04:51:53 -0700 local

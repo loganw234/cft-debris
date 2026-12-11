@@ -1,0 +1,49 @@
+# o4_desktop.001.log, written by p_o.py (SHA-256 a522390b25f9ab1c4f7532706430100979e1940e8d6ce6427c328e40d3544d2c)
+# with o_harness.py (SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with p_compile.py (SHA-256 338ac06c6f6a593a801277146e59642eebcb27330e58c62e38e143b918a66ca4)
+# with i_analyze.py (SHA-256 71e72f51de5bce70dc0cd8d2bfb21370614b2018721bde9f4a33e67a34995df1)
+# started 2026-12-08 22:10:28 -0700 local (2026-12-09 05:10:28 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   O4 on the desktop for Z (a functional test only, no control; the full run is the box's): 8 of I3's 64 (the
+#   first 2 drawn in each band), 2 hours from DEBRIS-H's T_s (480 steps, two one-hour runs of 6 segments); Z at binary64,
+#   binary128 and binary256 where its image compiled (programs.json), against M1 set to Z's forces, M1's full model
+#   (o_m1i traj --model prog --nmax 20 --srp 1: central, degrees 2..20, the Sun, the Moon, 28-band drag, radiation pressure
+#   with the conical shadow, frame = 1) at native64 --cr, cft64, cft128 and cft256, from the seed's binary64 states and cram
+#   at T_s.
+#   Criterion (tests/i_analyze.py's, DEBRIS-I's, reused unchanged): |program at p - M1 at the matching kind| <=
+#   64 n 2^-p S + T_frame at every boundary and object, S = 7e6 m and T_frame = 1e-3 m for positions, S = 8e3 m/s and
+#   T_frame = 1e-6 m/s for velocities; binary64 / native64 --cr reported beside; t equals M1's host stage time at every
+#   boundary, exactly. Every mark is replayed by lang.run before its state is used; a criterion is evaluated only on unmarked
+#   or replayed-equal states.
+#   Measurements: the share of each tolerance used (median and largest); binary64 against binary256, position, at 1 and 2
+#   hours.
+#   Z-full (DEBRIS-P): M1's --model prog --nmax 20 --srp 1 equals --model full (tests/o_m1i.c model_of, READ): at native64
+#   --cr and cft64 the two runs' state lines are equal, line for line.
+I3 sample: seed seed1.txt sha256 a67c3b09293a0a1c5a2a16a72c23744d472be31372503ae345f50f633af840b0, 2688 objects; set aside: 0 duplicates of a lower index, and index 1595 (E0003: M1 (DEBRIS-H's A256) decayed it at step 1396, 5.8 h after T_s; a lane that re-enters leaves the model's domain, and I3's tolerance bounds rounding and the frame, not a re-entry)
+I3 sample: eligible by band [16, 323, 1806, 542]; drawn [16, 16, 16, 16] (random.Random(20261123))
+desktop objects: 8 (2 a band), seed indices [34, 154, 179, 265, 278, 295, 720, 1074]
+
+== Z: degree 20, layout LF, sw:4096 ==
+image z-d20-LF-fp64-sw4096: reused (manifest names source b2d061b291f1abc6700a313ce51352904590546bd21169bc6e3447d562b2b0f8); image af96733f0672fe5ef36ae88c24441e2622a9001f0260e569d7bf767cc1c07445
+program Z fp64: image af96733f0672fe5ef36ae88c24441e2622a9001f0260e569d7bf767cc1c07445, runs 81ba27349fa7ca17455cab369cfabe3f230d14e1d879507f9ae734c01d6cafbe, init 6c126cab93d026ddc5bcf1017bc455e43f71c8fe8b3dcb6d2ff2ef6c2dfd80cc, segments 777e73a256985b2ac75d67fc6af4bd8d5c5e8b996deaf3c800ef5c43e430c83c; marks 0
+image z-d20-LF-fp128-sw4096: reused (manifest names source b2d061b291f1abc6700a313ce51352904590546bd21169bc6e3447d562b2b0f8); image 4a9f15c69472f594827e1af57a39e0c993c65a7b874fd076afdf1a44fb9f97a3
+program Z fp128: image 4a9f15c69472f594827e1af57a39e0c993c65a7b874fd076afdf1a44fb9f97a3, runs 7ce1ebe5d76582bc4c39fd0db1a42c6d7075e47255057f86f1060136b9f88e90, init 0324bbffbf00dca8cc3bfd51c363b2288552ecdc6db90893a18a44e463ac3070, segments fe148e24a0b04be5a18ff6dd8d14603e5922e4416e25b0e47eb3d64da3d7b19a; marks 0
+image z-d20-LF-fp256-sw4096: reused (manifest names source b2d061b291f1abc6700a313ce51352904590546bd21169bc6e3447d562b2b0f8); image ac6404100cb0d2a7c85246ffe1a1fb93ea1c073cdc8097365c015744979bbd07
+program Z fp256: image ac6404100cb0d2a7c85246ffe1a1fb93ea1c073cdc8097365c015744979bbd07, runs 63310f7f6cd485bdfb029d6f09983fccbd12aca8526503d401fb2f3e12a0c5cd, init 2b9a4da8726ac432a08211bc8fce837e6a15383ca7fc16ec3d28fe90975d7c29, segments 2d5c78597c6f947941a59c011a9665ae9f689fedea77e6e1f7e3a0ab0f5f68d5; marks 0
+M1 native64 --cr --model prog --nmax 20 --srp 1: output sha256 e4444f6994a0e6a5b39c5dfbc1fcdeee25df708472d61873a903593da9210a18
+PASS Z-full M1 native64 --cr: --model prog --nmax 20 --srp 1 and --model full give the same 104 state lines
+M1 cft64 --model prog --nmax 20 --srp 1: output sha256 2ce30a7d8abaa98923ae8732ba791fbd991e5b7bb429df06b898c4775d7d7de5
+PASS Z-full M1 cft64: --model prog --nmax 20 --srp 1 and --model full give the same 104 state lines
+M1 cft128 --model prog --nmax 20 --srp 1: output sha256 00bba03f8eea954d6e30af3233edd6c05902e5e7d6d59cf8aa3196c7746c7e3a
+M1 cft256 --model prog --nmax 20 --srp 1: output sha256 0d0e82c872c3b93afb15a5ece86349fa89e04dae0b3ec9e093f5313172045048
+PASS O4 desktop Z fp64 against cft64: 576 values at 12 boundaries x 8 objects; share of the tolerance median 1.81e-06, largest 0.000125; t mismatches 0; NaN pairs 0; over 0
+(beside) O4 desktop Z fp64 against native64: 576 values at 12 boundaries x 8 objects; share of the tolerance median 1.81e-06, largest 0.000125; t mismatches 0; NaN pairs 0; over 0
+PASS O4 desktop Z fp128 against cft128: 576 values at 12 boundaries x 8 objects; share of the tolerance median 4.02e-07, largest 9.09e-06; t mismatches 0; NaN pairs 0; over 0
+PASS O4 desktop Z fp256 against cft256: 576 values at 12 boundaries x 8 objects; share of the tolerance median 4.02e-07, largest 9.09e-06; t mismatches 0; NaN pairs 0; over 0
+Z binary64 against binary256 at 1 h: position difference median 2.680e-08 m, largest 4.867e-08 m (8 objects)
+Z binary64 against binary256 at 2 h: position difference median 1.013e-07 m, largest 1.962e-07 m (8 objects)
+# 5 checks, 0 failed; ended 2026-12-08 22:17:54 -0700 local

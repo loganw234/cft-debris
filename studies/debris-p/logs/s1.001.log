@@ -1,0 +1,51 @@
+# s1.001.log, written by p_p0.py (SHA-256 2a97ecb2b4f4c144729fd5baca961c0f9e41673d4ead51206065e4994f2cb16b)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with p_compile.py (SHA-256 2660f64057e51c4b5f1d277099c6d720798ea5e94a9c960717bf7557aae11108)
+# started 2026-12-08 17:59:31 -0700 local (2026-12-09 00:59:31 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   s1: the card's s = 1 images (the lead's ruling of 2026-12-08 on DEBRIS-P's proposal), fixed before any compile:
+#    the patch (tests/p_p0.py patch_s1) asserts before it writes: the step loop is the image's first REPEAT and its count
+#        is 40; the count's bytes at the offset read from the image's format are 40, 0, 0, 0; after the patch exactly one
+#        byte differs from the parent; the parent's bank is untouched (its SHA-256 the same before and after); it writes
+#        the s = 1 image and a record beside it (<stem>.s1.json: the parent's SHA-256, the instruction, the offset,
+#        40 -> 1, the s = 1 image's SHA-256); the parent's files and manifest are never written;
+#    (1) for S at binary64, binary128 and binary256 (program-d8-L2.cftl, sw:512) and F at binary64 (program-d12-LF.cftl,
+#        sw:2048): 9e8ff270's cftc compiles DEBRIS-O's source with --steps 1 (tests/p_compile.py, one at a time,
+#        below-normal priority, capped at twice DEBRIS-O's 40-step compile CPU time for that image); DEBRIS-O's
+#        40-step image (checked first against DEBRIS-O's row), patched, equals that image byte for byte, and the --steps 1
+#        compile's bank equals the parent's bank byte for byte;
+#    (2) reported: each patch's record;
+#    C-S1 (control, on the first program): the same patch applied to the first inner REPEAT (the image's second REPEAT)
+#        instead of the step loop must give an image unequal to the --steps 1 compile, and the check must report it;
+#        equal = control FAILED.
+
+S fp64: DEBRIS-O's o0c-d8-L2-fp64-sw512 (image 8bdf98454a9b58811d7b6e82b254615b38c48b6c281b58c170e132ac403128b3); --steps 1 compile capped at 112 CPU-s
+  compile s1-o0c-d8-L2-fp64-sw512 (s1 9e8ff270): source studies/debris-o/systems/program-d8-L2.cftl sha256 c0afd70f4e401f5e7211e846d3cf9198437cd5b34e5118844727b6ccfe31f0ab, fp64 at sw:512, cap 112 CPU-s by cycles; pid 46032, priority BELOW_NORMAL (0x4000); started 2026-12-08 17:59:46 -0700
+  s1-o0c-d8-L2-fp64-sw512: compiled; image b629387a5acb989ddc4cfaf795de378cf0ae9492d165078c222f35f289eadf0a; bank 400df7145b279f97ccdd07f2d11db2a060b48ab7e11d64aad6d47ae5c5583c5c; 32258 instructions, bank 428 (292 params + 8 consts + 128 words), scratch 478 (7 state + 288 lane + 183 spills), depth 512; 59.2 CPU-s by cycles, 150.5 s wall; ended 2026-12-08 18:02:17 -0700
+  compile s1-o0c-d8-L2-fp64-sw512: exit 0 (0 compiled, 3 refused, 9 not determined), 169 s wall
+(2) S fp64: the patch's record s1p-o0c-d8-L2-fp64-sw512.s1.json: parent 8bdf98454a9b58811d7b6e82b254615b38c48b6c281b58c170e132ac403128b3, instruction 0, offset 36, 40 -> 1, s = 1 image b629387a5acb989ddc4cfaf795de378cf0ae9492d165078c222f35f289eadf0a, 1 byte differing, the parent's bank 400df7145b279f97ccdd07f2d11db2a060b48ab7e11d64aad6d47ae5c5583c5c untouched
+PASS (1) S fp64: the patched 40-step image (step loop at instruction 0, count's offset 36) equals the --steps 1 compile byte for byte (sha256 b629387a5acb989ddc4cfaf795de378cf0ae9492d165078c222f35f289eadf0a); its bank equals the parent's: True; the 40-step and --steps 1 images differ in 1 byte(s)
+PASS C-S1 (control) S fp64: the same patch on the first inner REPEAT (instruction 12422, count 16 -> 1, offset 99412) gives d153156b948f19cc0994e2ebf6837964d2ad78eee12a865dc4d91299e5ed2cf6, unequal to the --steps 1 compile: the check FAILS it
+
+S fp128: DEBRIS-O's o0c-d8-L2-fp128-sw512 (image 324f6d7f785eb868f7289ff5b2fa3a3cc5c34571af814decded691666d97e0ea); --steps 1 compile capped at 171 CPU-s
+  compile s1-o0c-d8-L2-fp128-sw512 (s1 9e8ff270): source studies/debris-o/systems/program-d8-L2.cftl sha256 c0afd70f4e401f5e7211e846d3cf9198437cd5b34e5118844727b6ccfe31f0ab, fp128 at sw:512, cap 171 CPU-s by cycles; pid 39480, priority BELOW_NORMAL (0x4000); started 2026-12-08 18:02:23 -0700
+  s1-o0c-d8-L2-fp128-sw512: compiled; image 9516ae44778b06d37a56907a63db78455e891a279384accc4a0dae08846eee8c; bank 3e7c3c5a366384fc2c5253090dda68e909a17c457a1ebd5a130b3cb39603d3f3; 31126 instructions, bank 446 (292 params + 8 consts + 146 words), scratch 478 (7 state + 288 lane + 183 spills), depth 512; 87.8 CPU-s by cycles, 256.7 s wall; ended 2026-12-08 18:06:40 -0700
+  compile s1-o0c-d8-L2-fp128-sw512: exit 0 (0 compiled, 3 refused, 9 not determined), 263 s wall
+(2) S fp128: the patch's record s1p-o0c-d8-L2-fp128-sw512.s1.json: parent 324f6d7f785eb868f7289ff5b2fa3a3cc5c34571af814decded691666d97e0ea, instruction 0, offset 36, 40 -> 1, s = 1 image 9516ae44778b06d37a56907a63db78455e891a279384accc4a0dae08846eee8c, 1 byte differing, the parent's bank 3e7c3c5a366384fc2c5253090dda68e909a17c457a1ebd5a130b3cb39603d3f3 untouched
+PASS (1) S fp128: the patched 40-step image (step loop at instruction 0, count's offset 36) equals the --steps 1 compile byte for byte (sha256 9516ae44778b06d37a56907a63db78455e891a279384accc4a0dae08846eee8c); its bank equals the parent's: True; the 40-step and --steps 1 images differ in 1 byte(s)
+
+S fp256: DEBRIS-O's o0c-d8-L2-fp256-sw512 (image 98576670c1f7a05c8796480a2c95fe6b722c6475a87d4985007688b39edf8178); --steps 1 compile capped at 174 CPU-s
+  compile s1-o0c-d8-L2-fp256-sw512 (s1 9e8ff270): source studies/debris-o/systems/program-d8-L2.cftl sha256 c0afd70f4e401f5e7211e846d3cf9198437cd5b34e5118844727b6ccfe31f0ab, fp256 at sw:512, cap 174 CPU-s by cycles; pid 10480, priority BELOW_NORMAL (0x4000); started 2026-12-08 18:06:44 -0700
+  s1-o0c-d8-L2-fp256-sw512: compiled; image 8fbf559f1e30d5abf497b4738e61c6489286000a54342d9df3df987cf3304550; bank a84e905c1faab122f4115d4ad73ca5ed85ec63f97fe48053ca702de6bf381721; 31808 instructions, bank 474 (292 params + 8 consts + 174 words), scratch 478 (7 state + 288 lane + 183 spills), depth 512; 84.8 CPU-s by cycles, 140.0 s wall; ended 2026-12-08 18:09:04 -0700
+  compile s1-o0c-d8-L2-fp256-sw512: exit 0 (0 compiled, 3 refused, 9 not determined), 141 s wall
+(2) S fp256: the patch's record s1p-o0c-d8-L2-fp256-sw512.s1.json: parent 98576670c1f7a05c8796480a2c95fe6b722c6475a87d4985007688b39edf8178, instruction 0, offset 36, 40 -> 1, s = 1 image 8fbf559f1e30d5abf497b4738e61c6489286000a54342d9df3df987cf3304550, 1 byte differing, the parent's bank a84e905c1faab122f4115d4ad73ca5ed85ec63f97fe48053ca702de6bf381721 untouched
+PASS (1) S fp256: the patched 40-step image (step loop at instruction 0, count's offset 36) equals the --steps 1 compile byte for byte (sha256 8fbf559f1e30d5abf497b4738e61c6489286000a54342d9df3df987cf3304550); its bank equals the parent's: True; the 40-step and --steps 1 images differ in 1 byte(s)
+
+F fp64: DEBRIS-O's o0b-d12-LF-fp64-sw2048 (image c5a35f4524a793474778affcfeb06aa2974eabfcd901fa8aa424cf2c21095b15); --steps 1 compile capped at 1759 CPU-s
+  compile s1-o0b-d12-LF-fp64-sw2048 (s1 9e8ff270): source studies/debris-o/systems/program-d12-LF.cftl sha256 c3694ed55782da4dadedeb36e7dcd092af5647bba65e57bfcd8d3969d19cdb1c, fp64 at sw:2048, cap 1759 CPU-s by cycles; pid 10420, priority BELOW_NORMAL (0x4000); started 2026-12-08 18:09:05 -0700
+  s1-o0b-d12-LF-fp64-sw2048: compiled; image 89934ff7de1825e2f3f5bd029af9817d1d5161af344fc514e08cda4b9767735a; bank fb1fb372e191743f36e53dad213fa0d924db83322d4a93cf03859977ffd79236; 32255 instructions, bank 239 (94 params + 8 consts + 137 words), scratch 1075 (7 state + 796 lane + 272 spills), depth 2048; 727.6 CPU-s by cycles, 933.9 s wall; ended 2026-12-08 18:24:39 -0700
+  compile s1-o0b-d12-LF-fp64-sw2048: exit 0 (0 compiled, 3 refused, 9 not determined), 934 s wall
+(2) F fp64: the patch's record s1p-o0b-d12-LF-fp64-sw2048.s1.json: parent c5a35f4524a793474778affcfeb06aa2974eabfcd901fa8aa424cf2c21095b15, instruction 7, offset 92, 40 -> 1, s = 1 image 89934ff7de1825e2f3f5bd029af9817d1d5161af344fc514e08cda4b9767735a, 1 byte differing, the parent's bank fb1fb372e191743f36e53dad213fa0d924db83322d4a93cf03859977ffd79236 untouched
+PASS (1) F fp64: the patched 40-step image (step loop at instruction 7, count's offset 92) equals the --steps 1 compile byte for byte (sha256 89934ff7de1825e2f3f5bd029af9817d1d5161af344fc514e08cda4b9767735a); its bank equals the parent's: True; the 40-step and --steps 1 images differ in 1 byte(s)
+# 5 checks, 0 failed; ended 2026-12-08 18:24:39 -0700 local

@@ -1,0 +1,68 @@
+{
+ "programs": {
+  "Z": {
+   "bank_sha256": {
+    "fp128": "e5bafbfc6af715e29f6f200935b746a632cd8c0df87885c24261af99f087c4a2",
+    "fp256": "8fdbd6a8a54673a6e74915d6d606afbc04234947a763f219089a8c50f456e350",
+    "fp64": "67366535b7c7ad61856f638ec235bd2b7ee6f8d76cf9c37a9d9e590ed631893f"
+   },
+   "cftp_sha256": {
+    "fp128": "4a9f15c69472f594827e1af57a39e0c993c65a7b874fd076afdf1a44fb9f97a3",
+    "fp256": "ac6404100cb0d2a7c85246ffe1a1fb93ea1c073cdc8097365c015744979bbd07",
+    "fp64": "af96733f0672fe5ef36ae88c24441e2622a9001f0260e569d7bf767cc1c07445"
+   },
+   "compile_cpu_s": {
+    "fp128": "8499.2",
+    "fp256": "8525.0",
+    "fp64": "8488.1"
+   },
+   "compile_times": {
+    "fp128": [
+     "2026-12-08 19:30:08 -0700",
+     "2026-12-08 22:01:31 -0700"
+    ],
+    "fp256": [
+     "2026-12-08 19:30:09 -0700",
+     "2026-12-08 22:01:58 -0700"
+    ],
+    "fp64": [
+     "2026-12-08 19:30:08 -0700",
+     "2026-12-08 22:01:21 -0700"
+    ]
+   },
+   "degree": 20,
+   "depth": 4096,
+   "images": {
+    "fp128": "z-d20-LF-fp128-sw4096",
+    "fp256": "z-d20-LF-fp256-sw4096",
+    "fp64": "z-d20-LF-fp64-sw4096"
+   },
+   "instructions": {
+    "fp128": "58509",
+    "fp256": "58814",
+    "fp64": "58289"
+   },
+   "layout": "LF",
+   "manifest_sha256": {
+    "fp128": "11c7f7c14f5b90ca1a88558c6eecd5a9e4964fb055892aca04557e0d529b5b47",
+    "fp256": "b94bbe0c7484cbe09626ef7dd0731157f43fe5317da69258140268508a1d3f06",
+    "fp64": "b838dd33158932a187f97258cb8816f9cdca81c90a94286f2226606adec33041"
+   },
+   "scratch_slots": {
+    "fp128": "2313",
+    "fp256": "2313",
+    "fp64": "2313"
+   },
+   "source": "studies/debris-p/systems/program-d20-LF.cftl",
+   "source_sha256": "b2d061b291f1abc6700a313ce51352904590546bd21169bc6e3447d562b2b0f8",
+   "spill_slots": {
+    "fp128": "554",
+    "fp256": "554",
+    "fp64": "554"
+   },
+   "target": "sw:4096"
+  }
+ },
+ "route": "P (Z alone; S and F are DEBRIS-O's, studies/debris-o/programs.json)",
+ "written": "2026-12-08 22:10:05 -0700"
+}

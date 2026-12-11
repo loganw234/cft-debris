@@ -1,0 +1,29 @@
+# programs.001.log, written by p_o.py (SHA-256 a522390b25f9ab1c4f7532706430100979e1940e8d6ce6427c328e40d3544d2c)
+# with o_harness.py (SHA-256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059)
+# with o_vals.py (SHA-256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf)
+# with o_gen.py (SHA-256 cf0bda8e42a1fbb02bd99203820d674b42de025d197df74f25bed804d8d45a6a)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# with p_compile.py (SHA-256 338ac06c6f6a593a801277146e59642eebcb27330e58c62e38e143b918a66ca4)
+# started 2026-12-08 22:10:05 -0700 local (2026-12-09 05:10:05 UTC)
+# python 3.12.15 on win32
+# CRITERIA (fixed before the data, asserted in code):
+#   programs: studies/debris-p/programs.json, Z's entry, from Z's rows in studies/debris-p/compiles.tsv (tests/p_z.py
+#   launch), fixed before the record is read:
+#    (1) for each format, Z's LAST row (stem z-d20-LF-<fmt>-sw4096, probe P-Z) is taken; if its result is "compiled": its
+#        source is studies/debris-p/systems/program-d20-LF.cftl with (a)'s SHA-256 (b2d061b2...b0f8); its image, bank and
+#        manifest in the scratch carry the row's SHA-256s; the manifest's format is the row's, its target sw:4096 at
+#        scratch depth 4,096, its source's SHA-256 (a)'s, and its scratch layout's lane params 1,752; and the row's
+#        scratch slots are at most 4,096;
+#    (2) a format whose last row is refused or not determined is left out, and the row is logged as it stands (a compile
+#        not determined is never written as refused);
+#    (3) programs.json is written when it is new, or when every format it already holds is unchanged (formats only added);
+#        otherwise refused.
+PASS (1) Z's source studies/debris-p/systems/program-d20-LF.cftl has (a)'s SHA-256 b2d061b291f1abc6700a313ce51352904590546bd21169bc6e3447d562b2b0f8
+fp128: last row of 1: 2026-12-08 19:30:08 -0700 to 2026-12-08 22:01:31 -0700, result compiled, CPU 8499.2 s (cycles), cap 21600
+PASS (1) Z fp128: image 4a9f15c69472f594827e1af57a39e0c993c65a7b874fd076afdf1a44fb9f97a3, bank e5bafbfc6af715e29f6f200935b746a632cd8c0df87885c24261af99f087c4a2, manifest 11c7f7c14f5b90ca1a88558c6eecd5a9e4964fb055892aca04557e0d529b5b47; format fp128, target sw:4096 depth 4096; lane params 1752; scratch slots 2313 (spills 554), instructions 58509
+fp256: last row of 1: 2026-12-08 19:30:09 -0700 to 2026-12-08 22:01:58 -0700, result compiled, CPU 8525.0 s (cycles), cap 21600
+PASS (1) Z fp256: image ac6404100cb0d2a7c85246ffe1a1fb93ea1c073cdc8097365c015744979bbd07, bank 8fdbd6a8a54673a6e74915d6d606afbc04234947a763f219089a8c50f456e350, manifest b94bbe0c7484cbe09626ef7dd0731157f43fe5317da69258140268508a1d3f06; format fp256, target sw:4096 depth 4096; lane params 1752; scratch slots 2313 (spills 554), instructions 58814
+fp64: last row of 1: 2026-12-08 19:30:08 -0700 to 2026-12-08 22:01:21 -0700, result compiled, CPU 8488.1 s (cycles), cap 21600
+PASS (1) Z fp64: image af96733f0672fe5ef36ae88c24441e2622a9001f0260e569d7bf767cc1c07445, bank 67366535b7c7ad61856f638ec235bd2b7ee6f8d76cf9c37a9d9e590ed631893f, manifest b838dd33158932a187f97258cb8816f9cdca81c90a94286f2226606adec33041; format fp64, target sw:4096 depth 4096; lane params 1752; scratch slots 2313 (spills 554), instructions 58289
+programs.json written: Z at ['fp128', 'fp256', 'fp64']; SHA-256 7e56f71213c3536d4da308bf74323103b8e6871e3220d3bc94e4a76dc6c2d646
+# 4 checks, 0 failed; ended 2026-12-08 22:10:05 -0700 local

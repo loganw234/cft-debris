@@ -1,0 +1,72 @@
+# gpu_p5.001.log, written by p_harness.py (SHA-256 39b1804071a4895636fdec6f4aaef2bf963aeee9a189d67cfeaaa319db5c5324)
+# with n_harness.py (SHA-256 ac97247aa59cb4211d8eaff648232b4d5131bc246b2c3c90ece38138509f138c)
+# with i_lib.py (SHA-256 98925848e733127a6d06c6b10e30364ce704d20d63ef88b264ff752445792e87)
+# started 2026-12-10 18:18:31 -0700 local (2026-12-11 01:18:31 UTC)
+# python 3.12.3 on linux
+# CRITERIA (fixed before the data, asserted in code):
+#   gpu-p5: P5, Z's hour (a measurement; DEBRIS-P's plan "The design" section 8, DEBRIS-N's N3 for Z), fixed before the data:
+#    at each format named (default binary64 then binary256): the largest size measured at R >= 1.1 in a valid P4 run of Z
+#       at that format (the latest out/p4-Z.NNN/p4.json); if none is 2,048 lanes or more, the largest measured at R >= 1.0,
+#       labelled so;
+#    its length: the fewest whole 10-minute pieces (40 one-step segments) that fill 60 minutes of wall time at that R:
+#       P = ceil(6 R), at most 36 (in/runs/Z/<fmt>/n3-pNN: hour h's run from T_s + 3,600 h, 240 segments, the last the rest);
+#    the run: P4's settings and validity; the lock held across this command's runs; its projected end printed before it
+#       starts; nvidia-smi every 10 s (the card's temperature and clocks every 60 s are every sixth sample);
+#    reported: R over the run (wall clock; monotonic beside); R in each 10 minutes of wall time from the calls file, the
+#       windows cut on the wall clock from the release byte (each segment's end put on the wall clock through the
+#       harness's (monotonic, wall) pairs: at the release byte, at TIMED_DONE and beside each 10-s sample), each window's R
+#       on the wall clock with its monotonic seconds, monotonic R and factor beside (2026-12-09, the lead's ruling); its
+#       least and its trend, the monotonic ones beside; the reopens; a run stopped by the abort rule reports its R over the
+#       whole segments it flew, labelled partial, on the wall clock with the monotonic beside, and is not repeated here;
+#    P2-nest against every valid P4 run of Z at the format; marks counted; P2-draw's lanes logged before it starts.
+PASS B0 the 175 staged files carry the SHA-256 of in/EXPECTED.sha256 (0 differ or are missing; 0 unlisted)
+case H; kmax P0's (out/p0.NNN/p0.json); tier the pin's default (fixed); abort 5000.0 ms; hold CFT_HIP_PROG_CHUNK={kmax}
+image F fp128: the s = 1 image 616c029e769357dc4927d9a826d90a0c72803892607302d1cb4d575273f1c571 (in/img/F/s1p-fB-d12-LF-fp128-sw2048.cftp); its 40-step parent eccb4a440bba0d4d8f7cb2289686075ea75650650cb120ab60cb0b8d91a82154 (in/img/F/fB-d12-LF-fp128-sw2048.cftp), compiled by 9e8ff270's cftc
+image F fp256: the s = 1 image 2cedae6b4d049d59413d7e25acf0be4a0c8a13c663f6630026183b51556cbba0 (in/img/F/s1p-fB-d12-LF-fp256-sw2048.cftp); its 40-step parent 4377ccb92ce85769fae8ae16515d0bb1954f52b54528652085758a81b85dad47 (in/img/F/fB-d12-LF-fp256-sw2048.cftp), compiled by 9e8ff270's cftc
+image F fp64: the s = 1 image 89934ff7de1825e2f3f5bd029af9817d1d5161af344fc514e08cda4b9767735a (in/img/F/s1p-o0b-d12-LF-fp64-sw2048.cftp); its 40-step parent c5a35f4524a793474778affcfeb06aa2974eabfcd901fa8aa424cf2c21095b15 (in/img/F/o0b-d12-LF-fp64-sw2048.cftp), compiled by 9e8ff270's cftc
+image S fp128: the s = 1 image 9516ae44778b06d37a56907a63db78455e891a279384accc4a0dae08846eee8c (in/img/S/s1p-o0c-d8-L2-fp128-sw512.cftp); its 40-step parent 324f6d7f785eb868f7289ff5b2fa3a3cc5c34571af814decded691666d97e0ea (in/img/S/o0c-d8-L2-fp128-sw512.cftp), compiled by 9e8ff270's cftc
+image S fp256: the s = 1 image 8fbf559f1e30d5abf497b4738e61c6489286000a54342d9df3df987cf3304550 (in/img/S/s1p-o0c-d8-L2-fp256-sw512.cftp); its 40-step parent 98576670c1f7a05c8796480a2c95fe6b722c6475a87d4985007688b39edf8178 (in/img/S/o0c-d8-L2-fp256-sw512.cftp), compiled by 9e8ff270's cftc
+image S fp64: the s = 1 image b629387a5acb989ddc4cfaf795de378cf0ae9492d165078c222f35f289eadf0a (in/img/S/s1p-o0c-d8-L2-fp64-sw512.cftp); its 40-step parent 8bdf98454a9b58811d7b6e82b254615b38c48b6c281b58c170e132ac403128b3 (in/img/S/o0c-d8-L2-fp64-sw512.cftp), compiled by 9e8ff270's cftc
+image Z fp128: the s = 1 image 9aca786db37aec40d2fa4d3386f2b49bd65721911f2d42bb37f9de2c24b3b521 (in/img/Z/s1p-z-d20-LF-fp128-sw4096.cftp); its 40-step parent 4a9f15c69472f594827e1af57a39e0c993c65a7b874fd076afdf1a44fb9f97a3 (in/img/Z/z-d20-LF-fp128-sw4096.cftp), compiled by 9e8ff270's cftc
+image Z fp256: the s = 1 image bd8c673d4b71db07f788a5a5c473210db63750a32a3862da556b44f0214fcd59 (in/img/Z/s1p-z-d20-LF-fp256-sw4096.cftp); its 40-step parent ac6404100cb0d2a7c85246ffe1a1fb93ea1c073cdc8097365c015744979bbd07 (in/img/Z/z-d20-LF-fp256-sw4096.cftp), compiled by 9e8ff270's cftc
+image Z fp64: the s = 1 image 9d701e5e87381f820a74402808464ccb5ae27dd9bb0ab43b81fc81b7a67d4f65 (in/img/Z/s1p-z-d20-LF-fp64-sw4096.cftp); its 40-step parent af96733f0672fe5ef36ae88c24441e2622a9001f0260e569d7bf767cc1c07445 (in/img/Z/z-d20-LF-fp64-sw4096.cftp), compiled by 9e8ff270's cftc
+program Z: depth 4096, kmax 1008/1008/584 at binary64/binary128/binary256 (P0's), case H (chunk setting CFT_HIP_PROG_CHUNK={kmax}), tier fixed (the pin's default), abort 5000 ms; every call is its format's kmax lanes
+PASS n_run 70b73ea14c8c0fd2de7078061a7b0ad8ac9ebd45941d7f1d22a3941884bb266d is P0's build (70b73ea14c8c0fd2de7078061a7b0ad8ac9ebd45941d7f1d22a3941884bb266d, out/p0.001)
+P0's build line (cft_build_id): n_run load build_id unknown depth 512; P0's device line: cft hip: hip:0 = NVIDIA GeForce RTX 5060 Ti (sm_120, 36 multiprocessors, bus <bus>, 16283 MiB), HIP platform nvidia, runtime 12090, driver 13040; of 1 visible, CUDA_VISIBLE_DEVICES=1; this libcft: HIP_ARCH 120, stage 64 MiB, page 256 bytes, kernels 40/40/64/40 registers and 4728/4208/16864/4160 bytes local a thread (run/level/seq/aug); tier fixed, fixed kernels 134/59 registers and 0/0 bytes local a thread (fp256/fp128); program kernels: fixed 80/64 registers and 14192/12672 bytes local a thread (fp256/fp128); each run's own lines are in its stdout and provenance files, and its device line is compared with P0's (device_ok in its record)
+this attempt's outputs: out/p5.001; P0's p0.001, P4's p4-Z.001
+Z fp64: P5 at 14336 lanes (its 1.1 size, from n2-Z-fp64-N14336-r10-a1, R 1.1332): 7 pieces of 10 minutes, projected 3706.3 s
+Z fp256: P5 at 10240 lanes (its 1.1 size, from n2-Z-fp256-N10240-a1, R 1.2908): 8 pieces of 10 minutes, projected 3718.5 s
+PROJECTED END of this command: 2026-12-10 20:28:17 -0700 local (ESTIMATE)
+lock taken (p5 (held across this command's runs)) at 18:18:32, after 0.0 s
+P2-draw p5-Z-fp64-N14336-p07: lanes [0, 1007, 1008, 1786, 2415, 4067, 4671, 4931, 5071, 5930, 6826, 7713, 7935, 8901, 9079, 11262, 11762, 13128, 13636, 14335] (drawn [1786, 2415, 4067, 4671, 4931, 5071, 5930, 6826, 7713, 7935, 8901, 9079, 11262, 11762, 13128, 13636]; fixed before the run; the call's edge at 1008)
+PASS INIT Z fp64 14336 lanes (reused): SHA-256 f10d613e3254546c706bb994f98c95506ec39fe8f9834f47fa4f31556ab73210, the stage's f10d613e3254546c706bb994f98c95506ec39fe8f9834f47fa4f31556ab73210; lanes 0 to 2686 the base's: checked; 0.8 s
+lock (p5-Z-fp64-N14336-p07): held by this command
+nvidia-smi before p5-Z-fp64-N14336-p07: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 39, 210, 405, 5.82, P8
+processes like GPU work, other than this harness: none
+nvidia-smi after p5-Z-fp64-N14336-p07: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 40, 622, 7001, 21.42, P5
+RUN p5-Z-fp64-N14336-p07: Z fp64, 14336 lanes (depth 4096, kmax 1008, case H, tier fixed (the pin's default)): R 1.1327 (wall clock; monotonic 1.1727), X 16238.7 obj-s/s; 280 steps in 3707.89 s; 4200 calls (largest 937.9 ms, median of the first 16 868.5 ms), 0 reopens (0.00 s); marks 0; memory beyond the run's own at most 0 MiB over 357 samples; VALID
+P5 p5-Z-fp64-N14336-p07: R in each 600 s of wall time (cut on the harness's wall clock from the release byte) ['1.1250', '1.1250', '1.1250', '1.1500', '1.1250', '1.1250', '1.2515']; beside it, each window's monotonic R ['1.1616', '1.1636', '1.1629', '1.1935', '1.1678', '1.1655', '1.2898'], monotonic seconds ['581.1', '580.1', '580.4', '578.1', '578.0', '579.2', '104.7'] and factor (wall over monotonic) ['1.0325', '1.0343', '1.0337', '1.0378', '1.0381', '1.0360', '1.0306']; segments [45, 45, 45, 46, 45, 45, 9] (sum 280); least 1.125 (monotonic 1.1615597563978963); trend 1.0 (monotonic 1.0033663785398204)
+PASS P2-nest Z fp64: n1-Z-fp64-N2048-a1 (2048 lanes) against p5-Z-fp64-N14336-p07 (14336 lanes) at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+PASS P2-nest Z fp64: n1-Z-fp64-N4096-a1 (4096 lanes) against p5-Z-fp64-N14336-p07 (14336 lanes) at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+PASS P2-nest Z fp64: n1-Z-fp64-N8192-a1 (8192 lanes) against p5-Z-fp64-N14336-p07 (14336 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS P2-nest Z fp64: p5-Z-fp64-N14336-p07 (14336 lanes) against n1-Z-fp64-N16384-a1 (16384 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS P2-nest Z fp64: n2-Z-fp64-N14336-a1 (14336 lanes) against p5-Z-fp64-N14336-p07 (14336 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS P2-nest Z fp64: n2-Z-fp64-N14336-r10-a1 (14336 lanes) against p5-Z-fp64-N14336-p07 (14336 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+P2-draw p5-Z-fp256-N10240-p08: lanes [0, 583, 584, 1786, 2134, 2415, 2712, 4067, 4671, 4931, 5071, 5930, 6826, 7363, 7713, 7935, 8901, 8962, 9079, 10239] (drawn [1786, 2134, 2415, 2712, 4067, 4671, 4931, 5071, 5930, 6826, 7363, 7713, 7935, 8901, 8962, 9079]; fixed before the run; the call's edge at 584)
+PASS INIT Z fp256 10240 lanes (reused): SHA-256 97802a2f555a8104223866dac4cf479862f5e681944e44c6ab5b8d12ff4a472a, the stage's 97802a2f555a8104223866dac4cf479862f5e681944e44c6ab5b8d12ff4a472a; lanes 0 to 2686 the base's: checked; 1.8 s
+lock (p5-Z-fp256-N10240-p08): held by this command
+nvidia-smi before p5-Z-fp256-N10240-p08: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 39, 225, 810, 7.34, P8
+processes like GPU work, other than this harness: none
+nvidia-smi after p5-Z-fp256-N10240-p08: 1, NVIDIA GeForce RTX 5060 Ti, 12, 16311, 0, 39, 577, 7001, 20.54, P5
+RUN p5-Z-fp256-N10240-p08: Z fp256, 10240 lanes (depth 4096, kmax 584, case H, tier fixed (the pin's default)): R 1.3734 (wall clock; monotonic 1.4263), X 14063.3 obj-s/s; 320 steps in 3495.06 s; 5760 calls (largest 665.2 ms, median of the first 16 606.7 ms), 0 reopens (0.00 s); marks 0; memory beyond the run's own at most 0 MiB over 335 samples; VALID
+P5 p5-Z-fp256-N10240-p08: R in each 600 s of wall time (cut on the harness's wall clock from the release byte) ['1.3500', '1.3750', '1.3750', '1.3750', '1.3750', '1.3939']; beside it, each window's monotonic R ['1.3989', '1.4296', '1.4288', '1.4269', '1.4281', '1.4485'], monotonic seconds ['579.0', '577.1', '577.4', '578.2', '577.7', '476.4'] and factor (wall over monotonic) ['1.0362', '1.0397', '1.0391', '1.0377', '1.0386', '1.0391']; segments [54, 55, 55, 55, 55, 46] (sum 320); least 1.35 (monotonic 1.3989010670355386); trend 1.0185185185185184 (monotonic 1.0209002366507118)
+PASS P2-nest Z fp256: n1-Z-fp256-N2048-a1 (2048 lanes) against p5-Z-fp256-N10240-p08 (10240 lanes) at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+PASS P2-nest Z fp256: n1-Z-fp256-N4096-a1 (4096 lanes) against p5-Z-fp256-N10240-p08 (10240 lanes) at steps [40, 80, 120, 160, 200, 240]: 0 differences (0 in marked lanes, pending the replay)
+PASS P2-nest Z fp256: n1-Z-fp256-N8192-a1 (8192 lanes) against p5-Z-fp256-N10240-p08 (10240 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS P2-nest Z fp256: p5-Z-fp256-N10240-p08 (10240 lanes) against n1-Z-fp256-N16384-a1 (16384 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS P2-nest Z fp256: p5-Z-fp256-N10240-p08 (10240 lanes) against n2-Z-fp256-N12288-a1 (12288 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS P2-nest Z fp256: n2-Z-fp256-N10240-a1 (10240 lanes) against p5-Z-fp256-N10240-p08 (10240 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+PASS P2-nest Z fp256: p5-Z-fp256-N10240-p08 (10240 lanes) against n2-Z-fp256-N12288-r10-a1 (12288 lanes) at steps [40]: 0 differences (0 in marked lanes, pending the replay)
+lock released (p5) at 20:18:51
+per-run records: out/p5.001/p5.json SHA-256 e66f548a46aa4564eb58ba026eb98a271c76096c79ef158f1b0c042ad98da177
+# 17 checks, 0 failed; ended 2026-12-10 20:18:51 -0700 local
