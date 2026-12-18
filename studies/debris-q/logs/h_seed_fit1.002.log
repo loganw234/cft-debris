@@ -1,0 +1,85 @@
+# a copy of the ledger's h_seed_fit1.002.log (sha256 7365e626f63e42fa660fc1596cbbba4b85160e368e719dfc9d64c395644131b7), the desktop's roots written as tokens by q_stage.py redact (sha256 9554fb0e773b4c3c22404ebad4a2ab26f0d6c74d44baf72c24af48516b2301d4)
+# h_seed_fit1, log 002, written 2026-12-16 10:39:30 -0700
+# script h_seed.py sha256 d43000d54299f28773b6db57bb923eb4b7caad29ff81a075e3345f7a52acc22d
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# f5_sgp4.js sha256 bb449dc54973dc933fd95e55f742dcfdabcedc8cfc3d2fe80d3f4df0a1ed0bdb
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   THE SEED, fixed before S_H0's values are read (DEBRIS-H's brief, H-a):
+#   ROWS: the four groups' CSV files (stations, fengyun-1c-debris, iridium-33-debris, cosmos-2251-debris), each with the
+#     header's 17 columns in CelesTrak's order (asserted); ephemeris type 0 only, rows of another type excluded and counted.
+#   ONE OBJECT PER ELEMENT SET, by DEBRIS-G's key (tests/g_pop.py): the epoch as whole microseconds and MEAN_MOTION,
+#     ECCENTRICITY, INCLINATION, RA_OF_ASC_NODE, ARG_OF_PERICENTER, MEAN_ANOMALY, BSTAR, MEAN_MOTION_DOT, MEAN_MOTION_DDOT as
+#     parsed values; the smallest catalogue number of each set is kept, the other rows counted as dropped.
+#   THE SCREENS, in this order, each exclusion counted: perigee a(1 - e) - 6,378,137 m under 200 km, a from the mean motion
+#     with GM = 3.986004415e14 m^3/s^2 (DEBRIS-G's formula); the set's epoch more than 30 days before T_s (TDB); the fit's
+#     origin O after T_s (the set's epoch more than a day after T_s).
+#   T_s: from the command line, a multiple of 600 s on M1's TDB axis, and (but with --test) at least 20 minutes after this
+#     run starts, by the clock of the machine, through the leap seconds of tai-utc.dat and USNO Circular 179's eq. (2.6).
+#   THE FIT, DEBRIS-F's B4 unchanged in its rules: e0q = the epoch in TDB rounded to 2^-20 s; O = e0q - 86,400 s; 721
+#     pseudo-observations at O + 120 k (k = 0 to 720) from Orekit's SGP4 (tests/f5_sgp4.js, GCRF, through DEBRIS-F's Earth
+#     orientation file); tests/m1f.c fit at native64 with its iteration limit of 10; the start state the first
+#     pseudo-observation's, bc from 0.01 m^2/kg, cram fixed at 0.01 m^2/kg; an object Orekit refuses is excluded and counted.
+#     SEED 1: bc estimated where the perigee by tests/f_fit.py's formula (MU = 3.986004418e14) is under 1,000 km, held at
+#     0.01 m^2/kg above (fitbc = 1 or 0). SEED 2 (decision 4(b)): bc held at 0.01 m^2/kg for every object (fitbc = 0).
+#     A fit that stops on the iteration limit, or on a singular matrix, keeps its last iterate and is flagged.
+#   FLAGS (an integer): 1 the fit stopped on the iteration limit; 2 it stopped on a singular matrix; 4 bc was estimated;
+#     8 the fitted bc is negative.
+#   THE CATCH-UP: tests/m1f.c prop at native64 from O to T_s - whole steps of 15 s, then one short step landing on T_s.
+#     An object whose catch-up stops early (its m1f run fails), or whose state at T_s is not finite or lies 6,498.137 km
+#     or less from the centre (120 km), is left out; in combine, an object left out by either seed is left out of every
+#     track, and each is counted.
+#   THE FILES: seed1.txt and seed2.txt, one line an object in ascending catalogue number, "idx cat flags T_s x y z vx vy vz
+#     bc cram", every real a C99 hex float (%a), the same objects and indices in both; seed_meta.tsv beside them.
+# seed 1; T_s 5341200.0 s TDB = 0x1.4600400000000p+22 (2026-12-16 19:40:00 TDB); table frame_h0.bin sha256 dd69fe0bc21e903bb3af9f4ee6711a0487cc96d040629bf26e3a3b62a635c82f; m1f sha256 21c0e73b3ae2edd33d4114a7fc000a41187bacf706816e5edff9d275ed8e255f; leaps sha256 3524e1ae34d67e858873a89e59983bbc5bd100221da898e796c1b36036a310c3
+# orekit data finals2000A.daily sha256 a23ec3cf98b72db8e04903fb916efc65e6d5a16f61a7828bcee73297eb9ac1ea
+# orekit data tai-utc.dat sha256 3524e1ae34d67e858873a89e59983bbc5bd100221da898e796c1b36036a310c3
+# jar hipparchus-core-4.0.3.jar sha256 5af54dc3c21b8d85e1264157ee91d93fa67e68c825cfb38834dc2bbb9b0f6583
+# jar hipparchus-filtering-4.0.3.jar sha256 279eece43411f372bd8340355cb89101def0bf9b1b6824231b76181d1ec63a81
+# jar hipparchus-fitting-4.0.3.jar sha256 3712c3b4f43d9c12bf7b7aad187764f4b3c09cc962504899d8951eb310b1e4be
+# jar hipparchus-geometry-4.0.3.jar sha256 19594d5106ec6a46951e859e2924bfcade02a834c06c56bd3d2130a74f0fbb7e
+# jar hipparchus-ode-4.0.3.jar sha256 75f0f0b3fdcd99d13e9c394b7ae809cce5a9c22f1c14b1b90a5109ed951467fe
+# jar hipparchus-optim-4.0.3.jar sha256 4bc0dbb5c6d5fefda5db9d92141c6cbb807174a1d491a85df46bcc57a67b8992
+# jar hipparchus-stat-4.0.3.jar sha256 8b066e3060dc119efcce241fb0720a3b9e59c026d0f5fe9e70abfd5e22d3817b
+# jar orekit-13.1.9.jar sha256 a1dbec163c1119459cf79e2dfe32ff74b446f7a8d457e2d4d9761cd6cd820fbe
+# m1f's downloads <downloads>/: EIGEN6-C4.gfc sha256 b5d58320c9ee03ff4ad258e65ea2bade002c477081df08c30e72f4d864737715
+# m1f's downloads <downloads>/: lnxp1900p2053.421 sha256 5b3f81dd0c505925055a389431fd2bc5e0ae2fd02d85db37fa4d4fe54dfb4096
+# m1f's downloads <downloads>/: header.421 sha256 34e5f959e3e6af00bc15c8d87ae8090ed1843b2e3b9b4876add736b22853f522
+PASS T_s is a multiple of 600 s on M1's TDB axis (5341200.0)
+PASS T_s is at least 20 minutes after this run started (7160 s)
+# gp-stations-SQ3.csv: 17 rows, sha256 bc135960f4f1bce5714b0f71252bddc6aba35fc7cd84165096cda05df69dc724
+# gp-fengyun-1c-debris-SQ3.csv: 1994 rows, sha256 0b1a4cbaeaf1c04062b5072ea5d31b00930fcaab201de66e2a7ea9a8cebaf610
+# gp-iridium-33-debris-SQ3.csv: 108 rows, sha256 03baef4bd620cb59005ae2b24cea42153a591ac07b96ba079f0a64e74e7dc385
+# gp-cosmos-2251-debris-SQ3.csv: 581 rows, sha256 e1228894107751d8191f75c996c22e525e8091a81a2b3222e9157197dd2a84da
+# rows read 2700; excluded as ephemeris type not 0: 0
+# element sets 2690; rows dropped as sharing a set with a smaller catalogue number (or repeated across groups): 10
+PASS one catalogue number per kept set
+# excluded: perigee under 200 km 0; epoch more than 30 days before T_s 0; origin after T_s 0; kept 2690
+PASS objects to fit: 2690
+# the decode: 2690 objects in 1 JVM run(s), in catalogue order
+# decode batch 00 (--jprocs 1): 2690 objects x 721 instants, in the order of work_fit1_2/pv_in.00.txt, sha256 ccb4833c9a3947f9c2f453171b99b0799b82bbc6a24913aec3be46408d036fb2
+# ran (26.30 s wall, exit 0): java.exe -cp <boxin>/jars\hipparchus-core-4.0.3.jar;<boxin>/jars\hipparchus-filtering-4.0.3.jar;<boxin>/jars\hipparchus-fitting-4.0.3.jar;<boxin>/jars\hipparchus-geometry-4.0.3.jar;<boxin>/jars\hipparchus-ode-4.0.3.jar;<boxin>/jars\hipparchus-optim-4.0.3.jar;<boxin>/jars\hipparchus-stat-4.0.3.jar;<boxin>/jars\orekit-13.1.9.jar jdk.nashorn.tools.Shell <boxin>/tests/f5_sgp4.js -- pv <boxin>/orekit <ledger>/debris-q/q3/seed\work_fit1_2\pv_in.00.txt <ledger>/debris-q/q3/seed\work_fit1_2\pv.00.txt
+PASS every decoder run exited 0 ([0])
+# Orekit refused 0 objects (excluded)
+PASS every decoded object has its 721 pseudo-observations
+# ran (1113.72 s wall, exit 0): m1f.exe fit <ledger>/debris-h/frame_h0.bin <ledger>/debris-q/q3/seed\work_fit1_2\fit_in.04.txt <ledger>/debris-q/q3/seed\work_fit1_2\fit.04.txt --maxit 10
+# ran (1146.16 s wall, exit 0): m1f.exe fit <ledger>/debris-h/frame_h0.bin <ledger>/debris-q/q3/seed\work_fit1_2\fit_in.03.txt <ledger>/debris-q/q3/seed\work_fit1_2\fit.03.txt --maxit 10
+# ran (1176.48 s wall, exit 0): m1f.exe fit <ledger>/debris-h/frame_h0.bin <ledger>/debris-q/q3/seed\work_fit1_2\fit_in.00.txt <ledger>/debris-q/q3/seed\work_fit1_2\fit.00.txt --maxit 10
+# ran (1216.56 s wall, exit 0): m1f.exe fit <ledger>/debris-h/frame_h0.bin <ledger>/debris-q/q3/seed\work_fit1_2\fit_in.01.txt <ledger>/debris-q/q3/seed\work_fit1_2\fit.01.txt --maxit 10
+# ran (1228.80 s wall, exit 0): m1f.exe fit <ledger>/debris-h/frame_h0.bin <ledger>/debris-q/q3/seed\work_fit1_2\fit_in.02.txt <ledger>/debris-q/q3/seed\work_fit1_2\fit.02.txt --maxit 10
+# ran (1232.23 s wall, exit 0): m1f.exe fit <ledger>/debris-h/frame_h0.bin <ledger>/debris-q/q3/seed\work_fit1_2\fit_in.05.txt <ledger>/debris-q/q3/seed\work_fit1_2\fit.05.txt --maxit 10
+PASS every fit run exited 0 ([0, 0, 0, 0, 0, 0])
+PASS every object fitted has a FIT line (2690 of 2690)
+# fits: 2343 converged, 347 stopped on the iteration limit, 0 stopped on a singular matrix (flagged); bc estimated in 2689
+# post-fit RMS of the position residual's length: median 536.9 m, 90th 580.3 m, largest 715.4 m; iterations median 3
+# fitted bc (where estimated): 1268 of 2689 negative; from -1.722 to 2.487 m^2/kg, median 0.007399
+# ran (118.44 s wall, exit 0): m1f.exe prop native64 <ledger>/debris-h/frame_h0.bin <ledger>/debris-q/q3/seed\work_fit1_2\prop_in.00.txt <ledger>/debris-q/q3/seed\work_fit1_2\prop.00.txt
+# ran (160.03 s wall, exit 0): m1f.exe prop native64 <ledger>/debris-h/frame_h0.bin <ledger>/debris-q/q3/seed\work_fit1_2\prop_in.01.txt <ledger>/debris-q/q3/seed\work_fit1_2\prop.01.txt
+# ran (219.30 s wall, exit 0): m1f.exe prop native64 <ledger>/debris-h/frame_h0.bin <ledger>/debris-q/q3/seed\work_fit1_2\prop_in.03.txt <ledger>/debris-q/q3/seed\work_fit1_2\prop.03.txt
+# ran (249.91 s wall, exit 0): m1f.exe prop native64 <ledger>/debris-h/frame_h0.bin <ledger>/debris-q/q3/seed\work_fit1_2\prop_in.04.txt <ledger>/debris-q/q3/seed\work_fit1_2\prop.04.txt
+# ran (253.34 s wall, exit 0): m1f.exe prop native64 <ledger>/debris-h/frame_h0.bin <ledger>/debris-q/q3/seed\work_fit1_2\prop_in.02.txt <ledger>/debris-q/q3/seed\work_fit1_2\prop.02.txt
+# ran (322.30 s wall, exit 0): m1f.exe prop native64 <ledger>/debris-h/frame_h0.bin <ledger>/debris-q/q3/seed\work_fit1_2\prop_in.05.txt <ledger>/debris-q/q3/seed\work_fit1_2\prop.05.txt
+# catch-up to T_s: ok 2690; stopped early 0; not finite 0; at or below 120 km 0
+# catch-up spans from O: 1.28 to 30.05 days, median 1.91
+# per-object fit table: fit1.001.tsv (2690 objects), sha256 f9710e338c87d0a9a1eae1afcf001b0394e0683d9a412b25c4cf27c7da706b8c
+# PASS 

@@ -1,0 +1,7 @@
+{
+ "unix_ref": 1797276106.2180994,
+ "t_ref": 3718800.0,
+ "speed": 1.0,
+ "rule": "launch+300 s: T_s due 300 s after init, at speed 1",
+ "made": 1797275806.218107
+}

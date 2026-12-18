@@ -1,0 +1,68 @@
+# q_stage_runs, log 002, written 2026-12-16 10:09:19 -0700
+# script q_stage.py sha256 9554fb0e773b4c3c22404ebad4a2ab26f0d6c74d44baf72c24af48516b2301d4
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# o_harness.py sha256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059
+# o_vals.py sha256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf
+# m_lib.py sha256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   runs: Z's run for each hour h = 0 .. H-1 of a T_s at binary64 and binary256: o_harness.program_runs_spec at
+#   T_s + 3,600 h with six 40-step segments' span (the frame fitted over the hour), written as one run of 240 one-step
+#   segments (the s = 1 image's hour) in o_vals.write_runs's form, t's slot the manifest's; asserted for each: one run,
+#   t at T_s + 3,600 h encoded, nseg 240, the bank n_const x esz bytes; runs.json lists each file's SHA-256.
+T_s 5341200 (2026-12-16 19:40:00 TDB TDB); hours 0 .. 24; frame table <ledger>/debris-h/frame_h0.bin sha256 dd69fe0bc21e903bb3af9f4ee6711a0487cc96d040629bf26e3a3b62a635c82f
+run at t = 5341200 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5343000
+run at t = 5344800 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5346600
+run at t = 5348400 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5350200
+run at t = 5352000 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5353800
+run at t = 5355600 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5357400
+run at t = 5359200 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5361000
+run at t = 5362800 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5364600
+run at t = 5366400 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5368200
+run at t = 5370000 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5371800
+run at t = 5373600 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5375400
+run at t = 5377200 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5379000
+run at t = 5380800 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5382600
+run at t = 5384400 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5386200
+run at t = 5388000 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5389800
+run at t = 5391600 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5393400
+run at t = 5395200 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5397000
+run at t = 5398800 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5400600
+run at t = 5402400 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5404200
+run at t = 5406000 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5407800
+run at t = 5409600 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5411400
+run at t = 5413200 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5415000
+run at t = 5416800 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5418600
+run at t = 5420400 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5422200
+run at t = 5424000 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5425800
+run at t = 5427600 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5429400
+runs fp64: 25 hours in 17.9 s (wall)
+run at t = 5341200 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5343000
+run at t = 5344800 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5346600
+run at t = 5348400 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5350200
+run at t = 5352000 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5353800
+run at t = 5355600 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5357400
+run at t = 5359200 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5361000
+run at t = 5362800 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5364600
+run at t = 5366400 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5368200
+run at t = 5370000 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5371800
+run at t = 5373600 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5375400
+run at t = 5377200 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5379000
+run at t = 5380800 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5382600
+run at t = 5384400 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5386200
+run at t = 5388000 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5389800
+run at t = 5391600 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5393400
+run at t = 5395200 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5397000
+run at t = 5398800 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5400600
+run at t = 5402400 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5404200
+run at t = 5406000 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5407800
+run at t = 5409600 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5411400
+run at t = 5413200 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5415000
+run at t = 5416800 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5418600
+run at t = 5420400 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5422200
+run at t = 5424000 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5425800
+run at t = 5427600 s: DE421 mo rec 1449 sub 7 su rec 1449 sub 1 em rec 1449 sub 1; frame fit over 481 stage times, tc 5429400
+runs fp256: 25 hours in 0.8 s (wall)
+PASS runs: 25 hours at fp64, fp256 written; runs.json sha256 09e750a3dda25407e9f0b51210550b72e8c715cd9b65c3c3d0e47cf490488a46; 18.9 s wall
+# PASS 

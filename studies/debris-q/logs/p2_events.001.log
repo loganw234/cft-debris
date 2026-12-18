@@ -1,0 +1,22 @@
+# p2_events, log 001, written 2026-12-17 12:50:13 -0700
+# script q_p2.py sha256 8a5f2c625c81041bdf933a8acffc53ae034c3d5de4284761ee08ae19927362d7
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# q_check.py sha256 c69257a4c37ab6defa095cf46fe43abc00bd316057ec5037e11963f4b8d08b87
+# m_lib.py sha256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   S6, EVENTS, Q3: E1 events.q.tsv's header equals the ledger's events.tsv's; every row 14 columns, id Qnnnn,
+#   round DEBRIS-Q. E2 the group changes recomputed here from the seed fetch's files and slots 1..8 (per group the catalogue
+#   numbers of each good slot against the last good slot's, at first the seed fetch's): one row each, kind joined_group or
+#   left_group, with the same slot and group; each row's evidence names files whose SHA-256 (as the row's 16-hex prefix) are
+#   those of the kept files.
+#   E3 decays: every lane's radius (|x, y, z| of its state rounded to binary64) at every recorded boundary 1..144, each
+#   track, above 6,498,137 m, and so no m1_decay row; or else one m1_decay row a lane. E4 the ledger's events.tsv holds one
+#   row of round DEBRIS-Q for each row of events.q.tsv (its id Qnnnn named in the row's related column, or the same
+#   kind, catalogue number and group). The repository carries counts only.
+PASS E1 events.q.tsv: the header events.tsv's; 2 rows of 14 columns, Qnnnn, DEBRIS-Q
+PASS E2 group changes recomputed: 2 (joined_group slot 4, joined_group slot 7); events.q.tsv's: 2; each evidence file's SHA-256 the kept file's: True
+PASS E3 decays: lanes at or below 6,498,137 m {}; the least radius {'Q64': '6612817', 'Q256': '6612817'} m; m1_decay rows 0
+PASS E4 the ledger's events.tsv: 2 rows of round DEBRIS-Q for 2 rows of events.q.tsv
+# PASS 

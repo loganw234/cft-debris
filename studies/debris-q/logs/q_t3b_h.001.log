@@ -1,0 +1,68 @@
+# q_t3b_h, log 001, written 2026-12-14 10:20:39 -0700
+# script q_check.py sha256 8abc101d16a7876d186b8f6e0d63a7a75bd9a728f1b57419b8cbc5f8d114241a
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# h_check.py sha256 3a9d41ed8a08739e334b03ccff46f77a8f3d46ec94d4bab5d5c27451bba88688
+# m_check.py sha256 1e2280f2a784a1c0f105e8fa2a96ea550b68b19d985063ce910d5708de2796aa
+# m_lib.py sha256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#    (fixed before any data):
+#   - ELIGIBLE, at each good slot: the slot's four files, ephemeris type 0, for each catalogue number the latest epoch; an
+#     object of the seed is eligible if that set's epoch e is later than the last set taken for it (at first the seed's
+#     set, found in the seed fetch's files by catalogue number and epoch) and no earlier than T_s. A set taken is never
+#     taken again; a later slot's newer set is a new check.
+#   - b: the 600-s boundary nearest e (b = T_s + 600 floor((e_q - T_s) / 600 + 1/2), ties to the later, e_q the epoch on
+#     M1's TDB axis rounded to 2^-20 s), |b - e_q| <= 300 s; k = (b - T_s) / 600. The track's state at b is the base's at
+#     k = 0, else piece k - 1's record (its t asserted equal to b). A check waits until every running track has recorded
+#     boundary k; a stopped track's part is counted "stopped".
+#   - COUNTED OUT (per track, not checked): the lane decayed at or before b ("decayed"); a lane marked in a piece before b
+#     and not (yet) replayed equal ("marked"); a state voided by a replay's difference in an earlier piece ("void"); a state
+#     not finite ("notfinite"); a set Orekit refuses ("refused").
+#   - THE REFERENCE: SGP4 from the set at b and b + 1 s (h_check.decode: tests/f5_sgp4.js through Java 8, one JVM a batch,
+#     the batch's sets in seed index order, then the T3b partners); THE MISS: the GCRF distance of the track's position
+#     (rounded to binary64) from the reference at b, and its radial, along-track and cross-track parts (h_lib.ric).
+#   - T1 on every check: the miss vector moves by the reference's velocity x 1 s within 1 % of |v| (h_check.miss).
+#   - T3b on every check (replacing T3, which failed by its letter on co-planar fragments in DEBRIS-H and DEBRIS-M): the
+#     slot's eligible checks in ascending catalogue number; check i's PARTNER is the first check after it, cyclically, whose
+#     group is another of the four and whose orbit plane differs from i's by more than 5 degrees (the angle between the
+#     planes' normals (sin I sin W, -sin I cos W, cos I) of the two sets' INCLINATION I and RA_OF_ASC_NODE W); T3b holds if
+#     the track's position for i at b_i is more than 100 km from SGP4 of the partner's set at b_i. No partner: counted.
+#   - MEASURED, no pass condition: count, median and 90th percentile (the ceil(0.9 n)-th smallest) of the miss by the
+#     horizon (e - the seed set's epoch) in DEBRIS-H's bins 0-6, 6-24, 24-48, 48-72, 72-168 and 168+ h, per track.
+#   - OUTPUT: <out>/checks/slotNN.tsv, per check (seed index; per-object: the ledger only), appended as checks complete;
+#     <out>/checks/state.json (the last set taken per object and the waiting checks), rewritten whole.
+#   
+#   MODE t3b-h (Q1 (f), the pairing rule asserted on DEBRIS-H's recorded slots): DEBRIS-H's first day's slots (1 to 8,
+#   DEBRIS-M's M3 eligibility, unchanged) with J3's binary64 records (DEBRIS-J) standing in as the track, as M3 did: every
+#   check with a partner has T3b > 100 km (asserted; the count of checks without a partner logged), and T1 holds on every
+#   check (asserted). C-Q4 (the control): the first check's reference instants with the 1-s pair broken by 60 s (b and
+#   b + 61 s) must fail T1; the same instants shifted together by 60 s (b + 60, b + 61) are logged (T1 compares the
+#   reference with itself 1 s later, so a common shift of both instants cannot fail it; the miss grows by about |v| x 60 s:
+#   MEASURED, logged).
+slot 1: 0 eligible checks among J3's lanes
+slot 2: 0 eligible checks among J3's lanes
+# decode batch t3bh_s03: one JVM, 232 sets, 348 instants, in the order of t3bh_s03_pv_in.txt, sha256 07e64524789c367723e0ff413d560149e3afb1d7b81438e4660a71d4b83b631c
+# ran (1.30 s wall, exit 0): java.exe -cp <boxin>\jars\hipparchus-core-4.0.3.jar;<boxin>\jars\hipparchus-filtering-4.0.3.jar;<boxin>\jars\hipparchus-fitting-4.0.3.jar;<boxin>\jars\hipparchus-geometry-4.0.3.jar;<boxin>\jars\hipparchus-ode-4.0.3.jar;<boxin>\jars\hipparchus-optim-4.0.3.jar;<boxin>\jars\hipparchus-stat-4.0.3.jar;<boxin>\jars\orekit-13.1.9.jar jdk.nashorn.tools.Shell <boxin>\tests\f5_sgp4.js -- pv <boxin>\orekit <ledger>\debris-q\q1\t3b-h-r1\work\t3bh_s03_pv_in.txt <ledger>\debris-q\q1\t3b-h-r1\work\t3bh_s03_pv.txt
+slot 3: 116 checks; T1 outside 1%: 0; no T3b partner: 0; T3b within 100 km: 0
+# decode batch t3bh_s04: one JVM, 1298 sets, 1947 instants, in the order of t3bh_s04_pv_in.txt, sha256 3706b44f6814cded22bf23b9e44fcd39b0c0380928d554aeaefa27edb1afa1fb
+# ran (1.80 s wall, exit 0): java.exe -cp <boxin>\jars\hipparchus-core-4.0.3.jar;<boxin>\jars\hipparchus-filtering-4.0.3.jar;<boxin>\jars\hipparchus-fitting-4.0.3.jar;<boxin>\jars\hipparchus-geometry-4.0.3.jar;<boxin>\jars\hipparchus-ode-4.0.3.jar;<boxin>\jars\hipparchus-optim-4.0.3.jar;<boxin>\jars\hipparchus-stat-4.0.3.jar;<boxin>\jars\orekit-13.1.9.jar jdk.nashorn.tools.Shell <boxin>\tests\f5_sgp4.js -- pv <boxin>\orekit <ledger>\debris-q\q1\t3b-h-r1\work\t3bh_s04_pv_in.txt <ledger>\debris-q\q1\t3b-h-r1\work\t3bh_s04_pv.txt
+slot 4: 649 checks; T1 outside 1%: 0; no T3b partner: 0; T3b within 100 km: 0
+# decode batch t3bh_s05: one JVM, 1494 sets, 2241 instants, in the order of t3bh_s05_pv_in.txt, sha256 41b4521baba265a47550a82c020c0448088e6ce7f994e57fe2a057e8980f7d88
+# ran (1.80 s wall, exit 0): java.exe -cp <boxin>\jars\hipparchus-core-4.0.3.jar;<boxin>\jars\hipparchus-filtering-4.0.3.jar;<boxin>\jars\hipparchus-fitting-4.0.3.jar;<boxin>\jars\hipparchus-geometry-4.0.3.jar;<boxin>\jars\hipparchus-ode-4.0.3.jar;<boxin>\jars\hipparchus-optim-4.0.3.jar;<boxin>\jars\hipparchus-stat-4.0.3.jar;<boxin>\jars\orekit-13.1.9.jar jdk.nashorn.tools.Shell <boxin>\tests\f5_sgp4.js -- pv <boxin>\orekit <ledger>\debris-q\q1\t3b-h-r1\work\t3bh_s05_pv_in.txt <ledger>\debris-q\q1\t3b-h-r1\work\t3bh_s05_pv.txt
+slot 5: 747 checks; T1 outside 1%: 0; no T3b partner: 0; T3b within 100 km: 0
+slot 6: 0 eligible checks among J3's lanes
+# decode batch t3bh_s07: one JVM, 1812 sets, 2718 instants, in the order of t3bh_s07_pv_in.txt, sha256 fb0c0eb3256a45f3bc68b17ee09b2dd223c2cb442d9010c704ce60ac45161dac
+# ran (1.44 s wall, exit 0): java.exe -cp <boxin>\jars\hipparchus-core-4.0.3.jar;<boxin>\jars\hipparchus-filtering-4.0.3.jar;<boxin>\jars\hipparchus-fitting-4.0.3.jar;<boxin>\jars\hipparchus-geometry-4.0.3.jar;<boxin>\jars\hipparchus-ode-4.0.3.jar;<boxin>\jars\hipparchus-optim-4.0.3.jar;<boxin>\jars\hipparchus-stat-4.0.3.jar;<boxin>\jars\orekit-13.1.9.jar jdk.nashorn.tools.Shell <boxin>\tests\f5_sgp4.js -- pv <boxin>\orekit <ledger>\debris-q\q1\t3b-h-r1\work\t3bh_s07_pv_in.txt <ledger>\debris-q\q1\t3b-h-r1\work\t3bh_s07_pv.txt
+slot 7: 906 checks; T1 outside 1%: 0; no T3b partner: 0; T3b within 100 km: 0
+slot 8: 0 eligible checks among J3's lanes
+PASS T1 on DEBRIS-H's first-day slots with J3's binary64 track: 2418 checks, 0 outside 1%
+PASS T3b's pairing on the same checks: 2418 with a partner, every one more than 100 km from its partner's SGP4 at b (failures 0); without a partner 0; the least plane angle of a pair 12.19 deg
+PASS every pair's planes differ by more than 5 deg
+# decode batch cq4: one JVM, 3 sets, 6 instants, in the order of cq4_pv_in.txt, sha256 b2b77df6f9a7a69080f59c4cc5a4185bdbfd20cdf648106a7555ef42f149081f
+# ran (0.86 s wall, exit 0): java.exe -cp <boxin>\jars\hipparchus-core-4.0.3.jar;<boxin>\jars\hipparchus-filtering-4.0.3.jar;<boxin>\jars\hipparchus-fitting-4.0.3.jar;<boxin>\jars\hipparchus-geometry-4.0.3.jar;<boxin>\jars\hipparchus-ode-4.0.3.jar;<boxin>\jars\hipparchus-optim-4.0.3.jar;<boxin>\jars\hipparchus-stat-4.0.3.jar;<boxin>\jars\orekit-13.1.9.jar jdk.nashorn.tools.Shell <boxin>\tests\f5_sgp4.js -- pv <boxin>\orekit <ledger>\debris-q\q1\t3b-h-r1\work\cq4_pv_in.txt <ledger>\debris-q\q1\t3b-h-r1\work\cq4_pv.txt
+PASS C-Q4 (control) the first check's instants b and b + 61 s (the 1-s pair broken by 60 s): T1 error 466107.8 m against 1% of |v| 77.8 m/s: T1 FAILS, as it must
+C-Q4 the instants shifted together (b + 60, b + 61 s): T1 error 3.273349 m (passes), the miss 467.7 km against 1.6 km at b (MEASURED; T1 cannot see a common shift: the reference is compared with itself)
+PASS C-Q4 the same check at b and b + 1 s passes T1 (3.281293 m)
+per-check table <ledger>/debris-q/q1/t3b-h-r1/t3b_h.tsv sha256 36a5153688d00995d8fe2dafb5d4eba123df5ebb41583200542b015127a7dc89
+# PASS 

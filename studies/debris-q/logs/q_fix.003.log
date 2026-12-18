@@ -1,0 +1,78 @@
+# q_fix, log 003, written 2026-12-17 16:53:42 -0700
+# script q_fix.py sha256 d7876693653c4c7791fae2ce84a22fc296cb4d235695e6e6892dc395aa6e2ae4
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# q_fetch.py sha256 c35f00b19841c6904eb55316ec179062a6e84a2069dafd23411f4d4d03214303
+# q_win.py sha256 650705c7d43261a4b43faf78af582a657de0df8c0cab3853e63e0c34d6bf4bd5
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   THE FETCHER'S FIX, its controls (the lead's fix message of 2026-12-17, items 1 to 4), fixed before any data.
+#   Simulated: t0 T0, slots every 10,800 s, requests 10 s apart, the companion's tick 10 s. Slot 1 is planted ok; the
+#   faults are planted in slot 2 for (a) to (c).
+#   (a) KILL MID-SLOT: a child runs the companion's loop; slot 2's k-th request (k = 1, then k = 3) blocks in the fake
+#       opener and the child is killed by its PID (TerminateProcess) while that request is in flight. A new child (the
+#       restart) runs the loop from 60 s after the kill to T0 + 4 x 10,800 + 120 s (about 2,200 ticks). PASS when:
+#       A1 before the kill: slot 1 made 4 requests, slot 2 made exactly k (the kill landed as planned);
+#       A2 the restart made 0 requests for slot 2;
+#       A3 the restart made 4 requests each for slots 3 and 4, each slot's first request at or after its due time and
+#          within 20 s of it;
+#       A4 the restart alerted slot 2 as interrupted, and slots.tsv reads slot 2 as interrupted (its begun row, then an
+#          interrupted row);
+#       A5 no STOP file, and no request while one existed.
+#   (b) A FAULT INSIDE run_slot AFTER A REQUEST, one child each from T0 + 10,800 - 20 s to T0 + 4 x 10,800 + 120 s:
+#       b1 the opener raises ValueError at slot 2's 2nd request; b2 slot 2's 1st response has headers that raise
+#       AttributeError when read (a header not expected); b3 at slot 2's 3rd request the body's file already exists, so
+#       writing it raises FileExistsError (verifier-Q's path). PASS when:
+#       B1 fetch/STOP exists and names the exception's type;
+#       B2 an alert names slot 2 and the exception's type;
+#       B3 0 requests after the faulting one, over the rest of the run (slots 3 and 4 due in it);
+#       B4 slots.tsv reads slot 2 as fault (its begun row, then a fault row);
+#       B5 slot 1 made 4 requests, all before the fault.
+#   (c) THE OLD CODE (Q3's companion: q_win.py f4cb9a99 and q_fetch.py 28b61899, their SHA-256 checked, and equal to the
+#       repository's kept copies) under the same five runs, the same criteria: each run must FAIL, and its no-repeat
+#       criterion (A2 or B3) must be among the failures.
+#   (d) THE BOUND, the new code: simulated 24 h, T0 to T0 + 86,400 + 120 s (slots 1 to 8 due; 8,652 ticks), every slot
+#       given a failure path from: ok, HTTP 500, 503, 404, 403, 429, no response, a time-out, a bad body, an exception in
+#       the opener, a header fault, a write fault, a kill (emulated: an exception that no handler of the code catches,
+#       then a restart 30 s later), the begun row not written (disk full), a request row not written, an exception with
+#       STOP not writable; each at a request index 1 to 4. A person removes STOP 1,800 s after it appears (the fixed runs)
+#       or at random (the random runs). Runs: one a path (every slot that path, its index cycling 1 to 4); from q_fix.002 one
+#       more, the catch-up hold of (e) three times (the companion down from 60 s before slots 1, 4 and 7 are due to 300 s
+#       before slots 2, 5 and 8 are due, each late slot answered HTTP 500 at its 1st request, the other slots ok); then N
+#       random runs (each slot a random path and index; 0 to 3 restarts at random times; from q_fix.002 also 0 to 2 spells
+#       down, each 30 s to 3.5 h; the person's delay 600 to 7,200 s, or never). PASS when, in every run:
+#       D1 at most 4 requests a slot; D2 at most 32 requests in all; D3 every request made inside run_slot for a slot;
+#       D4 no request while STOP existed; D5 every request at or after its slot's due time; D6 at most one begun row a
+#       slot in slots.tsv. And, so that the runs are not empty: the all-ok run makes 32 requests, 4 in each of slots 1
+#       to 8; every other fixed run's planted fault fired at least once; the catch-up run's slots 2, 5 and 8 made 4
+#       requests each.
+#       CORRECTED AFTER q_fix.002's DATA (labelled; a harness error, not the fetcher's): q_fix.002's catch-up run ended at
+#       T0 + 24 h + 120 s, before its third held slot (slot 8, fetched 600 s after its due time) could be fetched, so its
+#       "not empty" check failed on slot 8 with 0 requests while D1-D6 held. From q_fix.003 the run's late slots are 1, 4
+#       and 6 (the companion down from 60 s before each is due to 300 s before the next is due), so the held slots are 2,
+#       5 and 7, each fetched within the day, and the check is slots 2, 5 and 7 with 4 requests each; nothing else
+#       changes. --d-only runs only the named (d) runs (q_fix.003: this one run, the rest of q_fix.002 standing).
+#   FIX 2 (q_fix.002 on; the lead's fix-2 message of 2026-12-17):
+#   (e) A HOLD AFTER A CATCH-UP: the companion starts at T0 + 2 x 10,800 - 300 s, so slot 1 (due 3 h earlier) is the slot
+#       to attempt; its 1st request is answered HTTP 500, which holds the fetcher 900 s, past slot 2's due time. The run
+#       goes to T0 + 3 x 10,800 + 120 s. PASS when: E1 slot 1 made 1 request; no request in the 900 s after the 500;
+#       E2 slot 2 made exactly 4 requests, the first at or after the hold's end and within 20 s of it; E3 slots.tsv reads
+#       slot 2 as begun, then ok (not missed); E4 no alert that a slot is "due again by the files"; E5 slot 3 made 4
+#       requests, the first within 20 s of its due time. On the fix-1 code (q_win.py a653a464, q_fetch.py 7a77eaee, their
+#       SHA-256 checked) the same run must FAIL, E2 among its failures.
+#   (f) STOP THAT CANNOT BE WRITTEN: slot 2's 2nd request raises ValueError and writing fetch/STOP fails (OSError). The run
+#       goes from T0 + 10,800 - 20 s to T0 + 4 x 10,800 + 120 s. PASS when: F1 an alert names slot 2, says STOP could NOT
+#       be written and the fetcher is NOT stopped, and no alert of slot 2 says "STOP written"; F2 slots.tsv reads slot 2
+#       as begun, then fault, the fault row's note saying the fetcher is NOT stopped; F3 no STOP file at the end, and 0
+#       requests for slot 2 after the fault; F4 slots 3 and 4 made 4 requests each, each first within 20 s of its due
+#       time; F5 the companion recorded slot 2's status as ended, not stopped.
+#   The child processes run at this script's below-normal priority; one child at a time.
+PASS (c) the old code: q_win.py f4cb9a9968c0ca4f, q_fetch.py 28b61899f38573ca (Q3's companion log names q_win f4cb9a99, q_fetch 28b61899); byte-equal to the repository's kept copies scripts/q_win.f4cb9a9968c0.py and q_fetch.28b61899f385.py: True
+PASS (e) the fix-1 code: q_win.py a653a464d6db2c29, q_fetch.py 7a77eaee145b83eb; byte-equal to the kept copies scripts/q_win.a653a464d6db.py and q_fetch.7a77eaee145b.py: True
+the new code: q_win.py 650705c7d43261a4, q_fetch.py c35f00b19841c690
+--d-only fixed-catchup-hold: (a) to (c), (e) and (f) not run here (q_fix.002 stands for them)
+(d) 1 runs in one child, 8.1 s of wall; code {'q_fetch': 'c35f00b19841c690', 'q_win': '650705c7d43261a4'}
+  (d) fixed-catchup-hold   pass: requests 23, most in a slot 4, faults fired 8, kills 0, process starts 4, STOP removed 0, STOP at the end False; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok
+PASS (d) the bound over 1 simulated days (16 fixed paths, 2 random): the most requests in a slot 4 (at most 4), in a day 23 (at most 32); D1-D6 hold in every run; the all-ok run 32 requests; every fixed path's fault fired; in all 8 faults fired, 0 kills, 4 process starts, 0 STOP removals
+records: <scratch>/fix-r3 (specs, results, each run's fetch/ and reqlog.jsonl)
+# PASS 

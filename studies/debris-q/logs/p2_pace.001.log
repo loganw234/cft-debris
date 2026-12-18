@@ -1,0 +1,86 @@
+# p2_pace, log 001, written 2026-12-17 12:50:55 -0700
+# script q_p2.py sha256 dc217c67a665570e1c7fae8a05bdb212e648b77d0a449def738a3d80a4c19114
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# q_check.py sha256 c69257a4c37ab6defa095cf46fe43abc00bd316057ec5037e11963f4b8d08b87
+# m_lib.py sha256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   S1, PACING, Q3 (and Q2p's lags, MEASURED). By the lead's reading of section 2 (slip 5, recorded 2026-12-14
+#   before Q3's data; the lead's, and named so): (c) holds everywhere: a piece of kind run starts at most 300 s behind (lag =
+#   launch - its first step's due time, 0 if launched before it, the manifest's; a rerun's from its PIECE line, the
+#   manifest holding run rows only) unless its launch falls in a named spell; (a) applies only to
+#   lags above that line: such a lag must fall in a named spell, (b) caps it at 1,800 s, and the track's next run piece
+#   launched after the spell's end is within the 300-s line and launches within 3,600 s of the spell's end. The second
+#   track's lag by design (the shared card's lock) is measured and reported, not a failure.
+#   SPELLS, named from the records, each kind fixed now: (1) the card: a sample of the sampler whose card use by processes
+#   other than the WSL VM (card_named + card_unnamed) is 1 % or more; (2) the desktop's other load: a sample whose busy
+#   processors less the sampler's own, less ours (the WSL VM up to 1.10 processors while one of our pieces runs and up to
+#   0.10 otherwise; the companion's own process by its PID; n_run processes, the companion's replays; java processes, the
+#   companion's Orekit checks: no other java on the desktop is known, BELIEVED, and the raw count of samples whose
+#   sampler-column others exceeds 8.0 is logged beside) exceed 8.0;
+#   (3) the lock held by another session: a piece with lock wait above 0; (4) a restart: from the stop file's time to the
+#   restart's last REWRITE line. Samples of one kind within 60 s of each other form one spell. Also listed, as episodes,
+#   not spells: the WSL VM's use 1 processor or more above ours (other work in the VM). For each spell and episode: its
+#   times, peak, and the pieces it overlaps with their wall and lag against their track's median.
+#   Asserted: P0 each track 144 pieces of kind run, 0..143 once each; P1 (c); P2 (a) and (b); P3 every rerun inside the
+#   restart's spell. MEASURED, no pass condition: each track's lag and wall distributions (min, 10th, median, 90th, max),
+#   LATE counts (a piece ended after its last step's due time), the letter of (a) (pieces behind outside any spell), Q2p's
+#   lags. Process names of spells and episodes go to --out only (the repository names none).
+PASS P0 Q64: 144 pieces of kind run, 0..143 once each: True; attempts [1]
+PASS P0 Q256: 144 pieces of kind run, 0..143 once each: True; attempts [1]
+PASS P0 every PIECE line OK (290 lines: 288 run, 2 rerun; 0 not OK); each run piece's line's launch and lag the manifest's: True
+SAMPLER: 8815 samples 2026-12-16 12:03:33.914 to 2026-12-17 12:32:45.116; the companion's pid read from its log; spells: (1) 1 samples, (2) 138 samples; VM episodes 73 samples; samples whose sampler-column others exceeds 8.0 (raw, ours not removed) 79; ours (the companion, n_run, java) at most 0.86 processors in a sample
+MEASURED the desktop over Q3 (processors of 12): busy min/10th/median/90th/max 1.22/1.39/2.94/5.65/11.90; others (ours removed) 0.83/1.24/2.52/5.09/11.72; the WSL VM 0.02/0.03/0.04/1.02/6.74
+SPELL (2) the desktop's other load: 2026-12-16 13:07:43.953 to 2026-12-16 13:07:53.940 (10 s), peak 8.57 processors; no piece ran in it
+SPELL (2) the desktop's other load: 2026-12-16 14:50:53.948 to 2026-12-16 14:51:03.955 (10 s), peak 9.24 processors; 1 pieces ran in it (Q256 p13); their wall at most 0.6 s and their lag at most 0.4 s from their track's median
+SPELL (2) the desktop's other load: 2026-12-16 15:07:33.940 to 2026-12-16 15:13:03.957 (330 s), peak 10.85 processors; 2 pieces ran in it (Q64 p15, Q256 p15); their wall at most 2.8 s and their lag at most 3.2 s from their track's median
+SPELL (2) the desktop's other load: 2026-12-16 15:16:33.945 to 2026-12-16 15:16:43.946 (10 s), peak 8.14 processors; no piece ran in it
+SPELL (2) the desktop's other load: 2026-12-16 15:17:43.947 to 2026-12-16 15:17:53.948 (10 s), peak 8.06 processors; no piece ran in it
+SPELL (2) the desktop's other load: 2026-12-16 15:20:13.946 to 2026-12-16 15:20:23.941 (10 s), peak 8.62 processors; 1 pieces ran in it (Q256 p16); their wall at most 0.4 s and their lag at most 0.6 s from their track's median
+SPELL (2) the desktop's other load: 2026-12-16 15:58:03.940 to 2026-12-16 15:58:13.952 (10 s), peak 8.82 processors; 1 pieces ran in it (Q64 p20); their wall at most 0.7 s and their lag at most 0.0 s from their track's median
+SPELL (2) the desktop's other load: 2026-12-16 16:29:13.950 to 2026-12-16 16:29:23.949 (10 s), peak 8.48 processors; 1 pieces ran in it (Q64 p23); their wall at most 0.3 s and their lag at most 0.0 s from their track's median
+SPELL (2) the desktop's other load: 2026-12-16 16:31:33.948 to 2026-12-16 16:33:03.955 (90 s), peak 9.32 processors; 1 pieces ran in it (Q256 p23); their wall at most 0.5 s and their lag at most 0.3 s from their track's median
+SPELL (2) the desktop's other load: 2026-12-16 16:35:23.940 to 2026-12-16 16:37:13.936 (110 s), peak 11.19 processors; no piece ran in it
+SPELL (2) the desktop's other load: 2026-12-16 16:59:23.949 to 2026-12-16 16:59:33.953 (10 s), peak 8.11 processors; 1 pieces ran in it (Q64 p26); their wall at most 0.4 s and their lag at most 0.0 s from their track's median
+SPELL (2) the desktop's other load: 2026-12-16 17:10:23.948 to 2026-12-16 17:10:43.962 (20 s), peak 10.16 processors; 1 pieces ran in it (Q256 p27); their wall at most 0.5 s and their lag at most 0.5 s from their track's median
+SPELL (2) the desktop's other load: 2026-12-16 17:27:43.942 to 2026-12-16 17:27:53.942 (10 s), peak 8.84 processors; no piece ran in it
+SPELL (2) the desktop's other load: 2026-12-16 17:30:03.944 to 2026-12-16 17:30:13.939 (10 s), peak 8.10 processors; 1 pieces ran in it (Q256 p29); their wall at most 0.6 s and their lag at most 0.7 s from their track's median
+SPELL (2) the desktop's other load: 2026-12-16 17:32:23.939 to 2026-12-16 17:32:33.946 (10 s), peak 11.08 processors; no piece ran in it
+SPELL (2) the desktop's other load: 2026-12-16 18:03:33.942 to 2026-12-16 18:03:43.962 (10 s), peak 8.30 processors; no piece ran in it
+SPELL (2) the desktop's other load: 2026-12-16 18:40:23.955 to 2026-12-16 18:40:43.951 (20 s), peak 10.90 processors; 1 pieces ran in it (Q256 p36); their wall at most 1.5 s and their lag at most 0.4 s from their track's median
+SPELL (2) the desktop's other load: 2026-12-17 06:09:23.942 to 2026-12-17 06:09:33.939 (10 s), peak 8.37 processors; 1 pieces ran in it (Q64 p105); their wall at most 1.6 s and their lag at most 0.0 s from their track's median
+SPELL (2) the desktop's other load: 2026-12-17 06:18:03.979 to 2026-12-17 06:18:23.941 (20 s), peak 11.72 processors; 1 pieces ran in it (Q64 p106); their wall at most 4.5 s and their lag at most 0.0 s from their track's median
+SPELL (4) the planned restart: 2026-12-17 06:23:35.654 to 2026-12-17 06:27:41.090 (245 s), peak -; no piece ran in it
+SPELL (2) the desktop's other load: 2026-12-17 06:59:23.959 to 2026-12-17 06:59:33.953 (10 s), peak 8.18 processors; 1 pieces ran in it (Q64 p110); their wall at most 0.5 s and their lag at most 0.0 s from their track's median
+SPELL (2) the desktop's other load: 2026-12-17 07:25:13.932 to 2026-12-17 07:25:33.947 (20 s), peak 9.80 processors; no piece ran in it
+SPELL (2) the desktop's other load: 2026-12-17 07:41:53.936 to 2026-12-17 07:42:03.943 (10 s), peak 8.35 processors; 1 pieces ran in it (Q256 p114); their wall at most 1.7 s and their lag at most 0.8 s from their track's median
+SPELL (2) the desktop's other load: 2026-12-17 07:46:43.946 to 2026-12-17 07:46:53.951 (10 s), peak 11.39 processors; no piece ran in it
+SPELL (2) the desktop's other load: 2026-12-17 07:50:23.948 to 2026-12-17 07:50:33.954 (10 s), peak 8.41 processors; 1 pieces ran in it (Q256 p115); their wall at most 0.5 s and their lag at most 1.5 s from their track's median
+SPELL (2) the desktop's other load: 2026-12-17 08:04:13.936 to 2026-12-17 08:04:23.945 (10 s), peak 8.25 processors; no piece ran in it
+SPELL (2) the desktop's other load: 2026-12-17 08:16:43.945 to 2026-12-17 08:17:03.961 (20 s), peak 9.93 processors; no piece ran in it
+SPELL (2) the desktop's other load: 2026-12-17 08:22:43.957 to 2026-12-17 08:23:03.935 (20 s), peak 11.38 processors; no piece ran in it
+SPELL (2) the desktop's other load: 2026-12-17 08:39:33.956 to 2026-12-17 08:39:43.950 (10 s), peak 8.07 processors; 1 pieces ran in it (Q64 p120); their wall at most 0.3 s and their lag at most 0.0 s from their track's median
+SPELL (2) the desktop's other load: 2026-12-17 08:54:33.939 to 2026-12-17 08:54:43.944 (10 s), peak 8.64 processors; no piece ran in it
+SPELL (2) the desktop's other load: 2026-12-17 08:59:23.957 to 2026-12-17 09:00:13.943 (50 s), peak 10.99 processors; 2 pieces ran in it (Q64 p122, Q256 p122); their wall at most 2.2 s and their lag at most 0.5 s from their track's median
+SPELL (2) the desktop's other load: 2026-12-17 10:06:15.105 to 2026-12-17 10:06:25.130 (10 s), peak 9.33 processors; no piece ran in it
+SPELL (2) the desktop's other load: 2026-12-17 10:27:35.117 to 2026-12-17 10:38:15.098 (640 s), peak 11.72 processors; 3 pieces ran in it (Q64 p131, Q64 p132, Q256 p131); their wall at most 0.5 s and their lag at most 0.4 s from their track's median
+SPELL (2) the desktop's other load: 2026-12-17 10:39:15.105 to 2026-12-17 10:39:25.105 (10 s), peak 9.33 processors; 1 pieces ran in it (Q64 p132); their wall at most 0.5 s and their lag at most 0.0 s from their track's median
+SPELL (2) the desktop's other load: 2026-12-17 11:08:25.119 to 2026-12-17 11:08:35.104 (10 s), peak 8.48 processors; 1 pieces ran in it (Q64 p135); their wall at most 0.1 s and their lag at most 0.0 s from their track's median
+SPELL (2) the desktop's other load: 2026-12-17 11:48:25.113 to 2026-12-17 11:48:35.102 (10 s), peak 8.11 processors; 1 pieces ran in it (Q64 p139); their wall at most 0.0 s and their lag at most 0.0 s from their track's median
+SPELL (1) the card: 2026-12-17 12:16:15.097 to 2026-12-17 12:16:25.101 (10 s), peak 1.13 %; no piece ran in it
+SPELL episode: other work in the WSL VM: 2026-12-17 06:07:43.937 to 2026-12-17 06:08:03.953 (20 s), peak 1.51 processors; no piece ran in it
+SPELL episode: other work in the WSL VM: 2026-12-17 10:27:25.115 to 2026-12-17 10:39:45.105 (740 s), peak 5.66 processors; 3 pieces ran in it (Q64 p131, Q64 p132, Q256 p131); their wall at most 0.5 s and their lag at most 0.4 s from their track's median
+the spells' processes (by name): <out>/spells.q3.tsv (the ledger only)
+PASS P1 (c): every run piece's lag at most 300 s, or in a named spell: 0 over the line, 0 of them outside every spell
+P2 Q64 p106 (rerun): lag 287.6 s in (4) the planned restart; capped (<= 1800 s): True; the track's next run piece p107 lag 0.0 s, 25 s after the spell's end
+P2 Q256 p106 (rerun): lag 394.7 s in (4) the planned restart; capped (<= 1800 s): True; the track's next run piece p107 lag 48.1 s, 133 s after the spell's end
+PASS P2 (a) and (b): every lag over 300 s (run pieces and reruns) in a named spell, at most 1800 s, the track back within the line within 3600 s of the spell's end
+PASS P3 the 2 reruns inside the restart's spell (2026-12-17 06:23:35.654 to 2026-12-17 06:27:41.090)
+MEASURED Q64: lag (launch - first due) min/10th/median/90th/max 0.0/0.0/0.0/0.0/0.0 s; behind (lag > 0) 0 of 144; wall 106.6/106.9/107.8/108.9/112.3 s; LATE 0; behind outside any spell (the letter of (a)) 0
+MEASURED Q256: lag (launch - first due) min/10th/median/90th/max 47.7/47.9/49.0/50.1/58.8 s; behind (lag > 0) 144 of 144; wall 116.2/117.3/118.8/119.8/121.6 s; LATE 0; behind outside any spell (the letter of (a)) 141
+MEASURED Q3 rerun Q64 p106: lag 287.6 s, wall 106.2 s
+MEASURED Q3 rerun Q256 p106: lag 394.7 s, wall 120.4 s
+MEASURED Q2p Q64: p0 run lag 0.0 s; p1 run lag 0.0 s; p2 run lag 0.0 s; p2 rerun lag 57.7 s; p3 run lag 0.0 s; p4 run lag 0.0 s; p5 run lag 0.0 s
+MEASURED Q2p Q256: p0 run lag 51.2 s; p1 run lag 49.5 s; p1 rerun lag 767.1 s; p2 run lag 289.7 s; p3 run lag 49.9 s; p4 run lag 49.3 s; p5 run lag 49.7 s
+# PASS 

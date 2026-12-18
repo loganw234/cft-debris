@@ -1,0 +1,8 @@
+{
+ "unix_ref": 1797449930.816504,
+ "t_ref": 5341200.0,
+ "speed": 1.0,
+ "rule": "real: the UTC of T_s (tai-utc.dat and eq. 2.6), DEBRIS-H's h_lib.clock_map",
+ "tdb_minus_utc_at_ts": 69.18349588935989,
+ "made": 1797447787.507892
+}

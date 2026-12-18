@@ -1,0 +1,67 @@
+{
+ "time": 1797279291.431101,
+ "time_label": "2026-12-14 13:14:51.431-0700",
+ "pid": 545,
+ "started": 1797277378.195978,
+ "final": true,
+ "clock": "launch+300 s: T_s due 300 s after init, at speed 1",
+ "pause": false,
+ "stop_seen": null,
+ "stop_kind": null,
+ "tracks": {
+  "Q64": {
+   "fmt": "fp64",
+   "state": "done",
+   "why": null,
+   "next_piece": 6,
+   "pieces": 6,
+   "last": {
+    "piece": 5,
+    "launch": 1797279061.589824,
+    "end": 1797279169.8396053,
+    "lag_s": 0.0,
+    "late_s": 0.0,
+    "wall_s": 108.24978137016296,
+    "call_max_ms": 913.529686
+   },
+   "behind": 0,
+   "late": 0,
+   "lag_max_s": 0.0,
+   "lag_now_s": 0.0,
+   "next_due_unix": null,
+   "marks": 0,
+   "fails_in_a_row": 0,
+   "attempts": 4,
+   "lock_waiting_since": null,
+   "lock_paused_alert": false
+  },
+  "Q256": {
+   "fmt": "fp256",
+   "state": "done",
+   "why": null,
+   "next_piece": 6,
+   "pieces": 6,
+   "last": {
+    "piece": 5,
+    "launch": 1797279170.9240084,
+    "end": 1797279291.1745868,
+    "lag_s": 49.70590901374817,
+    "late_s": 0.0,
+    "wall_s": 120.2505784034729,
+    "call_max_ms": 620.424006
+   },
+   "behind": 4,
+   "late": 0,
+   "lag_max_s": 289.7331552505493,
+   "lag_now_s": 0.0,
+   "next_due_unix": null,
+   "marks": 0,
+   "fails_in_a_row": 0,
+   "attempts": 5,
+   "lock_waiting_since": null,
+   "lock_paused_alert": false
+  }
+ },
+ "alerts": [],
+ "companion": null
+}

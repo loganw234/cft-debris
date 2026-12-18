@@ -1,0 +1,30 @@
+# p2_checks, log 003, written 2026-12-17 12:50:43 -0700
+# script q_p2.py sha256 dc217c67a665570e1c7fae8a05bdb212e648b77d0a449def738a3d80a4c19114
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# q_check.py sha256 c69257a4c37ab6defa095cf46fe43abc00bd316057ec5037e11963f4b8d08b87
+# m_lib.py sha256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   S4, THE CHECKS, Q3: C1 the eligible sets recomputed here, independently of q_check.add_slot, by its rule as
+#   written: each slot's four files in order, ephemeris type 0, per catalogue number the latest epoch; a seed object (the
+#   stage's seed_meta.tsv) is eligible if that epoch is later than the last set taken for it (at first the seed's set,
+#   found in the seed fetch's files by catalogue number and epoch) and no earlier than T_s; a set taken is not taken
+#   again. Per slot, the recomputed (seed index, epoch) pairs equal the check tables' rows. C2 every row's b and k
+#   recomputed (b the 600-s boundary nearest e_q, ties to the later; k = (b - T_s) / 600) equal the row's. C3 every row,
+#   each track: status checked, or a count-out status of the rule (decayed, marked, void, notfinite, refused, stopped);
+#   T1 pass on every checked row, and t1err_m <= 0.01 v_ms recomputed; C4 T3b: every row's partner recomputed by the rule
+#   (the slot's eligible checks in ascending catalogue number; the first after it, cyclically, of another group whose
+#   plane differs by more than 5 degrees) equals the row's, and every row with a partner passes with t3b_m > 100,000 m.
+#   MEASURED, no pass condition: the miss by H's horizon bins per track (count, median, 90th percentile as the ceil(0.9 n)-
+#   th smallest, max); Q64 against Q256: the distance between the two tracks' positions (binary256 rounded to binary64)
+#   at each check's b, by the same bins, and over every lane at each hour boundary 1..24 (median, 90th, max).
+PASS C1 the eligible sets recomputed equal the check tables' rows, by slot (slot, recomputed, rows): [(1, 0, 0), (2, 0, 0), (3, 32, 32), (4, 204, 204), (5, 0, 0), (6, 0, 0), (7, 1221, 1221), (8, 739, 739)]
+PASS C2 every row's e_q, b and k recomputed equal the row's
+PASS C3 statuses [(('Q256', 'checked'), 2196), (('Q64', 'checked'), 2196)]; T1 failures (the flag or the recomputed 1 % bound) 0
+PASS C4 every partner recomputed by the rule equals the row's; T3b failures 0; rows with no partner 0
+MEASURED miss Q64 by horizon (n, median km, 90th km, max km): 6-24 h: 1005, 1.627, 4.152, 22.312; 24-48 h: 891, 4.409, 9.034, 45.028; 48-72 h: 140, 7.367, 17.807, 98.488; 72-168 h: 132, 19.877, 50.654, 436.729; 168- h: 28, 49.832, 164.221, 218.891
+MEASURED miss Q256 by horizon (n, median km, 90th km, max km): 6-24 h: 1005, 1.627, 4.152, 22.312; 24-48 h: 891, 4.409, 9.034, 45.028; 48-72 h: 140, 7.367, 17.807, 98.488; 72-168 h: 132, 19.877, 50.654, 436.729; 168- h: 28, 49.832, 164.221, 218.891
+MEASURED Q64 against Q256 at the checks' b (n, median m, 90th m, max m): 6-24 h: 1005, 3.492e-07, 1.692e-06, 5.061e-06; 24-48 h: 891, 8.194e-07, 2.812e-06, 6.297e-06; 48-72 h: 140, 6.155e-07, 2.176e-06, 5.908e-06; 72-168 h: 132, 6.664e-07, 2.161e-06, 4.462e-06; 168- h: 28, 9.261e-07, 3.432e-06, 5.663e-06
+MEASURED Q64 against Q256 over all 2690 lanes at each hour boundary (hour: median/90th/max m): 1: 2.41e-08/5.68e-08/1.15e-07; 2: 7.00e-08/1.64e-07/3.46e-07; 3: 1.23e-07/3.01e-07/6.72e-07; 4: 1.86e-07/4.45e-07/1.05e-06; 5: 2.64e-07/6.41e-07/1.45e-06; 6: 3.43e-07/8.31e-07/1.91e-06; 7: 4.27e-07/1.05e-06/2.46e-06; 8: 5.22e-07/1.30e-06/3.20e-06; 9: 6.08e-07/1.55e-06/3.44e-06; 10: 7.16e-07/1.85e-06/4.67e-06; 11: 8.44e-07/2.13e-06/4.70e-06; 12: 9.73e-07/2.47e-06/6.20e-06; 13: 1.08e-06/2.77e-06/5.95e-06; 14: 1.22e-06/3.13e-06/7.62e-06; 15: 1.35e-06/3.45e-06/7.45e-06; 16: 1.50e-06/3.85e-06/8.96e-06; 17: 1.64e-06/4.18e-06/9.19e-06; 18: 1.80e-06/4.53e-06/1.01e-05; 19: 1.96e-06/4.93e-06/1.09e-05; 20: 2.09e-06/5.31e-06/1.16e-05; 21: 2.26e-06/5.69e-06/1.26e-05; 22: 2.40e-06/6.13e-06/1.33e-05; 23: 2.58e-06/6.52e-06/1.40e-05; 24: 2.74e-06/6.99e-06/1.47e-05
+# PASS 

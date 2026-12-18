@@ -1,0 +1,25 @@
+# q1_sig, log 001, written 2026-12-14 10:38:54 -0700
+# script q_q1.py sha256 891abe00ace98319658a852c0a4873e043bbac3116d7127692e8c201bea3be66
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   C-SIG, the control of Q1 (c) (the dispatch's correction: a control must show that the handler is what stopped
+#   the piece): a run folder initialised with --test-sigterm ignore, which installs SIG_IGN for SIGTERM in place of the
+#   service's handler (nothing else differs), one track Q64:fp64:24, 3 pieces, unpaced, on the desktop's software n_run;
+#   while piece 0's n_run runs, the file TEST_SIGTERM makes the service raise SIGTERM in its own process (as in (c)).
+#   Asserted: the service logs the raised signal with "the handler installed: ignore"; it logs no "STOP signal" line;
+#   pieces 1 and 2 are launched after the signal and all 3 pieces are recorded; the service ends with END, exit 0, and a
+#   final status with no stop. (In (c) the same raise with the handler stops the service after the running piece.)
+PASS root <root>: the stage copied, 29 files, EXPECTED.sha256 a2b131dddaaf9510c9177dec21ece7096737193a997ac4a44165d61c00d44fb1, each file matching
+PASS the stage's q_svc.py, m_lib.py and h_lib.py are this tests/ folder's (q_svc.py 919c5310232982f0e4500cc7e9eae8859344c568adc666e23d397ce965a5b719)
+INIT sig (exit 0): init sig: stage in (T_s 2933400, 64 objects), tracks Q64 fp64 chunk 24 64 lanes 3 pieces; clock unpaced: every piece due at once, the pieces back to back (Q2's rate) | service.json sha256 817da8e9260169a1e86661275b10c4725154fbb1b3b857de5f27bae912806cb6
+START sig #1: the service's pid 68248
+TEST_SIGTERM written while LAUNCH Q64 p0000 a01 run: n_run pid 67224
+the service's log: TEST: SIGTERM raised by signal.raise_signal in the service's own process (pid 68248) while n_run (pid 67224) runs; the handler installed: ignore
+PASS the service raised SIGTERM in its own process with SIG_IGN installed
+PASS no STOP line: none
+PASS after the signal pieces 1 and 2 launched (2 launches) and 3 pieces recorded (3)
+PASS the service ended with END and exit 0; final status stop None, Q64 done
+records: <scratch>/q1sig-r1/sig (the run folder: logs, manifest, status)
+# PASS 

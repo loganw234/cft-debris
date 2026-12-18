@@ -1,0 +1,19 @@
+# q_stage_bank, log 001, written 2026-12-14 10:12:29 -0700
+# script q_stage.py sha256 69bd5f48b5da384b13231a9a1f434849afa1e052d8554f69634db717fd38ca03
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   bank: each format's whole bank recovered from DEBRIS-P's stage's runs/Z/<fmt>/f40.runs.bin (run 0's bank, every slot);
+#   the parent image and its manifest copied beside it, each held to studies/debris-p/programs.json's SHA-256 (cftp,
+#   manifest); the recovered bank's param slots are overwritten by every run made from it (o_vals.bank_bytes), so only its
+#   other slots are used; asserted: the bank is n_const x esz bytes, n_const the runs file's header's.
+PASS z-d20-LF-fp64-sw4096.cftp: af96733f0672fe5ef36ae88c24441e2622a9001f0260e569d7bf767cc1c07445, programs.json's
+PASS z-d20-LF-fp64-sw4096.manifest.json: b838dd33158932a187f97258cb8816f9cdca81c90a94286f2226606adec33041, programs.json's
+PASS bank fp64: n_const 248 x 8 bytes from f40's run 0 (f40 55c9a793e73a4fd8f15bbb829119ea764243f4b963978ebfcbfa76fa3a3c780e)
+bank fp64: fbdfd4a18bf151b27592f779b4c119e1957eabaffe84ea9bdbbc129b607b2270
+PASS z-d20-LF-fp256-sw4096.cftp: ac6404100cb0d2a7c85246ffe1a1fb93ea1c073cdc8097365c015744979bbd07, programs.json's
+PASS z-d20-LF-fp256-sw4096.manifest.json: b94bbe0c7484cbe09626ef7dd0731157f43fe5317da69258140268508a1d3f06, programs.json's
+PASS bank fp256: n_const 293 x 32 bytes from f40's run 0 (f40 a6e4063e9f3a29403977bb17a6854f344d2e3374b20bd7625d3811af342279c0)
+bank fp256: 67c2e0a3ded8c24adc0bc1a1ce9e321592f09169a365782847b5914ae7b24d19
+# PASS 

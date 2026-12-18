@@ -1,0 +1,28 @@
+# p2_svctext, log 001, written 2026-12-17 12:55:23 -0700
+# script q_p2.py sha256 bbf31a82ae6501c218db2b91c25099c6a4c05dbc3fdc6720fb9a2aeba526552f
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# q_check.py sha256 c69257a4c37ab6defa095cf46fe43abc00bd316057ec5037e11963f4b8d08b87
+# m_lib.py sha256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   THE TEXT FIXES' FUNCTIONAL CHECK (phase 2; no timing): this tests/ folder's q_svc.py (with the TRACK line's
+#   and starts.tsv's fixes) run on the desktop's software n_run (cfg bin) at below-normal priority, over a new root holding a
+#   copy of the Q1 stage (--stage, checked against its EXPECTED.sha256 before and after the copy): init with one track
+#   Q64:fp64:8, --test --test-lanes 8, --pieces 1, --clock unpaced; then start, waited for at most 600 s. Pass: init and
+#   start exit 0; the TRACK line reads "runs staged for H hours (6H pieces), 1 pieces to run (0.17 h)" with H the stage's
+#   runs files; one PIECE line, run: OK; starts.tsv's one row holds "<root>" and not the root's path; END in the log.
+#   Fail otherwise. The root's path is written as <root> in this log.
+PASS the stage: 29 files match its EXPECTED.sha256
+PASS the copy: 29 files match
+q_svc.py (this tests/ folder's) sha256 07fb4dc6628f91786569a21efa2e726e19b21d706bd0a94b4c7f1e65bea3fc3a
+PASS init exit 0: TEST: track Q64 cut to its base's first 8 lanes (T/test-base-Q64.init.bin) | init T: stage in (T_s 2933400, 64 objects), tracks Q64 fp64 chunk 8 8 lanes 1 pieces; clock unpaced: every piece due at once, the pieces back to back (Q2's rate) | service.json sha256 c6a4e653cdf69aa7b12eeae49dd0514f423a9f0cdf38c0abbb32238a41de9972
+PASS start exit 0
+  TRACK Q64 fp64: base T/test-base-Q64.init.bin matches, image in/img/Z/s1p-z-d20-LF-fp64-sw4096.cftp matches, runs staged for 6 hours (36 pieces), 1 pieces to run (0.17 h), 8 lanes, chunk 8, env -
+  TRACK Q64 done: 1 pieces
+FAIL the TRACK line holds "runs staged for 6 hours (36 pieces), 1 pieces to run (0.17 h)"
+PASS one PIECE line, run: OK (1 lines)
+PASS END in the log
+  starts.tsv: 1797537324.277	54452	start <root> T	log 001
+PASS starts.tsv's row holds <root>, not the root's path
+# FAIL (1) 

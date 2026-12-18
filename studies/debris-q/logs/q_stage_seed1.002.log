@@ -1,0 +1,16 @@
+# q_stage_seed1, log 002, written 2026-12-16 11:07:04 -0700
+# script q_stage.py sha256 9554fb0e773b4c3c22404ebad4a2ab26f0d6c74d44baf72c24af48516b2301d4
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# h_seed.py sha256 d43000d54299f28773b6db57bb923eb4b7caad29ff81a075e3345f7a52acc22d
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   seed1: DEBRIS-H's h_seed.py combine's seed-1 half: the fit table's objects whose catch-up is "ok", in
+#   ascending catalogue number, indices from 0; each line "idx cat flags T_s x y z vx vy vz bc cram" (C99 hex floats);
+#   seed_meta.tsv beside it (its seed-1 columns); asserted: one T_s, every state finite and above 120 km.
+fit table fit1.001.tsv sha256 f9710e338c87d0a9a1eae1afcf001b0394e0683d9a412b25c4cf27c7da706b8c (2690 objects)
+left out for the catch-up: 0 (stopped 0, nonfinite 0, below 0, skipped 0)
+PASS objects in the seed: 2690
+PASS every seed state finite and above 120 km
+seed1.txt: 2690 objects, T_s 5341200.0, sha256 d0d976c36f6d32c45991ae8194f067ba2da2a4480cd416b83b3f2e69d8d438a3; seed_meta.tsv sha256 320ba31aaf5119e6548d41eebc10b04d582e05e2b8e9172564d8d7471e6d9289
+# PASS 

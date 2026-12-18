@@ -1,0 +1,105 @@
+{
+ "time": 1797279338.1602597,
+ "time_label": "2026-12-14 13:15:38 -0700",
+ "pid": 63984,
+ "fetch_summary": {
+  "slots": 0,
+  "ok": 0,
+  "ended": 0,
+  "stopped": false,
+  "last": null
+ },
+ "checks_summary": {
+  "Q64": {
+   "n": 0,
+   "t1_bad": 0,
+   "t3b_bad": 0,
+   "t3b_none": 0,
+   "cells": {
+    "0-6 h": [
+     0,
+     null,
+     null
+    ],
+    "6-24 h": [
+     0,
+     null,
+     null
+    ],
+    "24-48 h": [
+     0,
+     null,
+     null
+    ],
+    "48-72 h": [
+     0,
+     null,
+     null
+    ],
+    "72-168 h": [
+     0,
+     null,
+     null
+    ],
+    "168- h": [
+     0,
+     null,
+     null
+    ]
+   }
+  },
+  "Q256": {
+   "n": 0,
+   "t1_bad": 0,
+   "t3b_bad": 0,
+   "t3b_none": 0,
+   "cells": {
+    "0-6 h": [
+     0,
+     null,
+     null
+    ],
+    "6-24 h": [
+     0,
+     null,
+     null
+    ],
+    "24-48 h": [
+     0,
+     null,
+     null
+    ],
+    "48-72 h": [
+     0,
+     null,
+     null
+    ],
+    "72-168 h": [
+     0,
+     null,
+     null
+    ],
+    "168- h": [
+     0,
+     null,
+     null
+    ]
+   }
+  },
+  "_slots": 0,
+  "_waiting": 0
+ },
+ "replays_summary": {
+  "done": 2,
+  "equal": 2,
+  "differ": 0,
+  "marks": {
+   "done": 0,
+   "equal": 0,
+   "differ": 0
+  },
+  "void_from": {}
+ },
+ "events_summary": {},
+ "alerts": []
+}

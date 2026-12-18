@@ -1,0 +1,193 @@
+# q_fix, log 002, written 2026-12-17 16:44:57 -0700
+# script q_fix.py sha256 35c044cdd4303ad734d5f29fdc7b7a360b805cf7b3a13f2282cd7a59d3c17c46
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# q_fetch.py sha256 c35f00b19841c6904eb55316ec179062a6e84a2069dafd23411f4d4d03214303
+# q_win.py sha256 650705c7d43261a4b43faf78af582a657de0df8c0cab3853e63e0c34d6bf4bd5
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   THE FETCHER'S FIX, its controls (the lead's fix message of 2026-12-17, items 1 to 4), fixed before any data.
+#   Simulated: t0 T0, slots every 10,800 s, requests 10 s apart, the companion's tick 10 s. Slot 1 is planted ok; the
+#   faults are planted in slot 2 for (a) to (c).
+#   (a) KILL MID-SLOT: a child runs the companion's loop; slot 2's k-th request (k = 1, then k = 3) blocks in the fake
+#       opener and the child is killed by its PID (TerminateProcess) while that request is in flight. A new child (the
+#       restart) runs the loop from 60 s after the kill to T0 + 4 x 10,800 + 120 s (about 2,200 ticks). PASS when:
+#       A1 before the kill: slot 1 made 4 requests, slot 2 made exactly k (the kill landed as planned);
+#       A2 the restart made 0 requests for slot 2;
+#       A3 the restart made 4 requests each for slots 3 and 4, each slot's first request at or after its due time and
+#          within 20 s of it;
+#       A4 the restart alerted slot 2 as interrupted, and slots.tsv reads slot 2 as interrupted (its begun row, then an
+#          interrupted row);
+#       A5 no STOP file, and no request while one existed.
+#   (b) A FAULT INSIDE run_slot AFTER A REQUEST, one child each from T0 + 10,800 - 20 s to T0 + 4 x 10,800 + 120 s:
+#       b1 the opener raises ValueError at slot 2's 2nd request; b2 slot 2's 1st response has headers that raise
+#       AttributeError when read (a header not expected); b3 at slot 2's 3rd request the body's file already exists, so
+#       writing it raises FileExistsError (verifier-Q's path). PASS when:
+#       B1 fetch/STOP exists and names the exception's type;
+#       B2 an alert names slot 2 and the exception's type;
+#       B3 0 requests after the faulting one, over the rest of the run (slots 3 and 4 due in it);
+#       B4 slots.tsv reads slot 2 as fault (its begun row, then a fault row);
+#       B5 slot 1 made 4 requests, all before the fault.
+#   (c) THE OLD CODE (Q3's companion: q_win.py f4cb9a99 and q_fetch.py 28b61899, their SHA-256 checked, and equal to the
+#       repository's kept copies) under the same five runs, the same criteria: each run must FAIL, and its no-repeat
+#       criterion (A2 or B3) must be among the failures.
+#   (d) THE BOUND, the new code: simulated 24 h, T0 to T0 + 86,400 + 120 s (slots 1 to 8 due; 8,652 ticks), every slot
+#       given a failure path from: ok, HTTP 500, 503, 404, 403, 429, no response, a time-out, a bad body, an exception in
+#       the opener, a header fault, a write fault, a kill (emulated: an exception that no handler of the code catches,
+#       then a restart 30 s later), the begun row not written (disk full), a request row not written, an exception with
+#       STOP not writable; each at a request index 1 to 4. A person removes STOP 1,800 s after it appears (the fixed runs)
+#       or at random (the random runs). Runs: one a path (every slot that path, its index cycling 1 to 4); from q_fix.002 one
+#       more, the catch-up hold of (e) three times (the companion down from 60 s before slots 1, 4 and 7 are due to 300 s
+#       before slots 2, 5 and 8 are due, each late slot answered HTTP 500 at its 1st request, the other slots ok); then N
+#       random runs (each slot a random path and index; 0 to 3 restarts at random times; from q_fix.002 also 0 to 2 spells
+#       down, each 30 s to 3.5 h; the person's delay 600 to 7,200 s, or never). PASS when, in every run:
+#       D1 at most 4 requests a slot; D2 at most 32 requests in all; D3 every request made inside run_slot for a slot;
+#       D4 no request while STOP existed; D5 every request at or after its slot's due time; D6 at most one begun row a
+#       slot in slots.tsv. And, so that the runs are not empty: the all-ok run makes 32 requests, 4 in each of slots 1
+#       to 8; every other fixed run's planted fault fired at least once; the catch-up run's slots 2, 5 and 8 made 4
+#       requests each.
+#   FIX 2 (q_fix.002 on; the lead's fix-2 message of 2026-12-17):
+#   (e) A HOLD AFTER A CATCH-UP: the companion starts at T0 + 2 x 10,800 - 300 s, so slot 1 (due 3 h earlier) is the slot
+#       to attempt; its 1st request is answered HTTP 500, which holds the fetcher 900 s, past slot 2's due time. The run
+#       goes to T0 + 3 x 10,800 + 120 s. PASS when: E1 slot 1 made 1 request; no request in the 900 s after the 500;
+#       E2 slot 2 made exactly 4 requests, the first at or after the hold's end and within 20 s of it; E3 slots.tsv reads
+#       slot 2 as begun, then ok (not missed); E4 no alert that a slot is "due again by the files"; E5 slot 3 made 4
+#       requests, the first within 20 s of its due time. On the fix-1 code (q_win.py a653a464, q_fetch.py 7a77eaee, their
+#       SHA-256 checked) the same run must FAIL, E2 among its failures.
+#   (f) STOP THAT CANNOT BE WRITTEN: slot 2's 2nd request raises ValueError and writing fetch/STOP fails (OSError). The run
+#       goes from T0 + 10,800 - 20 s to T0 + 4 x 10,800 + 120 s. PASS when: F1 an alert names slot 2, says STOP could NOT
+#       be written and the fetcher is NOT stopped, and no alert of slot 2 says "STOP written"; F2 slots.tsv reads slot 2
+#       as begun, then fault, the fault row's note saying the fetcher is NOT stopped; F3 no STOP file at the end, and 0
+#       requests for slot 2 after the fault; F4 slots 3 and 4 made 4 requests each, each first within 20 s of its due
+#       time; F5 the companion recorded slot 2's status as ended, not stopped.
+#   The child processes run at this script's below-normal priority; one child at a time.
+PASS (c) the old code: q_win.py f4cb9a9968c0ca4f, q_fetch.py 28b61899f38573ca (Q3's companion log names q_win f4cb9a99, q_fetch 28b61899); byte-equal to the repository's kept copies scripts/q_win.f4cb9a9968c0.py and q_fetch.28b61899f385.py: True
+PASS (e) the fix-1 code: q_win.py a653a464d6db2c29, q_fetch.py 7a77eaee145b83eb; byte-equal to the kept copies scripts/q_win.a653a464d6db.py and q_fetch.7a77eaee145b.py: True
+the new code: q_win.py 650705c7d43261a4, q_fetch.py c35f00b19841c690
+  new (a) kill after request 1 A1: pass before the kill slot 1 4, slot 2 1 requests; the child's line 'REQ 2 1', its exit code 15
+  new (a) kill after request 1 A2: pass the restart's requests for slot 2: 0
+  new (a) kill after request 1 A3: pass the restart's slots 3 and 4: 4 and 4 requests, first [0.5, 1.0] s after due
+  new (a) kill after request 1 A4: pass slot 2's rows in slots.tsv ['begun', 'interrupted']; an interrupted alert: True
+  new (a) kill after request 1 A5: pass STOP at the end False; requests made while STOP existed 0
+  new (a) kill after request 1: PASS; {"ticks": 2163, "after": {"3": 4, "4": 4}, "alerts": 1}; 35.3 s
+PASS (a) kill after request 1 on the new code: A1 pass, A2 pass, A3 pass, A4 pass, A5 pass
+    code: {'q_fetch': 'c35f00b19841c690', 'q_win': '650705c7d43261a4'}
+  new (a) kill after request 3 A1: pass before the kill slot 1 4, slot 2 3 requests; the child's line 'REQ 2 3', its exit code 15
+  new (a) kill after request 3 A2: pass the restart's requests for slot 2: 0
+  new (a) kill after request 3 A3: pass the restart's slots 3 and 4: 4 and 4 requests, first [0.5, 1.0] s after due
+  new (a) kill after request 3 A4: pass slot 2's rows in slots.tsv ['begun', 'interrupted']; an interrupted alert: True
+  new (a) kill after request 3 A5: pass STOP at the end False; requests made while STOP existed 0
+  new (a) kill after request 3: PASS; {"ticks": 2161, "after": {"3": 4, "4": 4}, "alerts": 1}; 32.7 s
+PASS (a) kill after request 3 on the new code: A1 pass, A2 pass, A3 pass, A4 pass, A5 pass
+    code: {'q_fetch': 'c35f00b19841c690', 'q_win': '650705c7d43261a4'}
+  new (b) b1 raise B1: pass fetch/STOP present, naming ValueError: True
+  new (b) b1 raise B2: pass alerts naming slot 2 and ValueError: 1 (of 2 alerts)
+  new (b) b1 raise B3: pass requests after the fault (at +21610.5 s): 0, over 2170 ticks
+  new (b) b1 raise B4: pass slot 2's rows in slots.tsv ['begun', 'fault']
+  new (b) b1 raise B5: pass slot 1: 4 requests, before the fault
+  new (b) b1 raise: PASS; {"ticks": 3253, "requests": 6}; 23.5 s
+PASS (b) b1 raise on the new code: B1 pass, B2 pass, B3 pass, B4 pass, B5 pass
+    code: {'q_fetch': 'c35f00b19841c690', 'q_win': '650705c7d43261a4'}
+  new (b) b2 header B1: pass fetch/STOP present, naming AttributeError: True
+  new (b) b2 header B2: pass alerts naming slot 2 and AttributeError: 1 (of 2 alerts)
+  new (b) b2 header B3: pass requests after the fault (at +21600.5 s): 0, over 2171 ticks
+  new (b) b2 header B4: pass slot 2's rows in slots.tsv ['begun', 'fault']
+  new (b) b2 header B5: pass slot 1: 4 requests, before the fault
+  new (b) b2 header: PASS; {"ticks": 3253, "requests": 5}; 19.5 s
+PASS (b) b2 header on the new code: B1 pass, B2 pass, B3 pass, B4 pass, B5 pass
+    code: {'q_fetch': 'c35f00b19841c690', 'q_win': '650705c7d43261a4'}
+  new (b) b3 write B1: pass fetch/STOP present, naming FileExistsError: True
+  new (b) b3 write B2: pass alerts naming slot 2 and FileExistsError: 1 (of 2 alerts)
+  new (b) b3 write B3: pass requests after the fault (at +21620.5 s): 0, over 2169 ticks
+  new (b) b3 write B4: pass slot 2's rows in slots.tsv ['begun', 'fault']
+  new (b) b3 write B5: pass slot 1: 4 requests, before the fault
+  new (b) b3 write: PASS; {"ticks": 3252, "requests": 7}; 18.4 s
+PASS (b) b3 write on the new code: B1 pass, B2 pass, B3 pass, B4 pass, B5 pass
+    code: {'q_fetch': 'c35f00b19841c690', 'q_win': '650705c7d43261a4'}
+  new (e) a hold after a catch-up E1: pass slot 1: 1 request(s), the 500 at +-300.0 s after slot 2's due time; requests in the 900 s after it: 0
+  new (e) a hold after a catch-up E2: pass slot 2: 4 requests, the first 0.0 s after the hold's end
+  new (e) a hold after a catch-up E3: pass slot 2's rows in slots.tsv ['begun', 'ok']
+  new (e) a hold after a catch-up E4: pass alerts that a slot is due again by the files: 0
+  new (e) a hold after a catch-up E5: pass slot 3: 4 requests, the first 0.5 s after due
+  new (e) a hold after a catch-up: PASS; {"ticks": 1119, "requests": {"1": 1, "2": 4, "3": 4}}; 29.3 s
+PASS (e) a hold after a catch-up on the new code: E1 pass, E2 pass, E3 pass, E4 pass, E5 pass
+    code: {'q_fetch': 'c35f00b19841c690', 'q_win': '650705c7d43261a4'}
+  new (f) STOP not writable F1: pass slot 2's alerts: ["slot 2: a fault after the slot's begun row (ValueError: planted: a fault after the request, STOP not writable): STOP could NOT be written (OSError: [E"]
+  new (f) STOP not writable F2: pass slot 2's rows ['begun', 'fault']; its fault row's note says NOT stopped: True
+  new (f) STOP not writable F3: pass STOP at the end False; requests for slot 2 after the fault 0
+  new (f) STOP not writable F4: pass slots 3 and 4: 4 and 4 requests, first [1.0, 1.5] s after due
+  new (f) STOP not writable F5: pass the companion's status of slot 2: ended
+  new (f) STOP not writable: PASS; {"ticks": 3249, "requests": {"1": 4, "2": 2, "3": 4, "4": 4}}; 42.3 s
+PASS (f) STOP not writable on the new code: F1 pass, F2 pass, F3 pass, F4 pass, F5 pass
+    code: {'q_fetch': 'c35f00b19841c690', 'q_win': '650705c7d43261a4'}
+  old (a) kill after request 1 A1: pass before the kill slot 1 4, slot 2 1 requests; the child's line 'REQ 2 1', its exit code 15
+  old (a) kill after request 1 A2: FAIL the restart's requests for slot 2: 4
+  old (a) kill after request 1 A3: pass the restart's slots 3 and 4: 4 and 4 requests, first [1.0, 1.5] s after due
+  old (a) kill after request 1 A4: FAIL slot 2's rows in slots.tsv ['ok']; an interrupted alert: False
+  old (a) kill after request 1 A5: pass STOP at the end False; requests made while STOP existed 0
+  old (a) kill after request 1: FAIL; {"ticks": 2161, "after": {"2": 4, "3": 4, "4": 4}, "alerts": 0}; 15.2 s
+PASS (c) (a) kill after request 1 on the old code FAILS as it must: failed ['A2', 'A4'] (A2 among them: the restart's requests for slot 2: 4)
+    code: {'q_fetch': '28b61899f38573ca', 'q_win': 'f4cb9a9968c0ca4f'}
+  old (a) kill after request 3 A1: pass before the kill slot 1 4, slot 2 3 requests; the child's line 'REQ 2 3', its exit code 15
+  old (a) kill after request 3 A2: FAIL the restart's requests for slot 2: 1072
+  old (a) kill after request 3 A3: pass the restart's slots 3 and 4: 4 and 4 requests, first [0.5, 1.0] s after due
+  old (a) kill after request 3 A4: FAIL slot 2's rows in slots.tsv ['missed']; an interrupted alert: False
+  old (a) kill after request 3 A5: pass STOP at the end False; requests made while STOP existed 0
+  old (a) kill after request 3: FAIL; {"ticks": 2161, "after": {"2": 1072, "3": 4, "4": 4}, "alerts": 1072}; 12.9 s
+PASS (c) (a) kill after request 3 on the old code FAILS as it must: failed ['A2', 'A4'] (A2 among them: the restart's requests for slot 2: 1072)
+    code: {'q_fetch': '28b61899f38573ca', 'q_win': 'f4cb9a9968c0ca4f'}
+  old (b) b1 raise B1: FAIL fetch/STOP absent
+  old (b) b1 raise B2: FAIL alerts naming slot 2 and ValueError: 0 (of 1080 alerts)
+  old (b) b1 raise B3: FAIL requests after the fault (at +21610.5 s): 1087, over 2170 ticks
+  old (b) b1 raise B4: FAIL slot 2's rows in slots.tsv ['missed']
+  old (b) b1 raise B5: pass slot 1: 4 requests, before the fault
+  old (b) b1 raise: FAIL; {"ticks": 3249, "requests": 1093}; 16.7 s
+PASS (c) (b) b1 raise on the old code FAILS as it must: failed ['B1', 'B2', 'B3', 'B4'] (B3 among them: requests after the fault (at +21610.5 s): 1087, over 2170 ticks)
+    code: {'q_fetch': '28b61899f38573ca', 'q_win': 'f4cb9a9968c0ca4f'}
+  old (b) b2 header B1: FAIL fetch/STOP absent
+  old (b) b2 header B2: FAIL alerts naming slot 2 and AttributeError: 0 (of 1 alerts)
+  old (b) b2 header B3: FAIL requests after the fault (at +21600.5 s): 12, over 2171 ticks
+  old (b) b2 header B4: FAIL slot 2's rows in slots.tsv ['ok']
+  old (b) b2 header B5: pass slot 1: 4 requests, before the fault
+  old (b) b2 header: FAIL; {"ticks": 3247, "requests": 17}; 8.1 s
+PASS (c) (b) b2 header on the old code FAILS as it must: failed ['B1', 'B2', 'B3', 'B4'] (B3 among them: requests after the fault (at +21600.5 s): 12, over 2171 ticks)
+    code: {'q_fetch': '28b61899f38573ca', 'q_win': 'f4cb9a9968c0ca4f'}
+  old (b) b3 write B1: FAIL fetch/STOP absent
+  old (b) b3 write B2: FAIL alerts naming slot 2 and FileExistsError: 0 (of 1079 alerts)
+  old (b) b3 write B3: FAIL requests after the fault (at +21620.5 s): 1086, over 2169 ticks
+  old (b) b3 write B4: FAIL slot 2's rows in slots.tsv ['missed']
+  old (b) b3 write B5: pass slot 1: 4 requests, before the fault
+  old (b) b3 write: FAIL; {"ticks": 3248, "requests": 1093}; 12.9 s
+PASS (c) (b) b3 write on the old code FAILS as it must: failed ['B1', 'B2', 'B3', 'B4'] (B3 among them: requests after the fault (at +21620.5 s): 1086, over 2169 ticks)
+    code: {'q_fetch': '28b61899f38573ca', 'q_win': 'f4cb9a9968c0ca4f'}
+  fix1 (e) a hold after a catch-up E1: pass slot 1: 1 request(s), the 500 at +-300.0 s after slot 2's due time; requests in the 900 s after it: 0
+  fix1 (e) a hold after a catch-up E2: FAIL slot 2: 0 requests, the first None s after the hold's end
+  fix1 (e) a hold after a catch-up E3: FAIL slot 2's rows in slots.tsv ['missed']
+  fix1 (e) a hold after a catch-up E4: FAIL alerts that a slot is due again by the files: 1
+  fix1 (e) a hold after a catch-up E5: pass slot 3: 4 requests, the first 0.0 s after due
+  fix1 (e) a hold after a catch-up: FAIL; {"ticks": 1121, "requests": {"1": 1, "3": 4}}; 2.1 s
+PASS (e) (e) a hold after a catch-up on the fix-1 code FAILS as it must: failed ['E2', 'E3', 'E4'] (E2 among them: slot 2: 0 requests, the first None s after the hold's end)
+    code: {'q_fetch': '7a77eaee145b83eb', 'q_win': 'a653a464d6db2c29'}
+(d) 19 runs in one child, 208.7 s of wall; code {'q_fetch': 'c35f00b19841c690', 'q_win': '650705c7d43261a4'}
+  (d) fixed-ok             pass: requests 32, most in a slot 4, faults fired 8, kills 0, process starts 1, STOP removed 0, STOP at the end False; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok
+  (d) fixed-http500        pass: requests 20, most in a slot 4, faults fired 8, kills 0, process starts 1, STOP removed 0, STOP at the end False; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok
+  (d) fixed-http503        pass: requests 20, most in a slot 4, faults fired 8, kills 0, process starts 1, STOP removed 0, STOP at the end False; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok
+  (d) fixed-http404        pass: requests 20, most in a slot 4, faults fired 8, kills 0, process starts 1, STOP removed 0, STOP at the end False; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok
+  (d) fixed-http403        pass: requests 20, most in a slot 4, faults fired 8, kills 0, process starts 1, STOP removed 7, STOP at the end True; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok
+  (d) fixed-http429        pass: requests 20, most in a slot 4, faults fired 8, kills 0, process starts 1, STOP removed 7, STOP at the end True; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok
+  (d) fixed-noresponse     pass: requests 20, most in a slot 4, faults fired 8, kills 0, process starts 1, STOP removed 0, STOP at the end False; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok
+  (d) fixed-timeout        pass: requests 20, most in a slot 4, faults fired 8, kills 0, process starts 1, STOP removed 0, STOP at the end False; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok
+  (d) fixed-badbody        pass: requests 20, most in a slot 4, faults fired 8, kills 0, process starts 1, STOP removed 0, STOP at the end False; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok
+  (d) fixed-raise          pass: requests 20, most in a slot 4, faults fired 8, kills 0, process starts 1, STOP removed 7, STOP at the end True; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok
+  (d) fixed-header         pass: requests 20, most in a slot 4, faults fired 8, kills 0, process starts 1, STOP removed 7, STOP at the end True; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok
+  (d) fixed-write          pass: requests 20, most in a slot 4, faults fired 8, kills 0, process starts 1, STOP removed 7, STOP at the end True; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok
+  (d) fixed-killsim        pass: requests 20, most in a slot 4, faults fired 8, kills 8, process starts 9, STOP removed 0, STOP at the end False; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok
+  (d) fixed-begunfail      pass: requests  0, most in a slot 0, faults fired 8, kills 0, process starts 1, STOP removed 0, STOP at the end False; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok
+  (d) fixed-rowfail        pass: requests 20, most in a slot 4, faults fired 8, kills 0, process starts 1, STOP removed 7, STOP at the end True; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok
+  (d) fixed-raise_nostop   pass: requests 20, most in a slot 4, faults fired 8, kills 0, process starts 1, STOP removed 0, STOP at the end False; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok
+  (d) fixed-catchup-hold   FAIL: requests 19, most in a slot 4, faults fired 7, kills 0, process starts 4, STOP removed 0, STOP at the end False; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok; EMPTY (the planted fault did not fire, or the ok run is short)
+  (d) random-1             pass: requests  8, most in a slot 2, faults fired 6, kills 2, process starts 3, STOP removed 0, STOP at the end True; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok
+  (d) random-2             pass: requests 11, most in a slot 4, faults fired 3, kills 0, process starts 6, STOP removed 0, STOP at the end True; D1 ok D2 ok D3 ok D4 ok D5 ok D6 ok
+FAIL (d) the bound over 19 simulated days (16 fixed paths, 2 random): the most requests in a slot 4 (at most 4), in a day 32 (at most 32); D1-D6 hold in every run; the all-ok run 32 requests; every fixed path's fault fired; in all 144 faults fired, 10 kills, 37 process starts, 42 STOP removals
+records: <scratch>/fix-r2 (specs, results, each run's fetch/ and reqlog.jsonl)
+# FAIL (1) 

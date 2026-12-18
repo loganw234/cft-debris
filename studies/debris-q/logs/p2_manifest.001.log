@@ -1,0 +1,40 @@
+# p2_manifest, log 001, written 2026-12-17 12:50:10 -0700
+# script q_p2.py sha256 8a5f2c625c81041bdf933a8acffc53ae034c3d5de4284761ee08ae19927362d7
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# q_check.py sha256 c69257a4c37ab6defa095cf46fe43abc00bd316057ec5037e11963f4b8d08b87
+# m_lib.py sha256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   S5, THE MANIFEST, for Q2r, Q2p and Q3, from the ledger's copies (q2-back-r, q2-back-p, q3-back), checked
+#   against their COPIED.sha256 first: M1 every row 18 columns; per track the rows of kind run cover pieces 0..N-1 once
+#   each (the pieces init set); M2 each row's record and marks files exist in the copy, with the row's SHA-256 and bytes;
+#   every marks file empty; M3 each record is one record of the track's lanes, and every lane's t in it equals T_s +
+#   600 (p + 1) encoded in the track's format; M4 each row's first due time equals the clock map's for its piece (unix_ref
+#   + (T_s + 600 p + 15 - t_ref) / speed, to 1 ms; unpaced: none), its lag = max(0, launch - first due) to 1 ms, its
+#   launch before its end; M5 each rerun (rewrites.tsv; the manifest holds run rows only) has its four comparisons equal
+#   and its new record's and marks' SHA-256, read from the copy, equal to its piece's run row's; every run row's INIT
+#   SHA-256 distinct. M6 Q3's stops.tsv holds the one planned stop.
+PASS Q2r: COPIED.sha256 91 files, 0 differ
+Q2r: 0 reruns in rewrites.tsv: 
+PASS M1 Q2r: 12 rows of 18 columns; each track's run rows pieces 0..N-1 once each
+PASS M2 Q2r: every record and marks file present with the row's SHA-256 and bytes; marks empty
+PASS M3 Q2r: every record one record, every lane's t = T_s + 600 (p + 1)
+PASS M4 Q2r: lag = max(0, launch - first due), launch before end (unpaced: no due times)
+PASS M5 Q2r: every row of kind run; each rerun's four comparisons equal and its new record and marks SHA-256 its piece's run row's; INIT SHA-256 distinct (12) across the run pieces
+PASS Q2p: COPIED.sha256 107 files, 0 differ
+Q2p: 2 reruns in rewrites.tsv: Q64 p2, Q256 p1
+PASS M1 Q2p: 12 rows of 18 columns; each track's run rows pieces 0..N-1 once each
+PASS M2 Q2p: every record and marks file present with the row's SHA-256 and bytes; marks empty
+PASS M3 Q2p: every record one record, every lane's t = T_s + 600 (p + 1)
+PASS M4 Q2p: lag = max(0, launch - first due), launch before end; first due from the clock map
+PASS M5 Q2p: every row of kind run; each rerun's four comparisons equal and its new record and marks SHA-256 its piece's run row's; INIT SHA-256 distinct (12) across the run pieces
+PASS Q3: COPIED.sha256 2040 files, 0 differ
+Q3: 2 reruns in rewrites.tsv: Q64 p106, Q256 p106
+PASS M1 Q3: 288 rows of 18 columns; each track's run rows pieces 0..N-1 once each
+PASS M2 Q3: every record and marks file present with the row's SHA-256 and bytes; marks empty
+PASS M3 Q3: every record one record, every lane's t = T_s + 600 (p + 1)
+PASS M4 Q3: lag = max(0, launch - first due), launch before end; first due from the clock map
+PASS M5 Q3: every row of kind run; each rerun's four comparisons equal and its new record and marks SHA-256 its piece's run row's; INIT SHA-256 distinct (288) across the run pieces
+PASS M6 Q3: stops.tsv 1 row(s)
+# PASS 

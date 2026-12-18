@@ -1,0 +1,21 @@
+# p2_checks, log 001, written 2026-12-17 12:50:23 -0700
+# script q_p2.py sha256 8a5f2c625c81041bdf933a8acffc53ae034c3d5de4284761ee08ae19927362d7
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# q_check.py sha256 c69257a4c37ab6defa095cf46fe43abc00bd316057ec5037e11963f4b8d08b87
+# m_lib.py sha256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   S4, THE CHECKS, Q3: C1 the eligible sets recomputed here, independently of q_check.add_slot, by its rule as
+#   written: each slot's four files in order, ephemeris type 0, per catalogue number the latest epoch; a seed object (the
+#   stage's seed_meta.tsv) is eligible if that epoch is later than the last set taken for it (at first the seed's set,
+#   found in the seed fetch's files by catalogue number and epoch) and no earlier than T_s; a set taken is not taken
+#   again. Per slot, the recomputed (seed index, epoch) pairs equal the check tables' rows. C2 every row's b and k
+#   recomputed (b the 600-s boundary nearest e_q, ties to the later; k = (b - T_s) / 600) equal the row's. C3 every row,
+#   each track: status checked, or a count-out status of the rule (decayed, marked, void, notfinite, refused, stopped);
+#   T1 pass on every checked row, and t1err_m <= 0.01 v_ms recomputed; C4 T3b: every row's partner recomputed by the rule
+#   (the slot's eligible checks in ascending catalogue number; the first after it, cyclically, of another group whose
+#   plane differs by more than 5 degrees) equals the row's, and every row with a partner passes with t3b_m > 100,000 m.
+#   MEASURED, no pass condition: the miss by H's horizon bins per track (count, median, 90th percentile as the ceil(0.9 n)-
+#   th smallest, max); Q64 against Q256: the distance between the two tracks' positions (binary256 rounded to binary64)
+#   at each check's b, by the same bins, and over every lane at each hour boundary 1..24 (median, 90th, max).

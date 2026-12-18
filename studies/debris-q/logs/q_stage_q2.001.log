@@ -1,0 +1,26 @@
+# q_stage_q2, log 001, written 2026-12-14 11:31:40 -0700
+# script q_stage.py sha256 9554fb0e773b4c3c22404ebad4a2ab26f0d6c74d44baf72c24af48516b2301d4
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# m_lib.py sha256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   q2: Q2's stage, from DEBRIS-P's card stage as it is (DEBRIS-M's seed, 2,687 objects, T_s 3,718,800 s): each
+#   hour h = 0 .. 5 of runs/Z/<fmt>/n3-p36.runs.bin as its own one-run file (its record byte for byte, header nruns 1),
+#   P's bases and s = 1 images (each held to P's plan.json's SHA-256); then as stage. stage: the card's run folder in/ for q_svc.py (written once: refused if it exists): tests/ (q_svc.py, m_lib.py,
+#   h_lib.py, n_run.c, build_p.sh, q_gpu.sh; no CR byte in any), img/Z/ (the s = 1 images and records from DEBRIS-P's
+#   stage, held to its plan.json, and the parents' manifests, held to programs.json), base/Z/, runs/Z/<fmt>/hNNN.runs.bin, seed/ (seed1.txt, seed_meta.tsv) and plan.json;
+#   EXPECTED.sha256 over every file; asserted: each hour's runs file is one run at T_s + 3,600 h, the bases N x 1,759 x
+#   esz bytes with t T_s, the seed's T_s the runs' T_s.
+PASS DEBRIS-P's stage: 175 files of its EXPECTED.sha256 checked, 0 bad, 0 unlisted
+PASS DEBRIS-P's stage: T_s 3718800, seed 534b8e45207aac55a080608375a2e69c5aa5233998be451a2a21e997fc88b862 (2687 objects): DEBRIS-M's seed1.txt
+PASS P's base Z fp64: 4e047ca795f928f69f5af87ca78f18ac27fdc5d92485af0ea4957cbc015c30f3
+PASS P's n3-p36 Z fp64: f34a59840884816c5bcae103f8cb72e18ba6fc869f2e95566f2edd0ed994db93, nseg [240, 240, 240, 240, 240, 240]
+PASS P's base Z fp256: 451f2d283ea7247470a5ebcb46867666b9112b24bb794e5848e0415e70793675
+PASS P's n3-p36 Z fp256: 930a7a2b89e6c5b7e8468479d7b5eec82521a0c39bdd14e3ab74da68a382c5b5, nseg [240, 240, 240, 240, 240, 240]
+PASS tests: q_svc.py 919c5310232982f0, m_lib.py 9660d08dcfd7b1b9, h_lib.py 7bd11067b93f8f2a, n_run.c 36950f8535a6d3c9, build_p.sh b95798daddb831d3, q_gpu.sh 27ba78cc65b1cfc6 (no CR byte in any)
+PASS stage fp64: base 4e047ca795f928f6 (2687 lanes, t T_s in each), image 9d701e5e87381f82, 6 hours of runs, each one run at T_s + 3,600 h
+PASS stage fp256: base 451f2d283ea72474 (2687 lanes, t T_s in each), image bd8c673d4b71db07, 6 hours of runs, each one run at T_s + 3,600 h
+PASS EXPECTED.sha256: 27 files, its own sha256 9ca69792f3e16f87bd7c5ba294df88c125400f3e9df23d8d24b6fb92670c75ae; checked: 0 bad, 0 unlisted
+STAGE plan.json sha256 c8af4532ce952766fc5a7d2c7b790527dce55d0d60b428cb9049b281f0e7ebac; EXPECTED.sha256 9ca69792f3e16f87bd7c5ba294df88c125400f3e9df23d8d24b6fb92670c75ae
+# PASS 

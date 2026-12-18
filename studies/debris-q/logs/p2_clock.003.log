@@ -1,0 +1,42 @@
+# p2_clock, log 003, written 2026-12-17 12:52:55 -0700
+# script q_p2.py sha256 da715c9c34b91442b678b6fae9da1fa51ed25d81a30dca2402c0d81b8a30bccf
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# q_check.py sha256 c69257a4c37ab6defa095cf46fe43abc00bd316057ec5037e11963f4b8d08b87
+# m_lib.py sha256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   SLIP 14, THE WSL CLOCK AGAINST WINDOWS' (MEASURED, no pass condition; the method fixed now): the service's
+#   times are cft-gpu's (Linux CLOCK_REALTIME, time.time()); the sampler's are Windows' (its utc column, each sample the
+#   interval [utc - dt_s, utc]). Our pieces show in the sampler as the WSL VM's processor use of about 1 processor: in Q2r
+#   one burst from the first piece's launch to the last piece's end; in Q3 one burst a cycle, from Q64's launch to Q256's
+#   end. An edge is placed inside its sample by linear interpolation: f = (vm - base) / (plateau - base), base the median
+#   of the samples wholly before the burst (60 s to 15 s before), plateau the median of those wholly inside; the burst the
+#   longest run of consecutive samples with f > 0.10 within 40 s of the WSL interval; the onset at the end of its first
+#   sample less f dt, the end at the start of its last sample plus f dt (f at most 1). A Q3 cycle
+#   is left out if its base exceeds 0.20 or its plateau is outside 0.90 to 1.15 processors (counted).
+#   Reported: Q2r's WSL span and Windows span, their ratio, and R_both on each clock (R_both = 6 pieces x 600 s / the
+#   span); Q3's offsets (Windows - WSL) at each onset and end, their spread, and a least-squares line in time (its slope
+#   in parts per million and the drift it implies over 24 h).
+#   ADDED AFTER p2_clock.001's DATA (labelled so; no pass condition): (i) Q2r's onset cannot be timed (its sampler began
+#   about 2 s before the first launch, the VM already busy with the service's start), so Q2r's END alone: base the median
+#   of Q3's accepted cycles' bases, plateau Q2r's median, the end as above; (ii) Q3's rate at the scale of a cycle (about
+#   230 s): each cycle's WSL span (Q256's end - Q64's launch) over its Windows span (end - onset), distribution; (iii) the
+#   line refitted on the cycles whose offset is within 1 s of the median (log 001's least-squares lines were moved by a few
+#   cycles with other VM work beside the edges: min -22.2 s, max +9.6 s); (iv) ADDED AFTER p2_clock.002's DATA: (ii)'s
+#   ratio by the desktop's load in the cycle (the median busy of the samples inside it: below 4, 4 to 6, 6 and more
+#   processors), as DEBRIS-N's slow clock was seen under load.
+Q2r: the burst's onset not found (too few samples); the sampler's first sample 2026-12-15 12:07:57.925 to 2026-12-15 12:08:07.960, the first launch 2026-12-15 12:07:59.792 (WSL); (i) below
+MEASURED Q3 onset (Windows - WSL): 141 cycles; min/10th/median/90th/max -22.219/-0.705/-0.109/+0.331/+1.151 s; line: -0.036 s at the first cycle, slope -5.88 ppm (-0.508 s over 24 h), residual sd 1.891 s
+MEASURED Q3 end (Windows - WSL): 141 cycles; min/10th/median/90th/max -1.881/-0.901/-0.080/+0.405/+9.552 s; line: -0.229 s at the first cycle, slope +3.47 ppm (+0.300 s over 24 h), residual sd 0.955 s
+Q3 cycles left out: 3 [(107, 'base 1.01 plateau 1.02'), (131, 'base 1.49 plateau 6.43'), (132, 'base 5.56 plateau 1.02')]
+MEASURED Q3 onset offset by 3-h block (median, s): 0:-0.113 1:-0.105 2:-0.098 3:-0.144 4:-0.095 5:-0.236 6:+0.026 7:-0.109
+MEASURED (ii) Q3 WSL span / Windows span a cycle: 141 cycles; min/10th/median/90th/max 0.87830/0.99806/0.99909/1.00391/1.01108; mean of the middle 80 % 0.999700
+MEASURED (iv) Q3 the ratio for cycles whose desktop busy median is 0 to 4 processors: 83 cycles, min/10th/median/90th/max 0.87830/0.99803/0.99876/1.00219/1.00668
+MEASURED (iv) Q3 the ratio for cycles whose desktop busy median is 4 to 6 processors: 45 cycles, min/10th/median/90th/max 0.99582/0.99827/0.99987/1.00567/1.01108
+MEASURED (iv) Q3 the ratio for cycles whose desktop busy median is 6 to 99 processors: 13 cycles, min/10th/median/90th/max 0.99697/0.99753/1.00194/1.00439/1.00521
+MEASURED (iii) Q3 onset, the 138 cycles within 1 s of the median -0.109 s: line -0.107 s at the first cycle, slope -0.54 ppm (-0.047 s over 24 h), residual sd 0.378 s
+MEASURED (iii) Q3 end, the 134 cycles within 1 s of the median -0.080 s: line -0.223 s at the first cycle, slope +2.43 ppm (+0.210 s over 24 h), residual sd 0.418 s
+MEASURED (i) Q2r's end: the last busy sample 2026-12-15 12:30:37.953 to 2026-12-15 12:30:47.947, vm 0.682 (base 0.033 from Q3, plateau 1.011); the end 2026-12-15 12:30:44.585 Windows against 2026-12-15 12:30:44.514 WSL: +0.071 s; the sampler's last sample ends 2026-12-15 12:30:47.947
+PASS Q3 measured over 141 of 144 cycles (no pass condition; at least 100 for a reading)
+# PASS 

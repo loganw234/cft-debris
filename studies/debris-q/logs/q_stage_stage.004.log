@@ -1,0 +1,19 @@
+# q_stage_stage, log 004, written 2026-12-17 13:28:07 -0700
+# script q_stage.py sha256 9554fb0e773b4c3c22404ebad4a2ab26f0d6c74d44baf72c24af48516b2301d4
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# m_lib.py sha256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   stage: the card's run folder in/ for q_svc.py (written once: refused if it exists): tests/ (q_svc.py, m_lib.py,
+#   h_lib.py, n_run.c, build_p.sh, q_gpu.sh; no CR byte in any), img/Z/ (the s = 1 images and records from DEBRIS-P's
+#   stage, held to its plan.json, and the parents' manifests, held to programs.json), base/Z/, runs/Z/<fmt>/hNNN.runs.bin, seed/ (seed1.txt, seed_meta.tsv) and plan.json;
+#   EXPECTED.sha256 over every file; asserted: each hour's runs file is one run at T_s + 3,600 h, the bases N x 1,759 x
+#   esz bytes with t T_s, the seed's T_s the runs' T_s.
+PASS the runs' T_s 2933400, the base's 2933400; the base from this seed: True; the frame table the runs': True
+PASS tests: q_svc.py 07fb4dc6628f9178, m_lib.py 9660d08dcfd7b1b9, h_lib.py 7bd11067b93f8f2a, n_run.c 36950f8535a6d3c9, build_p.sh b95798daddb831d3, q_gpu.sh 27ba78cc65b1cfc6 (no CR byte in any)
+PASS stage fp64: base d8bfe63f8aef3f30 (64 lanes, t T_s in each), image 9d701e5e87381f82, 6 hours of runs, each one run at T_s + 3,600 h
+PASS stage fp256: base f546b92d922d42ca (64 lanes, t T_s in each), image bd8c673d4b71db07, 6 hours of runs, each one run at T_s + 3,600 h
+PASS EXPECTED.sha256: 29 files, its own sha256 9dd63afaca30582e3eb824e2dfce0a8dd4704be19efaccb0155f8c84d150d42f; checked: 0 bad, 0 unlisted
+STAGE plan.json sha256 9e0446d9e5a21158cf7e6b901db6ff43347b812ed4f48549c054600a65558542; EXPECTED.sha256 9dd63afaca30582e3eb824e2dfce0a8dd4704be19efaccb0155f8c84d150d42f
+# PASS 

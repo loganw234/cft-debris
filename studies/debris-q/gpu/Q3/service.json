@@ -1,0 +1,277 @@
+{
+ "round": "DEBRIS-Q",
+ "stage": "in",
+ "stage_expected_sha256": "57f950453e6ad57913eae4462f867d9d764d3d9ddf5321f04d79665d053133ca",
+ "plan_sha256": "d117116615f66220156a6a33b2acdfc2a1b7ec9f9c9efcf6bc3ce64b9be059ec",
+ "t_s": 5341200,
+ "tracks": [
+  {
+   "name": "Q64",
+   "fmt": "fp64",
+   "image": "in/img/Z/s1p-z-d20-LF-fp64-sw4096.cftp",
+   "image_sha256": "9d701e5e87381f820a74402808464ccb5ae27dd9bb0ab43b81fc81b7a67d4f65",
+   "base": "in/base/Z/base-fp64.init.bin",
+   "base_sha256": "37432d6530b44101ff7ce8e1aa4843c599a9787036f75185bcec54f10c3a881a",
+   "lanes": 2690,
+   "nscr": 1759,
+   "esz": 8,
+   "chunk": 1008,
+   "hours": [
+    {
+     "path": "in/runs/Z/fp64/h000.runs.bin",
+     "sha256": "6b34fc80502fac4b9d882963bbbdd7464935df0036bbaa59efabbbff13532d9c"
+    },
+    {
+     "path": "in/runs/Z/fp64/h001.runs.bin",
+     "sha256": "b3947c3ed1f9103e65f699b863039397630a19180b7f07e31cf0f9e0e0bb1d21"
+    },
+    {
+     "path": "in/runs/Z/fp64/h002.runs.bin",
+     "sha256": "01e3d3e20816662cf2be1f83ed0ed7f36c1a297670ad44d080de9fe4e022575e"
+    },
+    {
+     "path": "in/runs/Z/fp64/h003.runs.bin",
+     "sha256": "f763f0c9f63c63118caecc76d9a884b55512ef48b90d4ae7ec4c58e8a20d84d9"
+    },
+    {
+     "path": "in/runs/Z/fp64/h004.runs.bin",
+     "sha256": "8d8021aed7eef06262c1820043d4b2af01f3e41f8bff1961b66bf4d42e356706"
+    },
+    {
+     "path": "in/runs/Z/fp64/h005.runs.bin",
+     "sha256": "af000207e494adaa6f6ec98f9250930d94afe38154256e1e4912c9d56ccd574b"
+    },
+    {
+     "path": "in/runs/Z/fp64/h006.runs.bin",
+     "sha256": "c507353c93a358bcded44f7ddadf5c0eb1f080478385de31f99f8b6003761583"
+    },
+    {
+     "path": "in/runs/Z/fp64/h007.runs.bin",
+     "sha256": "a1d9d4b575c5beb81dca66b793837db9c7892b417cfa45cb79104c9c49d4d396"
+    },
+    {
+     "path": "in/runs/Z/fp64/h008.runs.bin",
+     "sha256": "17a08d382a290f7aa3e694072493e4162816d134c6591ad057eca0be81802e66"
+    },
+    {
+     "path": "in/runs/Z/fp64/h009.runs.bin",
+     "sha256": "a5ff967139201b626d1634f4cdca19f032e588e37630c650c0ff2abf70d13788"
+    },
+    {
+     "path": "in/runs/Z/fp64/h010.runs.bin",
+     "sha256": "c558e69ea36529839eccc3542b3764a6f9e4779e6c2e81008ab70ad46eedaffd"
+    },
+    {
+     "path": "in/runs/Z/fp64/h011.runs.bin",
+     "sha256": "90492e02a90508c8f681b9bc0db1819ee9cf4c727f03964ca2755ee8cc81c586"
+    },
+    {
+     "path": "in/runs/Z/fp64/h012.runs.bin",
+     "sha256": "26c3d7af4a5243c15d2a88d98cd5b5e441ba6e81454c93ab3355e79403edc914"
+    },
+    {
+     "path": "in/runs/Z/fp64/h013.runs.bin",
+     "sha256": "3b8a8e27b7c438305cffcb9310dbcd3cd4c8c7bc57c6bfd0d488e9720ebb4b24"
+    },
+    {
+     "path": "in/runs/Z/fp64/h014.runs.bin",
+     "sha256": "6b033c5aef581f2d337637bea19b384bff7bf5c05bc01d531da1f6d4568ff4fa"
+    },
+    {
+     "path": "in/runs/Z/fp64/h015.runs.bin",
+     "sha256": "5b61fba0153383f28a6e2f9804a11adf53862288e87efc3a7e55d977f4a02829"
+    },
+    {
+     "path": "in/runs/Z/fp64/h016.runs.bin",
+     "sha256": "2255cda071d4bfd3e85bcb408bc5070faa7f833ccc5b8bb60358c654b345054c"
+    },
+    {
+     "path": "in/runs/Z/fp64/h017.runs.bin",
+     "sha256": "8d22342f8559b9059cd47f654ce1c1e9d183f0efac7727abca19a6e6470a2464"
+    },
+    {
+     "path": "in/runs/Z/fp64/h018.runs.bin",
+     "sha256": "110671a5e4ecf771ead04549f3910904160d22ff3da9cfabbc9c332628d4eb63"
+    },
+    {
+     "path": "in/runs/Z/fp64/h019.runs.bin",
+     "sha256": "ebbf8d9d2074a420ff300a1472dcc6bd1056bad8f8b55ed95e90d43a5a5286f3"
+    },
+    {
+     "path": "in/runs/Z/fp64/h020.runs.bin",
+     "sha256": "d354966f315c757cd36a82fec89645609518b0065248f30733420ce388747d5d"
+    },
+    {
+     "path": "in/runs/Z/fp64/h021.runs.bin",
+     "sha256": "8cd19ecac4a6d6c0d4a7ecaa316673de74f2013fe859a4635da03b3930a837ab"
+    },
+    {
+     "path": "in/runs/Z/fp64/h022.runs.bin",
+     "sha256": "c69c910dc9818f4efa11a78539c63c90441a88412e54f0db4e74b43efbe945ea"
+    },
+    {
+     "path": "in/runs/Z/fp64/h023.runs.bin",
+     "sha256": "f117429c4f0204a8972c5a6ebc44fdc778f095f17199260fa139f01a926773bb"
+    },
+    {
+     "path": "in/runs/Z/fp64/h024.runs.bin",
+     "sha256": "019078e17b13d5fe7e51ef152922d37313a75b3349e71e1841512c39b34baca2"
+    }
+   ],
+   "pieces": 144,
+   "env": {
+    "CFT_HIP_PROG_CHUNK": "1008"
+   },
+   "abort_ms": 5000.0
+  },
+  {
+   "name": "Q256",
+   "fmt": "fp256",
+   "image": "in/img/Z/s1p-z-d20-LF-fp256-sw4096.cftp",
+   "image_sha256": "bd8c673d4b71db07f788a5a5c473210db63750a32a3862da556b44f0214fcd59",
+   "base": "in/base/Z/base-fp256.init.bin",
+   "base_sha256": "41bd470571495cc9e7fe763ebe4188ef981e5160d1fe0df60dfcaf282e1350e9",
+   "lanes": 2690,
+   "nscr": 1759,
+   "esz": 32,
+   "chunk": 584,
+   "hours": [
+    {
+     "path": "in/runs/Z/fp256/h000.runs.bin",
+     "sha256": "b7e130271e439346bc6fd320cc4299df13b3d6cf15c3e1538d9570634cf99fc6"
+    },
+    {
+     "path": "in/runs/Z/fp256/h001.runs.bin",
+     "sha256": "ddba85b5fb2fffdc60b00464bfbbe4d6fffd5f832b1f6a87cb3553f34e6b7b82"
+    },
+    {
+     "path": "in/runs/Z/fp256/h002.runs.bin",
+     "sha256": "0ccee699bbb8f90c3646c4bf9d580c29c493ae130d7d1e0550345aabcc0b9d86"
+    },
+    {
+     "path": "in/runs/Z/fp256/h003.runs.bin",
+     "sha256": "1af9d5b1e44de0171e6de7d38ca06ad6ddb2ab80af92590b18f9a5f81ac8f640"
+    },
+    {
+     "path": "in/runs/Z/fp256/h004.runs.bin",
+     "sha256": "8923a6a7256980f09587b7af4dea631652c2808d26086e10840773a930e7d49d"
+    },
+    {
+     "path": "in/runs/Z/fp256/h005.runs.bin",
+     "sha256": "ba763cee847cfcf9da3cda85bb8ae84b0ba7f95d60ba4bffc4a17a24e19bb4be"
+    },
+    {
+     "path": "in/runs/Z/fp256/h006.runs.bin",
+     "sha256": "e657b31224688030fda07675b2ffbb33cdf6ebc66edf8deced01fda4e49c1a8c"
+    },
+    {
+     "path": "in/runs/Z/fp256/h007.runs.bin",
+     "sha256": "dba3f222527a9cd49c59599cff4e06cb898842f85da2b9a1fa91ac741bad727e"
+    },
+    {
+     "path": "in/runs/Z/fp256/h008.runs.bin",
+     "sha256": "20898ab407caeee08604d710fcd0ceecf89a5b2d85de4cf9aad87ee13c9cfa4c"
+    },
+    {
+     "path": "in/runs/Z/fp256/h009.runs.bin",
+     "sha256": "9c4051fcc0358b8c1977477c04bee09087e5142c8061bf707b36f79b4aa8873c"
+    },
+    {
+     "path": "in/runs/Z/fp256/h010.runs.bin",
+     "sha256": "f09f53992d9838eb67647414d02e6cbc54f3a6dd0f3d02c9b18561994c3c1b3b"
+    },
+    {
+     "path": "in/runs/Z/fp256/h011.runs.bin",
+     "sha256": "0dc2949fcc7d99674b08bea3d26a8130579d866a2829b054563e50fbb0309b4c"
+    },
+    {
+     "path": "in/runs/Z/fp256/h012.runs.bin",
+     "sha256": "bfdd1d6fdacc41faf68f6aa619ab6314d5d88a080443dea35f993f0f3d3ba50c"
+    },
+    {
+     "path": "in/runs/Z/fp256/h013.runs.bin",
+     "sha256": "49ffbcf6343903374eeab2f5e07d9998312b01ca611c560eeea402a158593931"
+    },
+    {
+     "path": "in/runs/Z/fp256/h014.runs.bin",
+     "sha256": "93256106d80084abf82210bdd6ffe258fa685a6488d63f0e667fb23b2dbdd780"
+    },
+    {
+     "path": "in/runs/Z/fp256/h015.runs.bin",
+     "sha256": "9b24a3d8d3fdd0171476d58132c2b289b33993ab5cceb41ae481feae40e028cb"
+    },
+    {
+     "path": "in/runs/Z/fp256/h016.runs.bin",
+     "sha256": "0eece9f1f62bfbf8d39ad27d3c7c17d78deb60c94a8b219955490c3aacbca455"
+    },
+    {
+     "path": "in/runs/Z/fp256/h017.runs.bin",
+     "sha256": "ad1da402519efb1544df4f6629dee5323c22a156dd9b69c10bec5adea00dda9b"
+    },
+    {
+     "path": "in/runs/Z/fp256/h018.runs.bin",
+     "sha256": "7f733a3e59e927686ef5d0ce50f5fee3d93d902fc17a83b0890ededba6613f0e"
+    },
+    {
+     "path": "in/runs/Z/fp256/h019.runs.bin",
+     "sha256": "2168fdf4314c61fb9da3ae7dac6a9a82acde9eb7ad7b64a429509f8086e5ddd0"
+    },
+    {
+     "path": "in/runs/Z/fp256/h020.runs.bin",
+     "sha256": "d70aa08346c9a40a07c8ce0023e5a6019b9271e95b2c0cd8b1684d0ec82c3c2c"
+    },
+    {
+     "path": "in/runs/Z/fp256/h021.runs.bin",
+     "sha256": "07dbd7cb8aabbefe616132c6c815c10a51e648bfa991d290903c28c73b2bfcdf"
+    },
+    {
+     "path": "in/runs/Z/fp256/h022.runs.bin",
+     "sha256": "afb7d8276e56a2eb7b53592d26d66b76cc438d2b0c14567f35ce30dee176fea4"
+    },
+    {
+     "path": "in/runs/Z/fp256/h023.runs.bin",
+     "sha256": "cd2b32c666a7d9afd34f883d29ebc4c15971c2ea12bf7fa7871184aafa7291ab"
+    },
+    {
+     "path": "in/runs/Z/fp256/h024.runs.bin",
+     "sha256": "17e52a15fce8171f15803b1c16ce910410097130fe3f051abf74762c58a0d1e6"
+    }
+   ],
+   "pieces": 144,
+   "env": {
+    "CFT_HIP_PROG_CHUNK": "584"
+   },
+   "abort_ms": 5000.0
+  }
+ ],
+ "nrun": "build/n_run",
+ "artifact": "hip:0",
+ "expect_device": "NVIDIA GeForce RTX 5060 Ti",
+ "env": {
+  "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+  "CUDA_VISIBLE_DEVICES": "1",
+  "CFT_HIP_INFO": "1"
+ },
+ "lock": "/root/lead-gpu5060.lock",
+ "smi": "nvidia",
+ "smi_index": 1,
+ "depth": 4096,
+ "keep_every": 40,
+ "warmup_lanes": 8,
+ "early_s": 60.0,
+ "retry_s": 60.0,
+ "fail_min": 6,
+ "fail_window_s": 3600.0,
+ "lock_wait_s": 480.0,
+ "lock_alert_s": 3600.0,
+ "stop_grace_s": 120.0,
+ "clock": "real",
+ "speed": 1.0,
+ "leaps": "<ledger>/debris-h/box/in/orekit/tai-utc.dat",
+ "companion_status": "<ledger>/debris-q/q3-comp/wstatus.json",
+ "test": false,
+ "test_lanes": null,
+ "test_sigterm": "handler",
+ "created": 1797447787.5046673,
+ "created_by": "q_svc.py sha256 919c5310232982f0e4500cc7e9eae8859344c568adc666e23d397ce965a5b719"
+}

@@ -1,0 +1,27 @@
+# p2_bits, log 001, written 2026-12-17 12:50:05 -0700
+# script q_p2.py sha256 8a5f2c625c81041bdf933a8acffc53ae034c3d5de4284761ee08ae19927362d7
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# q_check.py sha256 c69257a4c37ab6defa095cf46fe43abc00bd316057ec5037e11963f4b8d08b87
+# m_lib.py sha256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   S2, THE BITS, Q3 (and Q2p): B1 replays.tsv: one row a track and hour, hours 0..23 (Q2p: hour 0), each
+#   "equal", none planted; each row's piece = q_lib.draw_piece(track, hour) and its lanes = q_lib.draw_lanes(N, kmax,
+#   replay_seed_str(track, hour)) with N the lanes, kmax 1,008 (Q64) or 584 (Q256), seed 20261214; 20 lanes, among them 0,
+#   kmax - 1, kmax and N - 1. B2 rewrites.tsv: every rerun's four comparisons equal (record, marks, the manifest's hash,
+#   the inputs); Q3 one rerun a track (the planned restart), Q2p one a track (the SIGTERM's restart). B3 every manifest
+#   row's marked count 0 and marks SHA-256 that of no bytes, so every mark replayed holds with none to replay; the
+#   companion's marks.tsv absent or without rows. B4 the companion's log: both SELFTEST lines EQUAL; every REPLAY line
+#   EQUAL; no ALERT line. The log lines read by their time stamp's form ("<date> <time> -0700 SELFTEST" and so on).
+PASS B1 Q3: 48 replay rows, one a track and hour (48 wanted), each equal, at the drawn piece and lanes
+PASS B2 Q3: 2 reruns, [('Q64', '106', ['equal', 'equal', 'equal', 'equal']), ('Q256', '106', ['equal', 'equal', 'equal', 'equal'])]
+PASS B3 Q3: 288 manifest rows, marked 0 and empty marks in every one
+PASS B3 Q3: the companion's marks.tsv absent
+PASS B4 Q3: SELFTEST lines 2 (each lanes 0 and 1 EQUAL), REPLAY lines 48 all EQUAL, ALERT lines 0
+PASS B1 Q2p: 2 replay rows, one a track and hour (2 wanted), each equal, at the drawn piece and lanes
+PASS B2 Q2p: 2 reruns, [('Q64', '2', ['equal', 'equal', 'equal', 'equal']), ('Q256', '1', ['equal', 'equal', 'equal', 'equal'])]
+PASS B3 Q2p: 12 manifest rows, marked 0 and empty marks in every one
+PASS B3 Q2p: the companion's marks.tsv absent
+PASS B4 Q2p: SELFTEST lines 2 (each lanes 0 and 1 EQUAL), REPLAY lines 2 all EQUAL, ALERT lines 0
+# PASS 

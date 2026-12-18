@@ -1,0 +1,27 @@
+# q1_e, log 003, written 2026-12-17 13:28:53 -0700
+# script q_q1.py sha256 8f447f0d9c15ff0e34fda694f147684b80f2a142707d24a2a14adf5759f8c580
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# q_fetch.py sha256 7a77eaee145b83ebd1299991b520cd0ce1cd0383899b5e4793e3a89befd81e32
+# q_stub.py sha256 af461d0a8b1c870fed164b790cac6356dfeab6500160bb94dc033f16aefcbaeb
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   Q1 (e) and C-Q3, the fetcher (tests/q_fetch.py's rules) against the stub (tests/q_stub.py, 127.0.0.1 only), slot
+#   length 60 s and spacing 1 s (a test's), the stub's script: slot 1 DEBRIS-H's slot01 as recorded; slot 2 HTTP 500 for
+#   fengyun-1c-debris; slot 3 slot03; slot 4 HTTP 503 for stations; slot 5 slot05; slot 6 no response for iridium-33-debris
+#   (the stub sleeps 75 s; the client's limit is 60 s); slot 7 a body that fails its check for cosmos-2251-debris; slot 8
+#   slot08; slot 9 HTTP 429 for stations; then (a person's word, simulated here and logged) the STOP file is renamed and
+#   the next slot is served: slot 10 HTTP 403 for fengyun-1c-debris (C-Q3); then one more slot's time passes.
+#   Asserted, each from requests.tsv, slots.tsv, the stub's own log and the alerts:
+#    E1 slots 1, 3, 5 and 8 ok, 4 bodies each, kept, each body's SHA-256 the recorded file's;
+#    E2 the 500 and the 503 each end their slot (no request after them in it), each alerts, and the next request comes
+#       900 s or more after each (the 15-minute hold), and the slot after each is made;
+#    E3 the no response ends its slot (no STOP), alerts, and the next slot is made;
+#    E4 the bad body is kept as rejected-gp-<group>.body, ends its slot (no STOP), alerts, and the next slot is made;
+#    E5 the 429 writes STOP and alerts; no request is made while STOP exists;
+#    C-Q3 the 403 writes STOP and alerts; the stub sees no request after it while STOP exists (one slot's time later);
+#    E6 every request carried the generic User-Agent, and went to 127.0.0.1 only; each slot at most once.
+stub on http://127.0.0.1:57071/NORAD/elements/gp.php (127.0.0.1 only); script sha256 3976112e71d741ef8a58e002472118364be71efe3c34be2041ea3f1376ea1504
+slot 1 at +60 s: ok 
+slot 2 at +120 s: ended HTTP 500
+ALERT slot 2: HTTP 500 for fengyun-1c-debris: the slot ends; nothing requested for 900 s; the next slot tries again

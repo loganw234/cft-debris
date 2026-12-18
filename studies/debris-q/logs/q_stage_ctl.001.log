@@ -1,0 +1,29 @@
+# q_stage_ctl, log 001, written 2026-12-14 10:12:36 -0700
+# script q_stage.py sha256 69bd5f48b5da384b13231a9a1f434849afa1e052d8554f69634db717fd38ca03
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# o_harness.py sha256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059
+# o_vals.py sha256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf
+# m_lib.py sha256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   ctl (the control of the runs path): this script's runs for DEBRIS-P's T_s (3,718,800 s) at the hours given equal
+#   DEBRIS-P's staged n3-p36 runs (its run h) byte for byte, every byte of the run's record and the header's; it must
+#   fail on a planted change: the same comparison with one bank byte of the rebuilt hour 0 flipped must report a
+#   difference.
+PASS DEBRIS-P's stage: T_s 3718800
+run at t = 3718800 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3720600
+run at t = 3736800 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3738600
+runs fp64: 2 hours in 1.5 s (wall)
+run at t = 3718800 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3720600
+run at t = 3736800 s: DE421 mo rec 1449 sub 3 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 3738600
+runs fp256: 2 hours in 0.1 s (wall)
+ctl fp64 hour 0: rebuilt a7cf8d6fbe08475c, P's n3-p36 run 0 a7cf8d6fbe08475c: EQUAL
+ctl fp64 hour 5: rebuilt b308c9bd33ab3e99, P's n3-p36 run 5 b308c9bd33ab3e99: EQUAL
+PASS ctl fp64: the rebuilt hours [0, 5] equal P's n3-p36 runs byte for byte
+PASS ctl fp64 control: one bank byte flipped in hour 0 is reported as different
+ctl fp256 hour 0: rebuilt bcc35f1c80a97c48, P's n3-p36 run 0 bcc35f1c80a97c48: EQUAL
+ctl fp256 hour 5: rebuilt 11d0a29aba6df654, P's n3-p36 run 5 11d0a29aba6df654: EQUAL
+PASS ctl fp256: the rebuilt hours [0, 5] equal P's n3-p36 runs byte for byte
+PASS ctl fp256 control: one bank byte flipped in hour 0 is reported as different
+# PASS 

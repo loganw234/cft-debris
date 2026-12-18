@@ -1,0 +1,30 @@
+# q_stage_runs, log 001, written 2026-12-14 10:12:45 -0700
+# script q_stage.py sha256 69bd5f48b5da384b13231a9a1f434849afa1e052d8554f69634db717fd38ca03
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# o_harness.py sha256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059
+# o_vals.py sha256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf
+# m_lib.py sha256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   runs: Z's run for each hour h = 0 .. H-1 of a T_s at binary64 and binary256: o_harness.program_runs_spec at
+#   T_s + 3,600 h with six 40-step segments' span (the frame fitted over the hour), written as one run of 240 one-step
+#   segments (the s = 1 image's hour) in o_vals.write_runs's form, t's slot the manifest's; asserted for each: one run,
+#   t at T_s + 3,600 h encoded, nseg 240, the bank n_const x esz bytes; runs.json lists each file's SHA-256.
+T_s 2933400 (2026-11-18 22:50:00 TDB TDB); hours 0 .. 5; frame table <ledger>/debris-h/frame_h0.bin sha256 dd69fe0bc21e903bb3af9f4ee6711a0487cc96d040629bf26e3a3b62a635c82f
+run at t = 2933400 s: DE421 mo rec 1449 sub 0 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 2935200
+run at t = 2937000 s: DE421 mo rec 1449 sub 0 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 2938800
+run at t = 2940600 s: DE421 mo rec 1449 sub 0 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 2942400
+run at t = 2944200 s: DE421 mo rec 1449 sub 0 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 2946000
+run at t = 2947800 s: DE421 mo rec 1449 sub 0 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 2949600
+run at t = 2951400 s: DE421 mo rec 1449 sub 0 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 2953200
+runs fp64: 6 hours in 3.7 s (wall)
+run at t = 2933400 s: DE421 mo rec 1449 sub 0 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 2935200
+run at t = 2937000 s: DE421 mo rec 1449 sub 0 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 2938800
+run at t = 2940600 s: DE421 mo rec 1449 sub 0 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 2942400
+run at t = 2944200 s: DE421 mo rec 1449 sub 0 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 2946000
+run at t = 2947800 s: DE421 mo rec 1449 sub 0 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 2949600
+run at t = 2951400 s: DE421 mo rec 1449 sub 0 su rec 1449 sub 0 em rec 1449 sub 0; frame fit over 481 stage times, tc 2953200
+runs fp256: 6 hours in 0.2 s (wall)
+PASS runs: 6 hours at fp64, fp256 written; runs.json sha256 9c99821ad2d2a46ae7d373a9e44cdf02d3121ba57eda2bcf0b0c723914bef5b1; 4.0 s wall
+# PASS 

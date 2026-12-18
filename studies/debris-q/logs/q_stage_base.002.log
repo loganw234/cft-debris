@@ -1,0 +1,16 @@
+# q_stage_base, log 002, written 2026-12-16 11:07:04 -0700
+# script q_stage.py sha256 9554fb0e773b4c3c22404ebad4a2ab26f0d6c74d44baf72c24af48516b2301d4
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# o_harness.py sha256 28ecde9f9dc93344dc20613d6b2e06c6e4885cb13aac6b27969e0cdab6dde059
+# o_vals.py sha256 8610319d8046d77740b835a9f94f82efb4122d7a825caa662368381962de9cdf
+# m_lib.py sha256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   base: each format's base INIT from the seed at its T_s, o_harness.lanes_init (t, x .. vz, then bc and cram the
+#   object's own, every shared lane param 0), n_scratch 1,759; asserted: every row's T_s the seed's, the base N x 1,759 x
+#   esz bytes, every lane's t T_s encoded.
+PASS seed seed1.txt sha256 d0d976c36f6d32c45991ae8194f067ba2da2a4480cd416b83b3f2e69d8d438a3: 2690 objects, T_s [5341200.0]
+PASS base fp64: 37853680 bytes, every lane's t T_s encoded: True, sha256 37432d6530b44101ff7ce8e1aa4843c599a9787036f75185bcec54f10c3a881a
+PASS base fp256: 151414720 bytes, every lane's t T_s encoded: True, sha256 41bd470571495cc9e7fe763ebe4188ef981e5160d1fe0df60dfcaf282e1350e9
+# PASS 

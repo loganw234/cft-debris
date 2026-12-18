@@ -1,0 +1,19 @@
+# p2_fetch, log 001, written 2026-12-17 12:50:04 -0700
+# script q_p2.py sha256 8a5f2c625c81041bdf933a8acffc53ae034c3d5de4284761ee08ae19927362d7
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# q_check.py sha256 c69257a4c37ab6defa095cf46fe43abc00bd316057ec5037e11963f4b8d08b87
+# m_lib.py sha256 9660d08dcfd7b1b92290e2541c2b277c852b74ea0d81c648ec2e370cfc2159d9
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   S3, THE FETCHES, Q3: F1 slots.tsv: slots 1..8, each ok with 4 bodies; F2 requests.tsv: 32 requests, 4 a slot
+#   (each group once), every outcome 200, none 403, 429, 500 or 503; F3 slot j's first request at or after U + 10,800 j
+#   and within 20 s of it (U the config's t0_unix; the companion's tick is 10 s), and the slot's requests at least 9.9 s
+#   apart; F4 every request to CelesTrak's GP query for its group, FORMAT=csv; F5 each kept body's SHA-256 (the ledger's
+#   fetch/slotNN/gp-<group>.csv) equals its row's, and its rows count its row's. No request outside the 8 slots.
+PASS F1 slots.tsv: [('1', 'ok', '4'), ('2', 'ok', '4'), ('3', 'ok', '4'), ('4', 'ok', '4'), ('5', 'ok', '4'), ('6', 'ok', '4'), ('7', 'ok', '4'), ('8', 'ok', '4')]
+PASS F2 requests.tsv: 32 requests, outcomes ['200'], each group once a slot
+PASS F3 each slot's first request after U + 10,800 j, within 20 s, its requests at least 9.9 s apart: (slot, s after its due time, least spacing) [(1, 4.4, 10.0), (2, 9.5, 10.0), (3, 3.5, 10.0), (4, 8.5, 10.0), (5, 6.4, 10.0), (6, 8.5, 10.0), (7, 2.9, 10.0), (8, 3.4, 10.0)]
+PASS F4 every URL CelesTrak's GP query for its group, FORMAT=csv: True
+PASS F5 every kept body's SHA-256 and row count its row's (32 bodies, 3301403 bytes in all)
+# PASS 

@@ -1,0 +1,88 @@
+# a copy of the ledger's debris-q/logs-raw/q1_L.001.log (sha256 459f059465a554b802eaaf086aa74958693effe0d6979ce864e3fb6c17a1e619), with line 52's three catalogue numbers written as seed indices by DEBRIS-Q (the brief: logs in the repository name objects by seed index only); nothing else differs
+# q1_L, log 001, written 2026-12-14 11:07:51 -0700
+# script q_q1.py sha256 5a7df44396f2548931a5ef00fb9f0d4450f711559a9ee62736d6940cbc202964
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# q_svc.py sha256 919c5310232982f0e4500cc7e9eae8859344c568adc666e23d397ce965a5b719
+# q_win.py sha256 f4cb9a9968c0ca4f6d44ee884fee5741c2e546606629a5a5d825df86d085fc42
+# q_check.py sha256 c69257a4c37ab6defa095cf46fe43abc00bd316057ec5037e11963f4b8d08b87
+# q_replay.py sha256 795bbfd43294b8b9135e8ffaf5329816fc707d61e8b5d0af953e801d197293e8
+# q_fetch.py sha256 28b61899f38573ca9255c8b7c8f49879f6582336e0fc1f57cd6c2ea441187e06
+# q_stub.py sha256 af461d0a8b1c870fed164b790cac6356dfeab6500160bb94dc033f16aefcbaeb
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   Q1 (a) to (d), (f) live, (g), (h), (i), C-Q2 and C-Q5 (DEBRIS-Q's plan, gate Q1), fixed before the run:
+#   RUN L: the Q1 stage (64 objects, the fresh seed of (i)) copied into a new root; the stage's tests/q_svc.py (the bytes
+#   the lead stages); init --track Q64:fp64:24 --track Q256:fp256:16 --pieces 18 --clock launch:+30 --speed 8 --test (a
+#   test's speed: each 600-s piece due 75 s after the last) on the desktop's software n_run; the companion (tests/q_win.py's
+#   Companion, run as a thread of this process) on the stub (127.0.0.1 only) serving DEBRIS-H's recorded slots 1 to 5 as
+#   slots 1 to 5, 60 s apart, slot 5 with a planted group change (the lowest seed index of iridium-33-debris dropped; a
+#   row of cosmos-2251-debris copied under the new number 99901); a planted decay (Q64, lane 15, piece 5). The steps, in
+#   order: start (1); once Q256 has 3 pieces, pause, hold 45 s, resume; once one more piece is recorded, two stop files
+#   written in one second (C-Q5); then a stop file written while no service runs; start (2); at its first run piece's
+#   launch, TEST_SIGTERM (the service raises SIGTERM in its own process); start (3); at its first run piece's launch, the
+#   service killed by its PID (TerminateProcess, from this process); start (4) to the end; the companion stopped once
+#   every piece is scanned, every hour replayed and no check waits. Asserted:
+#    A1 (a) each track 18 pieces 0..17 in the manifest, each record's SHA-256 the manifest's; the final status.json both
+#       tracks done, with their lag, behind and late counts and the companion's status folded in. Each PIECE line names
+#       its spell on the clock map (on time, BEHIND, LATE): counted, no pass condition (a test's speed, a shared desktop).
+#    B1 (b) pause: no LAUNCH between the service's PAUSE-present and PAUSE-absent lines; a LAUNCH after the resume.
+#    B2 (b) stop: start (1) ends after the running piece, "the service ends", exit 0, its final status.
+#    B3 (b) the stop file written while no service ran is reported at start (2) (stops.tsv and an alert), not acted on
+#       (start (2) runs pieces after it).
+#    B4 (b, c, d) starts (2), (3) and (4) each rerun each track's latest recorded piece: 6 reruns, each equal (rewrites.tsv:
+#       record, marks, the manifest's hash and the inputs).
+#    C5 (C-Q5) the two stop files written in one second (their names' times) both in stops.tsv, seen by the running service.
+#    C1 (c) start (2) logs the raised SIGTERM, then "STOP signal 15 (SIGTERM) seen"; the piece running at the signal ends
+#       OK and is recorded; exit 0; the final status's stop "signal 15".
+#    D1 (d) start (3) killed by its PID while n_run runs: its exit code not 0; n_run (its PID from the LAUNCH line) ended
+#       within 10 s; the killed piece without a manifest row then; start (4) records it as a later attempt.
+#    F1 (f live) the companion's checks: at least one check checked on each track; T1 on every check; T3b on every check
+#       with a partner; each status counted.
+#    G1 (g) the 6 hourly replays (3 hours x 2 tracks) equal; every mark's replay equal (if any); the companion's marks'
+#       selftest (lanes 0 and 1, each track) equal.
+#    C2 (C-Q2, the control of (g)) hour 1's replay of Q256 again with one drawn lane's x moved one unit up in the card's
+#       record reports that lane, and only it, as different.
+#    H1 (h) events.q.tsv: its header events.tsv's; the planted decay one m1_decay row (Q64, lane 15's catalogue number,
+#       PLANTED in its detail); the planted drop one left_group row and the planted add one joined_group row; every row 14
+#       columns, id Qnnnn, round DEBRIS-Q; lane 15's checks after the decay "decayed" on Q64 (counted).
+#    I1 (i) the stage's seed the fresh seed (plan.json's seed SHA-256 the ledger's seed1.txt's) of 64 objects, fitted from
+#       the four groups' SH0 fetch; its CPU time (h_seed fit) read from the CPU ledger and logged.
+PASS root <root>: the stage copied, 29 files, EXPECTED.sha256 a2b131dddaaf9510c9177dec21ece7096737193a997ac4a44165d61c00d44fb1, each file matching
+PASS the stage's q_svc.py, m_lib.py and h_lib.py are this tests/ folder's (q_svc.py 919c5310232982f0e4500cc7e9eae8859344c568adc666e23d397ce965a5b719)
+PLANTS: decay {'track': 'Q64', 'piece': 5, 'lane': 15} (seed index 15); slot 5 drops seed index 39 from iridium-33-debris and adds the made-up number 99901 to cosmos-2251-debris (a copy of the first row of slot 5's cosmos-2251-debris file, not in the seed)
+INIT L (exit 0): init L: stage in (T_s 2933400, 64 objects), tracks Q64 fp64 chunk 24 64 lanes 18 pieces, Q256 fp256 chunk 16 64 lanes 18 pieces; clock launch+30 s: T_s due 30 s after init, at speed 8 (a test) | T_s due 2026-12-14 11:08:21.645-0700; the last piece's last step due 2026-12-14 11:30:51.645-0700 | service.json sha256 5a612e681366013d7f0d09e36359e3b81a8597c4830ba8ae661014da77f1a008
+companion started (a thread of this process); its config <root>/companion.json sha256 03cf399562683fe84271b8b33236a45023f173c4624c7ddf82a1aa2c1563b206
+START L #1: the service's pid 12452
+start (1) ended: exit 0; stops written ['STOP.38608.1797271916548699500', 'STOP.38608.1797271916549823900']
+START L #2: the service's pid 68404
+start (2) ended: exit 0
+START L #3: the service's pid 41884
+start (3) killed by its PID: exit 15; n_run pid 41072 running after 0.2 s: False
+START L #4: the service's pid 67600
+start (4) ended: exit 0
+companion stopped (joined: True)
+A1 Q64: 18 pieces, 0..17 in a row True; each record's SHA-256 the manifest's: True
+A1 Q256: 18 pieces, 0..17 in a row True; each record's SHA-256 the manifest's: True
+A1 the clock map: launch+30 s: T_s due 30 s after init, at speed 8 (a test); spells of the OK pieces (every start): {'on time': 23, 'BEHIND': 19, 'LATE': 11}; behind/late/largest lag per track {'Q64': (5, 2, 91.4), 'Q256': (7, 5, 134.2)}
+PASS A1 (a) 18 pieces a track, records held to the manifest; the final status both tracks done with lag, behind and late, the companion's status folded in; start (4) exit 0
+PASS B1 (b) pause: PAUSE present at line 38, absent at line 39; launches between 0; launches after the resume 2
+PASS B2 (b) stop: start (1) ended after its running piece, exit 0, final status True
+PASS B3 (b) the stop file STOP.38608.1797271948875185800 written while no service ran: stops.tsv ['reported at a start: written at 2026-12-14 11:12:28.875-0700']; start (2)'s alert at line 20; launches after it 3 (not acted on)
+PASS B4 (b, c, d) reruns: 6 rows, 6 equal in record, marks, hash and inputs: [('Q64', '3', 'equal'), ('Q256', '3', 'equal'), ('Q64', '4', 'equal'), ('Q256', '3', 'equal'), ('Q64', '4', 'equal'), ('Q256', '3', 'equal')]
+PASS C5 (C-Q5) two stop files 0.001 s apart, both in stops.tsv as seen by the running service: ['STOP.38608.1797271916548699500', 'STOP.38608.1797271916549823900']
+PASS C1 (c) SIGTERM raised at line 36 (handler), STOP signal seen at line 37; Q64 p0004 ended OK after it and is recorded: True; exit 0; final status stop signal 15
+PASS D1 (d) start (3) killed by its PID: exit 15; its n_run ended within 0.2 s (running: False); Q256 p0004 had no row then; start (4) recorded it as attempt [2]
+H1 lane 15's check at k 11 on Q64: decayed
+H1 lane 15's check at k 11 on Q256: checked
+H1 lane 15's check at k 11 on Q64: decayed
+H1 lane 15's check at k 11 on Q256: checked
+PASS F1 (f live) checks by status {'Q64': {'checked': 12, 'decayed': 2, 'beyond': 24}, 'Q256': {'checked': 14, 'beyond': 24}}; T1 outside 1 %: 0; T3b with a partner 20, failed 0
+F1 the companion's summary: {"Q64": {"n": 12, "t1_bad": 0, "t3b_bad": 0, "t3b_none": 3, "cells": {"0-6 h": [0, null, null], "6-24 h": [11, 0.375, 0.821], "24-48 h": [1, 5.561, 5.561], "48-72 h": [0, null, null], "72-168 h": [0, null, null], "168- h": [0, null, null]}}, "Q256": {"n": 14, "t1_bad": 0, "t3b_bad": 0, "t3b_none": 3, "cells": {"0-6 h": [0, null, null], "6-24 h": [13, 0.701, 1.999], "24-48 h": [1, 5.561, 5.561], "48-72 h": [0, null, null], "72-168 h": [0, null, null], "168- h": [0, null, null]}}, "_slots": 5, "_waiting": 0}
+PASS G1 (g) hourly replays [('Q64', '0', '4', 'equal'), ('Q256', '0', '5', 'equal'), ('Q64', '1', '7', 'equal'), ('Q256', '1', '9', 'equal'), ('Q64', '2', '14', 'equal'), ('Q256', '2', '13', 'equal')]; marks replayed 0, equal 0; the marks' selftest {'Q64': {'equal': True, 'lanes': [[0, True], [1, True]]}, 'Q256': {'equal': True, 'lanes': [[0, True], [1, True]]}}
+PASS C2 (C-Q2, control) Q256 hour 1 piece 9 with lane 4 planted: equal False, differing lanes [(4, 'state')]
+H1 events: 5 rows: [('Q0001', 'joined_group', 'fengyun-1c-debris', '-'), ('Q0002', 'joined_group', 'cosmos-2251-debris', '-'), ('Q0003', 'left_group', 'iridium-33-debris', '-'), ('Q0004', 'joined_group', 'cosmos-2251-debris', '-'), ('Q0005', 'm1_decay', 'fengyun-1c-debris', 'Q64')]
+PASS H1 (h) the header events.tsv's: True; every row 14 columns, Qnnnn, DEBRIS-Q: True; the planted decay 1 row, the planted drop 1 row, the planted add 1 row
+PASS I1 (i) the stage's seed d9a6a94e33d0e36c is the ledger's seed1.txt (d9a6a94e33d0e36c), 64 objects; the fit (h_seed fit, --seed 1, the SH0 fetch, 64 objects): wall 108.870 s, 186.023 CPU-s (cycles / 2.5e9), 65.797 s (process times)
+records: <ledger>/debris-q/q1/L-r1 (L/, comp/, stub/; work/ folders and the INIT and runs files, which the manifest's hashes and the stage rebuild, left out), 401 files listed in COPIED.sha256 77a131a54da6aed87818c17b7b1b6cf72fcfc65943e1c368aadbc96325725c7a
+# PASS 

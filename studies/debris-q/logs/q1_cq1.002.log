@@ -1,0 +1,20 @@
+# q1_cq1, log 002, written 2026-12-14 11:30:55 -0700
+# script q_q1.py sha256 94c1f9626bfcbf50482afdd9fa9d927e0cd141775392d359023990aa665ed085
+# h_lib.py sha256 7bd11067b93f8f2ac7975034894e2d9c15c8ba0b163cb039f95f924fc096e4bb
+# q_lib.py sha256 321c24c355a0e2b5a5ae59bb1f034c8b01ef6b66031ee2d97ab298ed6e6196c4
+# host Windows 11 AMD64; python 3.12.15
+# CRITERIA (stated in the script before its data; asserted below):
+#   C-Q1 (the control of the restart's comparison): run L's root copied (in/ and the run folder) into a new root;
+#   one bit flipped in Q64's latest record (piece 17's, the first byte of lane 0's x) and one in an earlier record of
+#   Q256 (piece 5's, the same byte); then start. Asserted: Q64's rerun of piece 17 differs from its record and the service
+#   stops Q64 (rewrites.tsv "different", the status "stopped", an alert); Q256 is stopped at the start, before any rerun,
+#   because piece 5's record no longer matches the manifest's SHA-256 (its RESUME line names piece 5; the status
+#   "stopped"; no rerun of Q256); the service ends (no live track) with exit 0.
+flipped: {'Q64': (17, 'L/out/Q64/p0017.a01.seg.bin', True), 'Q256': (5, 'L/out/Q256/p0005.a01.seg.bin', True)}
+START L #5: the service's pid 60720
+the start's log: qsvc.005.log, 38 lines
+PASS C-Q1 Q64: rerun rows [['Q64', '17', 'different', 'equal', 'different', 'equal']]; status stopped (a restart's rerun of piece 17 differs from its record (record False, marks True, manifest hash False, inputs True))
+PASS C-Q1 Q256: no rerun (0 rows); status stopped (pieces [5]: the record or marks file does not match its manifest SHA-256); ['RESUME Q256: 18 pieces recorded; earlier pieces whose record or marks do not match the manifest: [5]; next piece 18 of 18']
+PASS C-Q1 the service ended, exit 0, with an alert for each track
+records: <scratch>/q1cq1-r2/L
+# PASS 

@@ -1,0 +1,177 @@
+{
+ "time": 1797535912.9409945,
+ "time_label": "2026-12-17 12:31:52.940-0700",
+ "pid": 186759,
+ "started": 1797513832.3360922,
+ "final": true,
+ "clock": "real: the UTC of T_s (tai-utc.dat and eq. 2.6), DEBRIS-H's h_lib.clock_map",
+ "pause": false,
+ "stop_seen": null,
+ "stop_kind": null,
+ "tracks": {
+  "Q64": {
+   "fmt": "fp64",
+   "state": "done",
+   "why": null,
+   "next_piece": 144,
+   "pieces": 144,
+   "last": {
+    "piece": 143,
+    "launch": 1797535686.1342938,
+    "end": 1797535793.7483954,
+    "lag_s": 0.0,
+    "late_s": 0.0,
+    "wall_s": 107.61410164833069,
+    "call_max_ms": 902.801369
+   },
+   "behind": 0,
+   "late": 0,
+   "lag_max_s": 0.0,
+   "lag_now_s": 0.0,
+   "next_due_unix": null,
+   "marks": 0,
+   "fails_in_a_row": 0,
+   "attempts": 38,
+   "lock_waiting_since": null,
+   "lock_paused_alert": false
+  },
+  "Q256": {
+   "fmt": "fp256",
+   "state": "done",
+   "why": null,
+   "next_piece": 144,
+   "pieces": 144,
+   "last": {
+    "piece": 143,
+    "launch": 1797535794.507261,
+    "end": 1797535912.7556424,
+    "lag_s": 48.690757036209106,
+    "late_s": 0.0,
+    "wall_s": 118.24838137626648,
+    "call_max_ms": 618.862381
+   },
+   "behind": 37,
+   "late": 0,
+   "lag_max_s": 51.95235729217529,
+   "lag_now_s": 0.0,
+   "next_due_unix": null,
+   "marks": 0,
+   "fails_in_a_row": 0,
+   "attempts": 38,
+   "lock_waiting_since": null,
+   "lock_paused_alert": false
+  }
+ },
+ "alerts": [],
+ "companion": {
+  "time": 1797535906.6529133,
+  "time_label": "2026-12-17 12:31:46 -0700",
+  "pid": 10532,
+  "fetch_summary": {
+   "slots": 8,
+   "ok": 8,
+   "ended": 0,
+   "stopped": false,
+   "last": {
+    "slot": 8,
+    "status": "ok",
+    "note": ""
+   }
+  },
+  "checks_summary": {
+   "Q64": {
+    "n": 2196,
+    "t1_bad": 0,
+    "t3b_bad": 0,
+    "t3b_none": 0,
+    "cells": {
+     "0-6 h": [
+      0,
+      null,
+      null
+     ],
+     "6-24 h": [
+      1005,
+      1.627,
+      4.152
+     ],
+     "24-48 h": [
+      891,
+      4.409,
+      9.034
+     ],
+     "48-72 h": [
+      140,
+      7.367,
+      17.807
+     ],
+     "72-168 h": [
+      132,
+      19.877,
+      50.654
+     ],
+     "168- h": [
+      28,
+      49.832,
+      164.221
+     ]
+    }
+   },
+   "Q256": {
+    "n": 2196,
+    "t1_bad": 0,
+    "t3b_bad": 0,
+    "t3b_none": 0,
+    "cells": {
+     "0-6 h": [
+      0,
+      null,
+      null
+     ],
+     "6-24 h": [
+      1005,
+      1.627,
+      4.152
+     ],
+     "24-48 h": [
+      891,
+      4.409,
+      9.034
+     ],
+     "48-72 h": [
+      140,
+      7.367,
+      17.807
+     ],
+     "72-168 h": [
+      132,
+      19.877,
+      50.654
+     ],
+     "168- h": [
+      28,
+      49.832,
+      164.221
+     ]
+    }
+   },
+   "_slots": 8,
+   "_waiting": 0
+  },
+  "replays_summary": {
+   "done": 47,
+   "equal": 47,
+   "differ": 0,
+   "marks": {
+    "done": 0,
+    "equal": 0,
+    "differ": 0
+   },
+   "void_from": {}
+  },
+  "events_summary": {
+   "joined_group": 2
+  },
+  "alerts": []
+ }
+}
